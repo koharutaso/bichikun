@@ -57,12 +57,12 @@ def main(need_fonts=True):
         b = p.chromium.launch(channel="chrome", args=["--no-sandbox"])
         g = b.new_page(viewport={"width": 1200, "height": 630}, color_scheme="light")
         g.goto(f"http://127.0.0.1:{srv.server_port}/index.html", wait_until="load" if need_fonts else "domcontentloaded")
-        g.wait_for_selector(".kid")
+        g.wait_for_selector("html[data-ready]")   # 書き込み済みの古い数字ではなく、data.csvを読んだ後の表示を待つ
         rows = [r.split(",") for r in (PUB / "data.csv").read_text().split()]
         day, *v = rows[-1]
         t, n, pr, jo = map(int, v)
         y, m, dd = map(int, day.split("-"))
-        if g.inner_text("#big") != str(t):
+        if g.inner_text("#big") != str(t) or f"{m}月{dd}日" not in g.inner_text("#asof"):
             sys.exit("::error::ページの数字がdata.csvと合わない")
         baked = {i: g.inner_html("#" + i) for i in IDS}
         baked["until"] = g.evaluate("document.querySelector('.until').innerHTML")

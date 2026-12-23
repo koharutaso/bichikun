@@ -170,7 +170,7 @@ return`<div class="card" style="--c:${C[k]}"><h3><i></i>${L[k]}</h3><div class="
 const dn=df('national',F),dp=df('private',F);$('story').textContent=dn<0&&dp>0?`春から国の備蓄は${-dn}日分へり、民間は${dp}日分ふえた`:'春からの備蓄の動き';
 const mx=D.reduce((a,q)=>q.total>a.total?q:a),mn=D.reduce((a,q)=>q.total<a.total?q:a);
 $('rec').innerHTML=[['いちばん多かった日',mx],['いちばん少なかった日',mn]].map(([a,q])=>`<div><h3>${a}</h3><div class="num">${q.total}日分</div><p>${q.d.getFullYear()}年${md(q.d)}時点</p></div>`).join('')+`<p>${md(F.d)}時点から数えた記録。</p>`;
-rows();draw();new ResizeObserver(draw).observe($('chart'))}
+rows();draw();new ResizeObserver(draw).observe($('chart'));document.documentElement.dataset.ready=1}
 fetch('data.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{D=t.trim().split(/\r?\n/).slice(1).map(l=>{const c=l.split(',');return{d:dt(c[0]),total:+c[1],national:+c[2],private:+c[3],joint:+c[4]}});show()}).catch(()=>{$('asof').textContent='データを読み込めませんでした。再読み込みしてみてね。'});
 }</script>
 </body></html>
