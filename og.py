@@ -22,7 +22,7 @@ CSS = """
 # サイトのしずくの絵を借りて、下の帯の幅を3つの備蓄の割合にする
 BUILD = """([css,d])=>{
  const s=document.createElement('style');s.textContent=css;document.body.append(s);
- const k=[...document.querySelectorAll('.kid svg')].map(e=>e.outerHTML),sum=d.n+d.p+d.j,w=v=>v/sum*1200,a=w(d.n),b=a+w(d.p);
+ const k=['national','private','joint'].map(n=>document.querySelector(`.kid[data-k=${n}] svg`).outerHTML),sum=d.n+d.p+d.j,w=v=>v/sum*1200,a=w(d.n),b=a+w(d.p);
  const df=d.diff>0?'<i>▲</i>'+d.diff+'日':d.diff<0?'<i>▼</i>'+(-d.diff)+'日':'±0日';
  const o=document.createElement('div');o.id='og';
  o.innerHTML=`<div class="sun"></div><div class="diff">前の日より<b class="m">${df}</b></div>
