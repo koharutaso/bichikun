@@ -65,7 +65,8 @@ h1 b{font-weight:400;font-size:clamp(96px,19vw,190px);line-height:.95;letter-spa
 <p class="hint">しずくをタップすると、その備蓄の増減が出ます。タンクの高さは3つとも同じ目盛り（満タン＝150日分）、点線はこの速報で一番古い3月14日時点の量。</p></section>
 
 <style>
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.board{display:grid;gap:16px;margin-top:24px}
+@media(min-width:540px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:960px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{background:var(--panel);border-radius:24px;padding:18px 20px}
 .card h3{margin:0;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
 .card h3 i{width:14px;height:14px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:var(--c)}
