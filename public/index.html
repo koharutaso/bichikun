@@ -68,11 +68,13 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 .under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .under .until{flex:1 1 300px;font-weight:700;font-size:17px}
 .share{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;text-decoration:none}
+.share{gap:10px;font-size:17px}
+.share i{width:19px;height:19px;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/x.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/x.svg) center/contain no-repeat}
 .talk{border-radius:22px;padding:14px 20px;margin-top:20px;font-weight:700;background:var(--bg);max-width:none}
 .hint{font-size:14px;color:var(--sub);margin-top:8px}
 @media(max-width:759px){.under .until{display:none}.share{width:100%;justify-content:center}}
 </style>
-<section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p class="until"></p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2F" target="_blank" rel="noopener">Xでシェア</a></div>
+<section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p class="until"></p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><i></i>シェア</a></div>
 <p class="talk" id="talk" aria-live="polite">…</p>
 <p class="hint">しずくをタップすると、その備蓄の増減が出ます。石油の帯の幅は、3つの備蓄の割合。</p></div></section>
 
