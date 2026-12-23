@@ -1,0 +1,17 @@
+name: 更新の見張り
+# data.csv が古い・おかしいときだけ失敗し、GitHubからメールが届く
+on:
+  schedule:
+    - cron: "43 12 * * *"   # 日本時間 21:43
+  push:
+    paths: [public/data.csv, update.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 update.py check
