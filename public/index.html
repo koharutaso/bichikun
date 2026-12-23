@@ -57,11 +57,11 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 @media(max-width:599px){.brand small{display:block;margin:2px 0 0}h1{margin-top:12px}}
 </style>
 <header class="hero"><div class="poster">
-<div class="sun">前の日より<b id="diff"></b></div>
-<div class="brand">せきゆ びちくん<small id="asof">読み込み中…</small></div>
-<h1>日本の石油、<span><b id="big">—</b>日分</span></h1>
-<div class="low"><p class="until"></p><div class="joint" id="joint"></div></div>
-</div><div class="oil" id="oil"></div></header>
+<div class="sun">前の日より<b id="diff"><!--diff--><!--/diff--></b></div>
+<div class="brand">せきゆ びちくん<small id="asof"><!--asof-->読み込み中…<!--/asof--></small></div>
+<h1>日本の石油、<span><b id="big"><!--big-->—<!--/big--></b>日分</span></h1>
+<div class="low"><p class="until"><!--until--><!--/until--></p><div class="joint" id="joint"><!--joint--><!--/joint--></div></div>
+</div><div class="oil" id="oil"><!--oil--><!--/oil--></div></header>
 
 <style>
 .white{background:var(--panel)}
@@ -74,9 +74,9 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 .hint{font-size:14px;color:var(--sub);margin-top:8px}
 @media(max-width:759px){.under .until{display:none}.share{width:100%;justify-content:center}}
 </style>
-<section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p class="until"></p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><i></i>シェア</a></div>
-<p class="talk" id="talk" aria-live="polite">…</p>
-<p class="hint">しずくをタップすると、その備蓄の増減が出ます。石油の帯の幅は、3つの備蓄の割合。</p></div></section>
+<section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p class="until"><!--until--><!--/until--></p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><i></i>シェア</a></div>
+<p class="talk" id="talk" aria-live="polite"><!--talk-->…<!--/talk--></p>
+<p class="hint">しずくをタップすると、その備蓄の増減が出ます。石油の帯の幅は、3つの備蓄の割合。国の速報は3日ほど前の量を公表するので、日付が少し前でも最新の数字です。</p></div></section>
 
 <style>
 .board{display:grid;gap:16px;margin-top:24px}
@@ -89,7 +89,7 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 .card dl{margin:0;display:grid;grid-template-columns:1fr auto;font-size:15px}
 .card dd{margin:0;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
 </style>
-<section class="band"><div class="in"><h2>きょうの備蓄ボード</h2><div class="board" id="board"></div></div></section>
+<section class="band"><div class="in"><h2>きょうの備蓄ボード</h2><div class="board" id="board"><!--board--><!--/board--></div></div></section>
 
 <style>
 .chartHead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
@@ -102,7 +102,7 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 #chart text{font:500 13px "Zen Maru Gothic",sans-serif;fill:var(--sub)}
 #tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:14px;padding:8px 14px;font-size:14px;line-height:1.5;white-space:pre;visibility:hidden}
 </style>
-<section class="band white"><div class="in"><div class="chartHead"><h2 id="story"></h2>
+<section class="band white"><div class="in"><div class="chartHead"><h2 id="story"><!--story--><!--/story--></h2>
 <div class="range" id="range"><button aria-pressed="false" data-d="31">1か月</button><button aria-pressed="false" data-d="92">3か月</button><button aria-pressed="true" data-d="0">全部</button></div></div>
 <div class="leg"><span style="--c:var(--n)"><i></i>国家</span><span style="--c:var(--p)"><i></i>民間</span><span style="--c:var(--j)"><i></i>産油国共同</span><span>（積み重ねた高さが合計）</span></div>
 <div class="plot"><svg id="chart" role="img" aria-label="備蓄日数の日次推移。数値は下の表にあります"></svg><div id="tip"></div></div></div></section>
@@ -125,8 +125,8 @@ th{font-weight:900;font-size:14px}td:nth-child(2){font-weight:900}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px 56px}
 footer{font-size:15px}footer p+p{margin-top:10px}
 </style>
-<section class="band white"><div class="in two"><div><h2>記録</h2><div class="facts" id="rec" style="grid-template-columns:1fr"></div></div>
-<div><h2>日ごとの数字</h2><table><thead><tr><th>時点</th><th>合計</th><th>国家</th><th>民間</th><th>共同</th></tr></thead><tbody id="rows"></tbody></table><button id="more">全部の日を見る</button></div></div></section>
+<section class="band white"><div class="in two"><div><h2>記録</h2><div class="facts" id="rec" style="grid-template-columns:1fr"><!--rec--><!--/rec--></div></div>
+<div><h2>日ごとの数字</h2><table><thead><tr><th>時点</th><th>合計</th><th>国家</th><th>民間</th><th>共同</th></tr></thead><tbody id="rows"><!--rows--><!--/rows--></tbody></table><button id="more">全部の日を見る</button></div></div></section>
 
 <footer class="band"><div class="in">
 <p>数字の出典は資源エネルギー庁<a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/pdf-oil-res/oil_daily.pdf">「石油備蓄の状況（推計値の速報）」</a>（表を加工してグラフにしています）。速報なので、あとから出る確報とは差が出ることがあります。国家備蓄と産油国共同備蓄は、精製会社の受け入れが確認された日に反映されます。四捨五入の関係で、内訳の足し算と合計が1日ずれる日もあります。</p>
