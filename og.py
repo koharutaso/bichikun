@@ -9,7 +9,7 @@ html,body{overflow:hidden}.hero~*,.share,#until,.cloud{display:none!important}
 .hero{height:630px;padding:0;display:grid;grid-template-columns:600px 600px}
 .hero .in{margin:0;padding:42px 0 0 60px;max-width:none;width:100%}
 .brand{display:block;font-size:34px}.brand small{display:block;font-size:24px;font-weight:700}
-.top{display:block;margin-top:22px}h1{font-size:58px;white-space:nowrap}h1 b{font-size:190px}
+.top{display:block;margin-top:22px}h1{font-size:58px;white-space:nowrap}h1 b{font-size:176px}
 .say{padding:6px 0 0}.say strong{font-size:32px}
 .port{position:static;margin:0;padding:60px 60px 0 0}.port::before{inset:73% 0 0}.port::after{height:130px}
 .tanks{gap:22px;max-width:none}.tank{height:440px}.cap{height:130px;padding-top:14px;font-size:20px}.cap .num{font-size:46px}
