@@ -1,6 +1,7 @@
 """数字が変わるたびに、(1)シェア用画像 public/og.png を作り、(2)最新の数字を index.html に書き込む。
-(2)は、JavaScriptを動かさない検索ロボットなどにも数字が見えるようにするため。"""
-import functools, http.server, re, sys, threading
+(2)は、JavaScriptを動かさない検索ロボットなどにも数字が見えるようにするため。
+(3)検索エンジン向けの sitemap.xml の更新日も書く。"""
+import datetime, functools, http.server, re, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -78,5 +79,7 @@ def main(need_fonts=True):
     desc = f"日本の石油備蓄は{t}日分（{y}年{m}月{dd}日時点の速報、{move}）。国家{n}日・民間{pr}日・産油国共同{jo}日の内訳と推移を、毎日の速報からグラフで見られる非公式サイト。"
     f = PUB / "index.html"
     f.write_text(re.sub(r"og\.png\?v=[^\"]*", "og.png?v=" + day, bake(f.read_text(), baked, desc)))
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    (PUB / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://bichikun.com/</loc><lastmod>{today}</lastmod></url></urlset>\n')
 
 main(need_fonts="--no-font-check" not in sys.argv)

@@ -16,7 +16,7 @@ jobs:
       - run: pip install --quiet playwright
       - run: python3 og.py
       - run: |
-          git add public/og.png public/index.html
+          git add public/og.png public/index.html public/sitemap.xml
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
