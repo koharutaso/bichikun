@@ -131,6 +131,7 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 <footer class="band"><div class="in">
 <p>数字の出典は資源エネルギー庁<a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/pdf-oil-res/oil_daily.pdf">「石油備蓄の状況（推計値の速報）」</a>（表を加工してグラフにしています）。速報なので、あとから出る確報とは差が出ることがあります。国家備蓄と産油国共同備蓄は、精製会社の受け入れが確認された日に反映されます。四捨五入の関係で、内訳の足し算と合計が1日ずれる日もあります。</p>
 <p>過去の日次データは<a href="https://oilstock.nextlabs.jp/">「あと何日？日本の石油備蓄」</a>の表をもとにまとめ、一部の日を出典のPDFと見比べて確認しました。</p>
+<p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p>
 <p>個人が作った非公式ページです。政府とは関係ありません。</p></div></footer>
 
 <script>{
@@ -173,4 +174,12 @@ $('rec').innerHTML=[['いちばん多かった日',mx],['いちばん少なか�
 rows();draw();new ResizeObserver(draw).observe($('chart'));document.documentElement.dataset.ready=1}
 fetch('data.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{D=t.trim().split(/\r?\n/).slice(1).map(l=>{const c=l.split(',');return{d:dt(c[0]),total:+c[1],national:+c[2],private:+c[3],joint:+c[4]}});show()}).catch(()=>{$('asof').textContent='データを読み込めませんでした。再読み込みしてみてね。'});
 }</script>
+<script>{
+// アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
+if(/^(www\.)?bichikun\.com$/.test(location.hostname)){
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z68N56NHBJ';document.head.append(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-Z68N56NHBJ',{allow_google_signals:false,allow_ad_personalization_signals:false});
+document.getElementById('share').addEventListener('click',()=>gtag('event','share',{method:'X',content_type:'page',item_id:'top'}));
+}}</script>
 </body></html>
