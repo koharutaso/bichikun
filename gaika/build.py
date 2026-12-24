@@ -28,7 +28,7 @@ desc = f"日本の外貨準備は{amt}、輸入の約{months}か月分（{asof}�
 out = R("page.html")
 for k, (n, v) in {"/*BASE*/": (1, R("base.css")), "/*DATA*/": (1, "\n".join(R("data.csv").split("\n")[1:])), "/*FX*/": (1, json.dumps(fx)),
                   "/*IMP*/": (1, json.dumps(imp)), "/*RATE*/": (1, rate), "/*DESC*/": (2, desc), "/*MONTH*/": (1, last),
-                  "/*ASOF*/": (1, asof + "の数字"), "/*BIG*/": (1, str(months)), "/*AMT*/": (1, amt),
+                  "/*ASOF*/": (1, asof + "の数字"), "/*BIG*/": (1, cho(oku(total))), "/*YEN*/": (1, amt[amt.index("（"):]), "/*AMT*/": (1, f"輸入の約{months}か月分"),
                   "/*DIFF*/": (1, f"<i>{'▼' if diff < 0 else '▲'}</i>{oku(abs(diff)):,}")}.items():
     assert out.count(k) == n, k
     out = out.replace(k, v)
