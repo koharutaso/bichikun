@@ -30,7 +30,7 @@ for k, (n, v) in {"/*BASE*/": (1, R(HERE / "base.css")), "/*WEEK*/": (1, json.du
     out = out.replace(k, v)
 if "--proto" in sys.argv:       # 試作の置き場所からも本番のページへ飛べるようにする
     out = out.replace('href="/', 'href="https://bichikun.com/')
-    out = out.replace("</title>", '</title><meta name="claude:search" content="発電用の天然ガス（LNG）の在庫が約何日分かを、石油の備蓄とならべて見せるページの試作。タンクと缶の山の絵、在庫のグラフ、数字の一覧がある。ピンクと水色のポップな見た目。">', 1)
+    out = out.replace("</title>", '</title><meta name="claude:search" content="発電用の天然ガス（LNG）の在庫が約何日分かを、石油の備蓄とならべて見せるページの試作。タンクと缶の山の絵、在庫のグラフ、数字の一覧がある。灰色を基調にしたポップな見た目。">', 1)
 p = Path(sys.argv[-1]) if "--proto" in sys.argv else PUB / "gas" / "index.html"
 p.parent.mkdir(exist_ok=True)
 p.write_text(out + "\n")
