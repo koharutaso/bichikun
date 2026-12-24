@@ -7,7 +7,7 @@
 <style>/*BASE*/
 :root{--bg:#ffe27d;--ink:#3b1238;--panel:#fff;--line:#f1e6d3;--sub:#6f5260;--sun:#ffc4d6;--mint:#bdebd3;--butter:#ffdbe5;--sky:#cfe9ff;--dbond:#5fdcae;--fbond:#74bcff;--dstock:#ff85b8;--fstock:#ff9d4d;--short:#cbb8d6;--up:#12a578;--down:#e8488b;--k:#3b1238}
 h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(60px,12vw,156px);margin:0 .04em 0 -.05em}
-h1 .oku{font-size:clamp(28px,4.6vw,58px);margin-top:.1em}
+h1 i{font-style:normal;margin-left:.12em}
 .amt{font-weight:900;font-size:clamp(17px,2.3vw,26px);line-height:1.5;margin-top:12px;max-width:none}
 .when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
 .poster{padding-bottom:0}.sun small{font-size:.72em;font-weight:900}.sun b{font-size:clamp(25px,4.2vw,48px)}
@@ -30,11 +30,11 @@ h1 .oku{font-size:clamp(28px,4.6vw,58px);margin-top:.1em}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(32px,4vw,52px)}.links a{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:8px 28px 8px 16px;border-radius:40px;border:3px solid var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,21px);line-height:1.3;text-decoration:none}.links svg{width:38px;flex:none}.links i{font-style:normal}
 #more{display:block}.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}td small{font-size:.8em;font-weight:500;margin-left:.15em}.hint{max-width:none}
 @media(max-width:699px){.jars{grid-template-columns:repeat(2,minmax(0,1fr));max-width:460px;row-gap:18px}.ground{margin-top:-300px;padding-top:312px}}
-@media(max-width:599px){h1{font-size:min(24px,5.75vw);margin-top:74px}h1 b{font-size:min(92px,23vw)}h1 span{font-size:min(30px,7.4vw)}h1 .oku{font-size:min(34px,8.6vw)}.sun{top:-74px;right:-40px;width:182px;font-size:13px;padding:66px 26px 0 0}.sun b{font-size:21px}.sun small{font-size:12px}.when{max-width:52%}.range{width:100%}.range button{flex:1;padding:0 8px}th,td{font-size:14px;padding:9px 3px}}
+@media(max-width:599px){h1{font-size:min(24px,5.75vw);margin-top:74px}h1 b{font-size:min(84px,19vw)}h1 span{font-size:min(34px,7.7vw)}.sun{top:-74px;right:-40px;width:182px;font-size:13px;padding:66px 26px 0 0}.sun b{font-size:21px}.sun small{font-size:12px}.when{max-width:52%}.range{width:100%}.range button{flex:1;padding:0 8px}th,td{font-size:14px;padding:9px 3px}}
 </style></head><body>
 <header class="hero"><div class="poster"><div class="sun">3か月の運用で<b id="diff"></b><small id="dsub"></small></div>
 <div class="when" id="asof"></div>
-<h1>年金の積立金、あとどれくらい？<span><b id="cho"></b>兆</span><span class="oku" id="oku"></span></h1>
+<h1>年金の積立金、あとどれくらい？<span><b id="cho"></b>兆<i id="oku"></i></span></h1>
 <p class="amt" id="amt"></p></div><div class="jars" id="jars"></div><div class="ground"><p class="unit" id="unit"></p></div></header>
 <section class="band white" style="padding-block:28px 40px"><div class="in"><p style="font-weight:700;font-size:17px">年金の積立金は、みんなが納めた保険料のうち年金の支払いに使わなかった分をためて、将来のために運用しているお金。</p>
 <p class="talk" id="talk" aria-live="polite"></p><p class="hint">びんをタップすると、その中身の増減が出ます。顔は、3か月前よりふえたら笑顔、へったら泣き顔です。</p></div></section>
@@ -111,5 +111,5 @@ $('rec').innerHTML=[['いちばんふえた年度',best],['いちばんへった
 let all=false;const rows=()=>$('rows').innerHTML=Y.slice(all?0:-10).reverse().map(q=>`<tr><td>${q.y}年度</td><td>${ch(q.total)}<small>兆円</small></td><td>${sg(q.gain)}${ch(q.gain)}<small>兆円</small></td></tr>`).join('');rows();
 $('more').onclick=()=>{all=!all;$('more').textContent=all?'たたむ':'全部の年度を見る';rows()};
 $('how').textContent=`「年金の何年分」は、積立金を公的年金の受給者への年金総額（2025年度末、${yen(PAY)}）で割ったもの。年金総額には、積立金を別に持っている公務員などの共済の分もふくまれます。今年度の数字は速報で、あとから変わることがあります。四捨五入しているので、足し算が合わないことがあります。`;
-const draw=()=>{drawGain();drawStock()};draw();const ro=new ResizeObserver(draw);ro.observe($('gain'));
+const draw=()=>{if($('gain').clientWidth>60){drawGain();drawStock()}};draw();const ro=new ResizeObserver(draw);ro.observe($('gain'));
 }</script></body></html>
