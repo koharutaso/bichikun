@@ -538,10 +538,11 @@ let all=false;const rows=()=>$('rows').innerHTML=D.slice(all?0:-13).reverse().ma
 $('more').onclick=()=>{all=!all;$('more').textContent=all?'たたむ':'全部の月を見る';rows()};
 const mx=D.reduce((a,q)=>q.total>a.total?q:a),mn=D.reduce((a,q)=>q.total<a.total?q:a);
 $('rec').innerHTML=[['いちばん多かった月',mx],['いちばん少なかった月',mn]].map(([a,q])=>`<div><h3>${a}</h3><div class="num" style="font-size:34px">${yo(q.total)}億ドル</div><p>${ym(q.m)}末</p></div>`).join('')+`<p>${ym(D[0].m)}末から数えた記録。</p>`;
-let G,num=0;function draw(){const s=$('chart'),A=num?D.slice(-num):D,n=A.length,W=s.clientWidth,H=360,l=52,r=8,t=26,b=30,x=i=>l+i*(W-l-r)/(n-1),y=v=>H-b-v*(H-t-b)/1.5e6;
+let G,num=0;function draw(){const s=$('chart'),A=num?D.slice(-num):D,n=A.length,W=s.clientWidth,H=360,l=52,r=8,t=26,b=n<=13?48:30,x=i=>l+i*(W-l-r)/(n-1),y=v=>H-b-v*(H-t-b)/1.5e6;
 let h=[0,3,6,9,12,15].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v*1e5)}" y2="${y(v*1e5)}" stroke="var(--line)"/><text x="0" y="${y(v*1e5)+4}">${v===0?'0':v===15?'1.5兆$':v===12?'1.2兆$':v+'千億$'}</text>`).join(''),base=A.map(()=>0);
 for(const k of K){const up=A.map((q,i)=>base[i]+q[k]);h+=`<path d="M${up.map((v,i)=>x(i)+' '+y(v)).join('L')}L${base.map((v,i)=>x(i)+' '+y(v)).reverse().join('L')}Z" fill="${C[k]}" stroke="var(--panel)" stroke-width="${n>100?.6:1.5}"/>`;base=up}
-let last=-99;A.forEach((q,i)=>{const yr=+q.m.slice(0,4),mo=+q.m.slice(5),ok=n<=13?mo%3===2:n<=61?mo===1:mo===1&&yr%5===0;if(ok&&x(i)-last>40&&x(i)<=W-r+1){last=x(i);h+=`<text x="${Math.min(x(i),W-20)}" y="${H-8}" text-anchor="middle">${n<=13?mo+'月':yr+(W>600?'年':'')}</text>`}
+// 1年の表示では、はじめの目盛りと、年が変わったところの下に年を出す
+let last=-99,ly=0;A.forEach((q,i)=>{const yr=+q.m.slice(0,4),mo=+q.m.slice(5),ok=n<=13?mo%3===2:n<=61?mo===1:mo===1&&yr%5===0;if(ok&&x(i)-last>40&&x(i)<=W-r+1){last=x(i);const X=Math.min(last,W-23);h+=`<text x="${X}" y="${H-(n<=13?27:8)}" text-anchor="middle">${n<=13?mo+'月':yr+(W>600?'年':'')}</text>`;if(n<=13&&yr!==ly){ly=yr;h+=`<text x="${X}" y="${H-8}" text-anchor="middle">${yr}年</text>`}}
 if(FX.some(z=>z[0]===q.m))h+=`<path d="M${x(i)-6} 6h12l-6 10z" fill="var(--ink)"/>`});
 s.innerHTML=h+`<line id="cur" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`;G={A,n,l,r,W,x};
 const a=A[0],m=A.reduce((p,q)=>q.total>p.total?q:p);$('story').innerHTML=num===13?`1年で<wbr>${f(Math.abs(N.total-a.total))}億ドル${N.total<a.total?'へった':'ふえた'}`:num?`5年で<wbr>${f(Math.abs(N.total-a.total))}億ドル${N.total<a.total?'へった':'ふえた'}`:`${+a.m.slice(0,4)}年の<wbr>約${(N.total/a.total).toFixed(1)}倍。<wbr>いちばん<wbr>多かった<wbr>${ym(m.m)}からは<wbr>${f(m.total-N.total)}億ドル<wbr>へった`;
