@@ -187,13 +187,14 @@ const face=(c,m)=>`<svg viewBox="0 0 100 118" aria-hidden="true"><path d="M50 4C
 let D=[],days=0,all=false;
 function rows(){$('rows').innerHTML=D.slice(all?0:-10).reverse().map(r=>`<tr><td>${md(r.d)}</td><td>${r.total}</td>${K.map(k=>`<td>${r[k]}</td>`).join('')}</tr>`).join('')}
 let G;
-function draw(){if(!D.length)return;const s=$('chart'),W=s.clientWidth,H=360,l=34,r=12,t=16,b=30,A=days?D.slice(-days):D,n=A.length,x=i=>l+i*(W-l-r)/(n-1),y=v=>H-b-v*(H-t-b)/250;
+function draw(){if(!D.length)return;const s=$('chart'),W=s.clientWidth,H=360,l=34,r=12,t=16,b=48,A=days?D.slice(-days):D,n=A.length,x=i=>l+i*(W-l-r)/(n-1),y=v=>H-b-v*(H-t-b)/250;
 let h=[0,50,100,150,200,250].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join(''),base=A.map(()=>0);
 for(const k of K){const up=A.map((q,i)=>base[i]+q[k]);h+=`<path d="M${up.map((v,i)=>x(i)+' '+y(v)).join('L')}L${base.map((v,i)=>x(i)+' '+y(v)).reverse().join('L')}Z" fill="${C[k]}" stroke="var(--panel)" stroke-width="2"/>`;base=up}
-let last=-99;A.forEach((q,i)=>{const day=q.d.getDate(),ok=days===31?i%7===3:day===1;if(ok&&x(i)-last>44&&x(i)<W-20){last=x(i);h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${days===31?`${q.d.getMonth()+1}/${day}`:q.d.getMonth()+1+'月'}</text>`}});
+// 年は、はじめの目盛りと、年が変わったところの下に出す
+let last=-99,ly=0;A.forEach((q,i)=>{const yr=q.d.getFullYear(),day=q.d.getDate(),ok=days===31?i%7===3:day===1;if(ok&&x(i)-last>44&&x(i)<W-24){last=x(i);h+=`<text x="${x(i)}" y="${H-27}" text-anchor="middle">${days===31?`${q.d.getMonth()+1}/${day}`:q.d.getMonth()+1+'月'}</text>`;if(yr!==ly){ly=yr;h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${yr}年</text>`}}});
 s.innerHTML=h+`<line id="cur" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`;G={A,n,l,r,W,x};$('tip').style.visibility='hidden'}
 function hover(e){if(!G)return;const p=e.clientX-$('chart').getBoundingClientRect().left,i=Math.max(0,Math.min(G.n-1,Math.round((p-G.l)*(G.n-1)/(G.W-G.l-G.r)))),q=G.A[i],T=$('tip'),X=G.x(i),c=$('cur');
-c.setAttribute('x1',X);c.setAttribute('x2',X);c.setAttribute('visibility','visible');T.textContent=`${md(q.d)}　合計 ${q.total}日分\n国家 ${q.national}　民間 ${q.private}　共同 ${q.joint}`;T.style.visibility='visible';T.style.left=Math.max(0,Math.min(G.W-T.offsetWidth,X-T.offsetWidth/2))+'px'}
+c.setAttribute('x1',X);c.setAttribute('x2',X);c.setAttribute('visibility','visible');T.textContent=`${q.d.getFullYear()}年${md(q.d)}　合計 ${q.total}日分\n国家 ${q.national}　民間 ${q.private}　共同 ${q.joint}`;T.style.visibility='visible';T.style.left=Math.max(0,Math.min(G.W-T.offsetWidth,X-T.offsetWidth/2))+'px'}
 const hide=()=>{$('tip').style.visibility='hidden';$('cur')?.setAttribute('visibility','hidden')};
 $('chart').addEventListener('pointermove',hover);$('chart').addEventListener('pointerdown',hover);$('chart').addEventListener('pointerleave',hide);
 $('range').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;days=+q.dataset.d;for(const o of $('range').children)o.setAttribute('aria-pressed',o===q);draw()});
