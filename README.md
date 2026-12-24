@@ -12,6 +12,8 @@
 - `.github/workflows/gaika.yml` … 外貨準備のページを毎日取り直す。変わったときだけ保存し、おかしいときだけ失敗する
 - `kome/` … 姉妹ページ「備蓄米、あとどれくらい？」（bichikun.com/kome）の材料。農水省の会議資料（PDF）から `stock.csv`（年ごとの在庫）と `now.json`（年産別と計画）に手で写し、`build.py` と `og.py` で組み立てる。読み終えた会議は `meetings.txt` に足す
 - `.github/workflows/kome.yml` … 新しい会議資料が出ていないかを毎日見張る。2週間たっても反映されていないとき、在庫の数字が古いときだけ失敗する
+- `nenkin/` … 姉妹ページ「年金の積立金、あとどれくらい？」（bichikun.com/nenkin-tsumitate）の材料。`update.py` がGPIFの数字を取り、`build.py` がページを、`og.py` がシェア用画像を作る。年金総額と人口は `page.html` の `PAY` と `POP`（年1回、手で直す）
+- `.github/workflows/nenkin.yml` … GPIFのページを毎日見に行く。変わったときだけ保存し、おかしいときだけ失敗する
 - `.github/workflows/watch.yml` … 毎日の見張り。更新が止まったときだけ失敗する
 
 出典：資源エネルギー庁「石油備蓄の状況（推計値の速報）」をもとに加工
