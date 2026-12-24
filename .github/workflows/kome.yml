@@ -1,0 +1,18 @@
+name: 備蓄米の見張り
+# 農水省の会議に新しい資料が出ていないかを見る。反映が2週間止まったとき、数字が古いとき、読めないときだけ失敗し、GitHubからメールが届く
+on:
+  schedule:
+    - cron: "23 2 * * *"   # 日本時間 11:23
+  push:
+    paths: [kome/**, .github/workflows/kome.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 kome/update.py check
+      - run: python3 kome/build.py && git diff --exit-code public/kome/index.html
