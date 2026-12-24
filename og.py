@@ -80,6 +80,10 @@ def main(need_fonts=True):
     f = PUB / "index.html"
     f.write_text(re.sub(r"og\.png\?v=[^\"]*", "og.png?v=" + day, bake(f.read_text(), baked, desc)))
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
-    (PUB / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://bichikun.com/</loc><lastmod>{today}</lastmod></url></urlset>\n')
+    s = PUB / "sitemap.xml"   # ほかのページの行は残して、このページの更新日だけ書きかえる
+    xml, n = re.subn(r"(<loc>https://bichikun\.com/</loc><lastmod>)[^<]*", rf"\g<1>{today}", s.read_text())
+    if n != 1:
+        sys.exit("::error::sitemap.xml に更新日を書く場所がない")
+    s.write_text(xml)
 
 main(need_fonts="--no-font-check" not in sys.argv)
