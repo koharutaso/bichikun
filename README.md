@@ -15,6 +15,8 @@
 - `nenkin/` … 姉妹ページ「年金の積立金、あとどれくらい？」（bichikun.com/nenkin-tsumitate）の材料。`update.py` がGPIFの数字を取り、`build.py` がページを、`og.py` がシェア用画像を作る。年金総額と人口は `page.html` の `PAY` と `POP`（年1回、手で直す）
 - `.github/workflows/nenkin.yml` … GPIFのページを毎日見に行く。変わったときだけ保存し、おかしいときだけ失敗する
 - `gomi/` … 「ごみの埋立地、あと何年で満杯？」（bichikun.com/gomi）の材料。`update.py` が環境省のPDFを読み（`.github/workflows/gomi.yml` で週1回）、`build.py` と `og.py` で組み立てる。`area.csv`（首都圏などの年数）と `page.html` の産業廃棄物の年数は、年1回手で足す。ほかのページからのリンクは貼らない
+- `gaika-sekai/` … 姉妹ページ「世界の外貨準備、どの国にどれだけ？」（bichikun.com/gaika-sekai）の材料。`update.py` が世界銀行の数字を取り、`build.py` が `public/gaika-sekai/index.html` を、`og.py` がシェア用画像を作る。地図は `world/map.json`、円のレートと日本の新しい金額は `gaika/` のものを使う
+- `.github/workflows/gaika-sekai.yml` … 世界の外貨準備のページを毎日取り直す。変わったときだけ保存し、おかしいときだけ失敗する
 - `gas/` … 姉妹ページ「天然ガス、あとどれくらい？」（bichikun.com/gas）の材料。資源エネルギー庁のPDFを週1回読み、`update.py` で確かめて足す。`build.py` がページを、`og.py` がシェア用画像を作る。発電用LNGの年間消費は `build.py` の `YEAR_USE`（手で直す）
 - `.github/workflows/gas.yml` … 天然ガスの数字が変わったらページを作り直す。毎日見張り、更新が止まったときだけ失敗する
 - `.github/workflows/watch.yml` … 毎日の見張り。更新が止まったときだけ失敗する
