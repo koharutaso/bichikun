@@ -1,29 +1,28 @@
-import re, subprocess, urllib.request
+import io, json, re, subprocess, urllib.request, zipfile
 def get(u):
     try:
-        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; stock-updater)"}), timeout=40)
+        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "stock-updater"}), timeout=60)
         return r.status, r.read()
     except Exception as e:
         return repr(e), b""
-B = "https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/"
-E = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
-S = "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php"
-for u in [B, B + "results.html", B + "pdf/2026/261215oil.pdf", E + "nrg_stk_oem?format=JSON&stk_flow=STK_EUE_DIR&unit=NR&lastTimePeriod=3",
-          E + "nrg_stk_oilm?format=JSON&stk_flow=STKCL_EUE&siec=O4000&lastTimePeriod=3", S, "https://www.eia.gov/robots.txt",
-          "https://ec.europa.eu/robots.txt", "https://www.enecho.meti.go.jp/robots.txt"]:
+for u in ["https://api.eia.gov/bulk/manifest.txt", "https://api.eia.gov/bulk/STEO.zip", "https://www.e-stat.go.jp/robots.txt",
+          "https://www.e-stat.go.jp/stat-search/files?toukei=00551140", "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040491305&fileKind=2"]:
     s, b = get(u)
     print("=====", u, s, len(b))
-    if u.endswith(".pdf") and b:
+    if u.endswith("STEO.zip") and b:
+        z = zipfile.ZipFile(io.BytesIO(b)); print(z.namelist())
+        rows = [json.loads(l) for l in z.read(z.namelist()[0]).decode().splitlines()]
+        rows = [r for r in rows if "series_id" in r]
+        print(len(rows))
+        for r in rows:
+            if re.search(r"strategic|SPR|(stock|inventor).*(china|japan|korea|india|saudi|iran|emirates|oecd)|(china|japan|korea|india|saudi|iran|emirates).*(stock|inventor)", r["name"], re.I):
+                print(r["series_id"], "|", r["name"], "|", r.get("units"), r.get("last_updated"), r["data"][:3])
+    elif "fileKind=2" in u and b:
         open("a.pdf", "wb").write(b)
-        subprocess.run("sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1; pdftotext -layout a.pdf - | head -45", shell=True)
-    elif "robots" in u:
-        print(b.decode("utf8", "replace")[:2500])
-    elif u == S:
-        t = b.decode("utf8", "replace")
-        print(re.findall(r'href="([^"]*(?:xls|csv|json)[^"]*)"', t)[:20])
-        for m in re.findall(r"<table.*?</table>", t, re.S)[:3]:
-            print(m[:6000])
-    elif "eurostat" in u:
-        print(b.decode()[:1800])
+        subprocess.run("sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1; pdftotext -layout a.pdf - | head -32", shell=True)
+    elif "manifest" in u:
+        d = json.loads(b or b'{"dataset":{}}')["dataset"]; print({k: v.get("last_updated") for k, v in d.items()})
+    elif "files?" in u:
+        t = b.decode("utf8", "replace"); print(sorted(set(re.findall(r'statInfId=\d+[^"]*|href="([^"]*00551140[^"]*)"', t)))[:40]); print(re.findall(r"statInfId=\d+", t)[:10], re.findall(r"20\d\d年\d+月", t)[:20])
     else:
-        print(re.findall(r'href="([^"]+)"', b.decode("utf8", "replace"))[40:110])
+        print(b.decode("utf8", "replace")[:800])
