@@ -30,18 +30,38 @@ assert codes == {c[0] for c in m["c"]} & codes | {q[0] for q in dots}
 jp = next(r for r in rows if r[0] == "JPN")
 assert jp[4] == year
 
+# 国別ランキングの表。検索エンジンにも読めるように、はじめからHTMLに書いておく。数字の書きかたは page.html の cho()・yen()・mon() と同じ
+half = lambda x: int(x + .5)
+def usd(v):
+    o = v / 100
+    if o < 1:
+        return f"{half(o * 100) * 100:,}万ドル"
+    if o < 10:
+        return f"{half(o * 10) / 10:g}億ドル"
+    a, b = divmod(half(o), 10000)
+    return (f"{a:,}兆" + (f"{b:,}億" if b else "") if a else f"{b:,}億") + "ドル"
+def yen(v):
+    o = v * float(rate) / 100
+    return f"{half(o / 1e4):,}兆円" if o >= 1e5 else f"{o / 1e4:.1f}兆円" if o >= 1e4 else f"{half(o / 100) * 100:,}億円" if o >= 100 else f"{half(o):,}億円"
+mon = lambda d: f"{d:.1f}" if d < 10 else str(half(d))
+old = lambda y: "" if y == year else f"<small>（{y}年）</small>"
+
 last = R(ROOT / "gaika" / "data.csv").split("\n")[-1].split(",")
 rate = dict(l.split(",") for l in R(ROOT / "gaika" / "rates.csv").split("\n")[1:])[last[0]]
 def cho(musd):
     a, b = divmod(int(musd / 100 + .5), 10000)
     return (f"{a}兆" if a else "") + f"{b:,}億ドル"
+order = sorted(rows, key=lambda r: -r[2])
+table = "".join(f'<tr{" class=jp" if c == "JPN" else ""}><td>{i}</td><td>{n}{old(y)}</td><td>{usd(t)}<small>約{yen(t)}</small></td><td>{mon(d) + "か月分" + old(dy) if d else "数字なし"}</td></tr>'
+                for i, (c, n, t, _, y, d, dy) in enumerate(order, 1))
+top = f"<span>いちばん多いのは{order[0][1]}で、約{usd(order[0][2])}。</span><span>日本は{order.index(jp) + 1}番目で、約{usd(jp[2])}</span><span>（{year}年末）。</span>"
 ym = f"{int(last[0][:4])}年{int(last[0][5:])}月"
 new = f"{ym}末は{cho(int(last[1]))}で、{year}年末の{cho(jp[2])}から" + ("へっています。" if int(last[1]) < jp[2] else "ふえています。")
-desc = f"世界地図の国を選ぶと、その国の外貨準備が札束と金の延べ棒の山で出る。{len(rows)}の国と地域を、金額と「輸入の何か月分か」で見くらべられる非公式サイト。"
+desc = f"世界地図の国を選ぶと、その国の外貨準備が札束と金の延べ棒の山で出る。{len(rows)}の国と地域を、金額と「輸入の何か月分か」の国別ランキングで見くらべられる非公式サイト。"
 
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 out = R(HERE / "page.html")
-for k, (n, v) in {"/*TITLE*/": (2, "世界の外貨準備マップ｜どの国にどれだけ？"), "/*DESC*/": (2, desc), "/*BASE*/": (1, R(HERE / "base.css")), "/*DATA*/": (1, dump(rows)),
+for k, (n, v) in {"/*TOP*/": (1, top), "/*ROWS*/": (1, table), "/*N*/": (2, str(len(rows))), "/*TITLE*/": (2, "世界の外貨準備高ランキングと地図｜どの国にどれだけ？"), "/*DESC*/": (2, desc), "/*BASE*/": (1, R(HERE / "base.css")), "/*DATA*/": (1, dump(rows)),
                   "/*MAP*/": (1, dump(m)), "/*DOTS*/": (1, dump(dots)), "/*FLAGS*/": (1, R(HERE / "flags.json")), "/*RATEN*/": (1, rate), "/*YEARN*/": (1, str(year)), "/*VER*/": (1, f"{year}-{jp[2]:.0f}"),
                   "/*YEAR*/": (2, str(year)), "/*OLD*/": (1, str(year - KEEP)), "/*RATE*/": (1, rate), "/*RATEM*/": (1, ym), "/*JPNEW*/": (1, new)}.items():
     assert out.count(k) == n, (k, out.count(k))
