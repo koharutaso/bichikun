@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "17 2 * * *"   # 日本時間 11:17（日本の外貨準備の更新のあと）
   push:
-    branches: [main, claude/project-thread-fa8343]
+    branches: [main]
     paths: [gaika-sekai/**, .github/workflows/gaika-sekai.yml]
   workflow_dispatch:
 permissions:
@@ -14,7 +14,7 @@ concurrency: gaika-sekai
 jobs:
   gaika-sekai:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - run: python3 gaika-sekai/update.py
@@ -28,6 +28,6 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "[CF-Pages-Skip] 世界の外貨準備の数字を更新"
+          git commit -qm "世界の外貨準備の数字を更新"
           git pull -q --rebase origin "$GITHUB_REF_NAME"
           git push
