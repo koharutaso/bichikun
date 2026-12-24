@@ -1,0 +1,15 @@
+name: 県データの取得テスト
+on:
+  push:
+    branches: [mizugame-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in water-storage-level.php summary.php "water-storage-value.php?g=sagami"; do
+            curl -sS -m 30 -w '\n%{http_code} %{time_total}s\n' "https://kanagawa-dam.jp/api/$u" | tail -c 400
+          done
