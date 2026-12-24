@@ -1,22 +1,23 @@
-"""page.html に base.css と4つのCSVを入れて1枚のHTMLにする。python3 build.py 出力先 [proto]"""
-import sys
+"""page.html に base.css と4つのCSVを入れて public/gomi/index.html を作る"""
 from pathlib import Path
 H = Path(__file__).parent
+OUT = H.parent / "public" / "gomi" / "index.html"
 R = lambda f: (H / f).read_text().strip()
 body = lambda f: "\n".join(R(f).split("\n")[1:])
-last = body("data.csv").split("\n")[-1].split(",")
-area = body("area.csv").split("\n")[-1]
-desc = f"日本のごみの埋立地は、いまのペースならあと{last[5]}年で満杯（{last[0]}年度末）。残りの容量、10年の推移、都道府県ごとの残りを絵で見られる非公式サイト。"
+rows = [l.split(",") for l in body("data.csv").split("\n")]
+year, years, rest = int(rows[-1][0]), rows[-1][5], int(rows[-1][3])
+diff = round(float(years) - float(rows[-2][5]), 1)
+area = body("area.csv").split("\n")[-1].split(",")
+# JavaScriptを動かさない検索ロボットなどにも見えるように、おもな数字はHTMLにも書いておく
+lead = f"このままなら{int(year + 1.25 + float(years))}年ごろ。残りは{int(rest / 10 + .5):,}万m³。"
+sun = f"1年前より<b>{abs(diff)}</b>{'年ちぢんだ' if diff < 0 else '年のびた'}" if diff else "1年前と<b>同じ</b>年数"
+desc = f"日本のごみの埋立地（最終処分場）の残余年数は{years}年（{year}年度末）。{lead}10年の推移と、都道府県ごとの残りを絵で見られる非公式サイト。"
 out = R("page.html")
-for k, v in {"/*BASE*/": R("base.css"), "/*DATA*/": body("data.csv"), "/*PREF*/": body("pref.csv"), "/*DESC*/": desc, "/*YEARS*/": last[5],
-             "/*MISC*/": body("misc.csv"), "/*AREA*/": area, "/*PRESS*/": area.split(",")[-1], "/*PR*/": str(int(area[:4]) - 2018), "/*R*/": str(int(last[0]) - 2018)}.items():
-    assert out.count(k) == (2 if k == "/*R*/" else 1), k
+for k, (n, v) in {"/*BASE*/": (1, R("base.css")), "/*DATA*/": (1, body("data.csv")), "/*PREF*/": (1, body("pref.csv")), "/*MISC*/": (1, body("misc.csv")),
+                  "/*AREA*/": (1, ",".join(area)), "/*DESC*/": (2, desc), "/*YEARS*/": (1, years), "/*LEAD*/": (1, lead), "/*SUN*/": (1, sun), "/*Y*/": (2, str(year)),
+                  "/*PRESS*/": (1, area[-1]), "/*PR*/": (1, str(int(area[0]) - 2018)), "/*R*/": (2, str(year - 2018))}.items():
+    assert out.count(k) == n, k
     out = out.replace(k, v)
-if "proto" in sys.argv:
-    out = out.replace("<!--PROTO-->", '<div class="proto">試作。まだ公開していません</div>')
-    out = out.replace("</title>", '</title>\n<meta name="claude:search" content="日本のごみの埋立地があと何年で満杯になるかを、ごみ袋で埋まった穴の絵で見せるページの試作。10年の推移、ごみの量を変える計算、都道府県ごとの残りがある。">', 1)
-    for p in ("/", "/world/", "/gaika/"):
-        out = out.replace(f'<a href="{p}">', f'<a href="https://bichikun.com{p}">')
-else:
-    out = out.replace("<!--PROTO-->\n", "")
-Path(sys.argv[1]).write_text(out + "\n")
+OUT.parent.mkdir(exist_ok=True)
+OUT.write_text(out + "\n")
+print(desc)

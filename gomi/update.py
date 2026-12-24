@@ -1,6 +1,6 @@
 """環境省「日本の廃棄物処理」のPDFから埋立地の数字を取り、data.csv / pref.csv / misc.csv を作り直す
 
-公表は年1回（3月末ごろに前の年度の分）。新しい年度のPDFがなければ何もしない。
+公表は年1回（3月末ごろに前の年度の分）。新しい年度のPDFがなければ、いまの年度を読みなおす（あとからの訂正を拾うため）。
 読めない・計算が合わない・新しい年度が6月末を過ぎても出ないときは失敗する。
 area.csv（首都圏などの年数）は報道発表にしかないので手で足す。ページには何年度の数字かを出している。
 使い方: python3 gomi/update.py [年度]   pdftotext（poppler-utils と poppler-data）が必要
@@ -84,7 +84,9 @@ if t is None:
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     assert today <= datetime.date(last + 3, 6, 30) or len(sys.argv) > 1, f"{year}年度の数字が6月末を過ぎても出ていない。公表場所が変わったかも"
     print(f"{year}年度の公表はまだ")
-    sys.exit()
+    year = last
+    t = text(year)
+    assert t, f"{year}年度のPDFがなくなった"
 data, places, misc = parse(t, year, pref[1:])
 keep = [r for r in old[1:] if int(r[0]) < int(data[0][0])]
 save("data.csv", [old[0], *keep, *data])
