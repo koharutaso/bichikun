@@ -1,0 +1,31 @@
+name: 天然ガスの更新と見張り
+# 数字(CSV)が足されたらページとシェア用画像を作り直す。毎日、古くなっていないかも見て、おかしいときだけ失敗しGitHubからメールが届く
+on:
+  schedule:
+    - cron: "13 4 * * *"   # 日本時間 13:13
+  push:
+    branches: [main]
+    paths: [gas/**, .github/workflows/gas.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: gas
+jobs:
+  gas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 gas/update.py check
+      - if: github.event_name != 'schedule'
+        run: |
+          python3 gas/build.py
+          pip install --quiet playwright
+          python3 gas/og.py
+          git add public/gas
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "天然ガスのページを作り直す"
+          git pull -q --rebase origin main
+          git push
