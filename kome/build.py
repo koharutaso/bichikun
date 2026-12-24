@@ -16,7 +16,7 @@ desc = f"国の備蓄米は{n}万トン、日本人が食べる量の約{days}�
 out = R("page.html")
 for k, (c, v) in {"/*BASE*/": (1, R("base.css")), "/*STOCK*/": (1, json.dumps(stock)), "/*NOW*/": (1, json.dumps(now, ensure_ascii=False)),
                   "/*DESC*/": (2, desc), "/*VER*/": (1, f"{y}-{n}"), "/*ASOF*/": (1, f"{y}年6月末の数字"), "/*DAYS*/": (1, str(days)), "/*AMT*/": (1, f"{n}万トン"),
-                  "/*DIFF*/": (1, f"<i>{'▼' if d < 0 else '▲'}</i>{abs(d)}")}.items():
+                  "/*PREV*/": (1, str(py)), "/*DIFF*/": (1, f"<i>{'▼' if d < 0 else '▲'}</i>{abs(d)}")}.items():
     assert out.count(k) == c, k
     out = out.replace(k, v)
 OUT.parent.mkdir(parents=True, exist_ok=True)
