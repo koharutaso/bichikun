@@ -14,6 +14,7 @@
 - `.github/workflows/kome.yml` … 備蓄米のページの年1回の更新を忘れないための見張り。8月から12月の10日に、その年の数字がまだなければ失敗する
 - `nenkin/` … 姉妹ページ「年金の積立金、あとどれくらい？」（bichikun.com/nenkin-tsumitate）の材料。`update.py` がGPIFの数字を取り、`build.py` がページを、`og.py` がシェア用画像を作る。年金総額と人口は `page.html` の `PAY` と `POP`（年1回、手で直す）
 - `.github/workflows/nenkin.yml` … GPIFのページを毎日見に行く。変わったときだけ保存し、おかしいときだけ失敗する
+- `gomi/` … 「ごみの埋立地、あと何年で満杯？」（bichikun.com/gomi）の材料。`update.py` が環境省のPDFを読み（`.github/workflows/gomi.yml` で週1回）、`build.py` と `og.py` で組み立てる。`area.csv`（首都圏などの年数）と `page.html` の産業廃棄物の年数は、年1回手で足す。ほかのページからのリンクは貼らない
 - `.github/workflows/watch.yml` … 毎日の見張り。更新が止まったときだけ失敗する
 
 出典：資源エネルギー庁「石油備蓄の状況（推計値の速報）」をもとに加工

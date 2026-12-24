@@ -1,0 +1,34 @@
+name: ごみの埋立地の更新
+# 環境省の「日本の廃棄物処理」（年1回、3月末ごろ公表）を週に1度見にいき、変わったときだけページを作り直す
+# 読めない・計算が合わない・新しい年度が6月末を過ぎても出ないときは失敗し、GitHubからメールが届く
+on:
+  schedule:
+    - cron: "23 2 * * 1"   # 日本時間 月曜 11:23
+  push:
+    branches: [main]
+    paths: [gomi/**, .github/workflows/gomi.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: gomi
+jobs:
+  gomi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq poppler-utils poppler-data
+      - run: python3 gomi/update.py
+      - run: python3 gomi/build.py
+      - run: |
+          git diff --quiet public/gomi/index.html && exit 0
+          pip install --quiet playwright
+          python3 gomi/og.py
+      - run: |
+          git add gomi/*.csv public/gomi
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "ごみの埋立地の数字を更新"
+          git pull -q --rebase origin main
+          git push
