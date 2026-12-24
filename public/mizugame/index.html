@@ -49,8 +49,8 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 @media(min-width:760px){.low{position:absolute;right:max(5vw,16px);bottom:0;padding:0}.low .until{display:none}.poster{padding-bottom:14px}}
 @media(max-width:599px){.brand small{display:block;margin:2px 0 0}h1{margin-top:12px;font-size:min(28px,7.4vw)}}
 .seg{flex:1 1 0}.seg .num small{font-size:.55em}
-@media(min-width:760px){.least{padding-bottom:26px}}
-@media(max-width:599px){.oil{height:172px}.seg{flex-direction:column;justify-content:center;gap:4px;padding:0 4px;text-align:center}.kid{width:62px}}
+@media(min-width:760px){.least{padding-bottom:22px}}
+.ln{white-space:nowrap}@media(max-width:599px){.ln{display:block}.oil{height:172px}.seg{flex-direction:column;justify-content:center;gap:4px;padding:0 4px;text-align:center}.kid{width:62px}}
 </style>
 <header class="hero"><div class="poster">
 <div class="sun">前の日より<b id="diff"></b></div>
@@ -174,7 +174,7 @@ $('asof').textContent=`${N.d.getFullYear()}年${md(N.d)}時点${age>3?'（更新
 const pt=Math.round((N.total-Y.total)/cap(N)*1000)/10,ps=Math.abs(pt).toFixed(1);
 $('diff').innerHTML=(pt?`<i>${pt>0?'▲':'▼'}</i>${ps}`:'±0')+'<small>ポイント</small>';
 const g=R-LOW.rate;
-$('least').innerHTML=`過去最低の${LOW.rate}%より<span class="num">${Math.abs(g)}<small>ポイント${g<0?'少ない':'多い'}</small></span>${LOW.day}の記録`;
+$('least').innerHTML=`<span class="ln">${LOW.day}の</span><span class="ln">過去最低${LOW.rate}%より</span><span class="num">${Math.abs(g)}<small>ポイント${g<0?'少ない':'多い'}</small></span>`;
 for(const e of document.querySelectorAll('.until'))e.textContent=`3つの湖にいま${man(N.total)}。満水は${man(Math.round(cap(N)))}。`;
 const kid=k=>`<button class="kid" data-k="${k}" aria-label="${L[k]}の増減を見る">${jar(C[k],N[k+'_rate'],df(k,Y))}</button>`;
 $('oil').innerHTML=K.map(k=>`<div class="seg" style="--c:${C[k]}">${kid(k)}<div>${L[k]}<span class="num">${Math.round(N[k+'_rate'])}<small>%</small></span></div></div>`).join('');
