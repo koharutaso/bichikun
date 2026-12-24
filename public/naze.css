@@ -1,5 +1,6 @@
 /* 「なんでためるの？」「いつから？」のコーナー。3つのページで共通 */
-.naze h2,.naze h3{word-break:auto-phrase}
+/* 見出しは <wbr> の所と「、」のあとだけで改行する。Safariは auto-phrase に対応していない */
+.naze h2,.naze h3{word-break:keep-all;overflow-wrap:anywhere}
 .naze{background:#fff0a6;color:#3b1238}
 .naze ruby{ruby-position:over}.naze rt{font:700 .5em/1 "Zen Maru Gothic",sans-serif;letter-spacing:0}
 .naze h2+.say,.naze .say{font-weight:700;font-size:17px;line-height:2;margin-top:10px}
@@ -16,8 +17,9 @@
 .toki li:last-child{padding-bottom:0}.toki li:last-child::before{display:none}
 .toki li::after{content:"";position:absolute;left:3px;top:2px;width:32px;height:32px;border-radius:50%;border:3px solid #3b1238;background:radial-gradient(circle at 34% 32%,#fff 0 4px,#0000 4.6px) var(--pipe)}
 .toki .num{font-size:28px;line-height:36px}
-.toki h3{margin:2px 0 0;font-size:19px;font-weight:900;line-height:1.8}
-.toki p,.koma p{line-height:2;text-wrap:pretty}
+.toki h3{margin:2px 0 0;font-size:19px;font-weight:900;line-height:1.8;text-wrap:balance}
+/* text-wrap:pretty は使わない。Safariが全部の行を短くそろえて、右に大きな余白ができる */
+.toki p,.koma p{line-height:2}
 .moto{font-size:14px;margin-top:30px;max-width:none}
 .pyon{animation:pyon 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.pyon.b{animation-delay:-1.3s}
 @keyframes pyon{50%{transform:translateY(-6px)}}
