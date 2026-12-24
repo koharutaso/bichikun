@@ -3,6 +3,7 @@
 日本の石油備蓄日数を見やすく表示する非公式サイト（bichikun.com）。
 
 - `public/` … サイト本体。`data.csv` が日次データ
+- `public/naze.css` … 3ページ共通のコーナー「なんでためるの？」「いつから始まったの？」の見た目。文章と絵は `public/index.html`、`world/page.html`、`gaika/page.html` の `id="naze"` にある
 - `update.py` … PDFから読み取った数字を確かめて `data.csv` に足す（`add`）、形と新しさを調べる（`check`）
 - `og.py` … Xなどに貼ったときに出る画像 `og.png` を作る（数字が変わるたびにGitHubで自動実行）
 - `world/` … 姉妹ページ「世界のせきゆ びちくん」（bichikun.com/world）の材料。`update.py` が数字を取り、`build.py` が `public/world/index.html` を組み立てる
