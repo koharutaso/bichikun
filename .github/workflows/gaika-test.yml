@@ -1,0 +1,19 @@
+name: 外貨準備の取得テスト
+# 自動実行の環境から財務省と税関の数字を読めるかを確かめるだけ。何も書き込まず、公開もしない
+on:
+  push:
+    branches: [claude/project-thread-lvyw38]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set -o pipefail
+          python3 gaika/update.py | tee out.txt
+          echo "::notice::$(cat out.txt)"
+          echo "::notice::$(tail -13 gaika/imports.csv | tr '\n' ' ') $(tail -2 gaika/rates.csv | tr '\n' ' ')"
+          echo "::notice::$(git diff --stat | tail -1)"
