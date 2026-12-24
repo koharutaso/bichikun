@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>外貨準備、あとどれくらい？｜日本の外貨準備高の推移と内訳</title>
+<meta name="description" content="日本の外貨準備は1兆1,685億ドル（約186兆円）、輸入の約17か月分（2026年11月末、前の月より107億ドルへった）。2000年からの推移、証券・預金・金の内訳、円買い介入のあった月をグラフで見られる非公式サイト。">
+<link rel="canonical" href="https://bichikun.com/gaika/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="せきゆ びちくん">
+<meta property="og:title" content="外貨準備、あとどれくらい？｜日本の外貨準備高の推移と内訳">
+<meta property="og:description" content="日本の外貨準備は1兆1,685億ドル（約186兆円）、輸入の約17か月分（2026年11月末、前の月より107億ドルへった）。2000年からの推移、証券・預金・金の内訳、円買い介入のあった月をグラフで見られる非公式サイト。">
+<meta property="og:url" content="https://bichikun.com/gaika/">
+<meta property="og:image" content="https://bichikun.com/gaika/og.png?v=2026-11">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="積み上がった札束とコインと金の延べ棒と、日本の外貨準備が輸入の何か月分か">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-96.png?v=2" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>:root{color-scheme:only light;--bg:light-dark(#ffcfdc,#2a1030);--ink:light-dark(#3b1238,#ffeaf1);--panel:light-dark(#fff,#3a1a42);--line:light-dark(#f0dbe4,#573263);--sub:light-dark(#75506f,#d3b1cc);--n:light-dark(#2f62ff,#5b86ff);--p:light-dark(#f0522f,#f0603f);--j:light-dark(#0a9a8c,#12a594);--sea:light-dark(#8fd3f5,#214a7c);--sun:light-dark(#fff2a8,#ffe9a0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h2{font-size:clamp(24px,3.6vw,36px);line-height:1.3;text-wrap:balance}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button{font:700 16px "Zen Maru Gothic",sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:clamp(20px,3vw,34px) 0 0}
+.poster{width:100%;max-width:1240px;margin:auto;padding:0 max(5vw,16px);position:relative}
+.brand{font:900 clamp(19px,2.4vw,28px)/1.2 "Zen Maru Gothic",sans-serif}
+.brand small{font-weight:700;font-size:clamp(14px,1.6vw,18px);margin-left:14px}
+h1{font-size:clamp(28px,4.4vw,50px);margin-top:clamp(18px,2.6vw,30px)}
+h1 b{font-weight:400;font-size:clamp(104px,25vw,300px);line-height:1;letter-spacing:-.04em;margin:0 .09em 0 -.03em}
+h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-height:1}
+.sun{position:absolute;z-index:-1;right:-46px;top:-64px;width:clamp(178px,32vw,360px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:#3b1238;display:grid;place-content:center;text-align:center;padding:22px 30px 0 0;font-weight:900;font-size:clamp(14px,2.2vw,24px);line-height:1.3}
+.sun b{font:400 clamp(26px,5vw,56px)/1.2 "Mochiy Pop One",sans-serif;white-space:nowrap}
+.sun i{font:900 .7em "Zen Maru Gothic",sans-serif;margin-right:.15em;vertical-align:.1em}
+.low{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-top:10px;padding-bottom:16px}
+.low .until{font-size:14px;line-height:1.55;font-weight:700}
+.joint{display:flex;align-items:end;gap:8px;text-align:right;flex:none;font-weight:900;font-size:clamp(13px,1.8vw,21px);line-height:1.2;position:relative;z-index:2;margin-bottom:-34px}
+.joint .num,.seg .num{display:block;margin-top:.12em}
+.joint .num{font-size:clamp(25px,3.6vw,42px)}.joint span{padding-bottom:26px}
+.oil{display:flex;height:clamp(120px,17vw,184px);position:relative}
+.seg{position:relative;background:var(--c);color:#fff;font-weight:900;font-size:clamp(14px,2.3vw,26px);line-height:1.2;display:flex;align-items:center;gap:clamp(6px,2vw,24px);padding-left:clamp(8px,4vw,56px)}
+.seg::before{content:"";position:absolute;left:0;right:0;top:-10px;height:11px;background:radial-gradient(circle at 18px 15px,var(--c) 15px,#0000 15.6px) 0 0/36px 11px repeat-x}
+.seg .num{font-size:clamp(27px,5vw,60px);white-space:nowrap}
+.kid{flex:none;width:clamp(52px,9.4vw,112px);padding:0;border:0;background:none;animation:bob 3s ease-in-out infinite}
+.joint .kid{width:clamp(48px,7vw,84px);animation-delay:-2s}.seg+.seg .kid{animation-delay:-1s}
+.kid svg{display:block;width:100%}
+@keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
+@media(min-width:760px){.low{position:absolute;right:max(5vw,16px);bottom:0;padding:0}.low .until{display:none}.poster{padding-bottom:14px}}
+@media(max-width:599px){.brand small{display:block;margin:2px 0 0}h1{margin-top:12px;font-size:min(28px,7.4vw)}}
+
+
+.white{background:var(--panel)}
+.under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.under .until{flex:1 1 300px;font-weight:700;font-size:17px}
+.talk{border-radius:22px;padding:14px 20px;margin-top:20px;font-weight:700;background:var(--bg);max-width:none}
+.hint{font-size:14px;color:var(--sub);margin-top:8px}
+@media(max-width:759px){.under .until{display:none}.share{width:100%;justify-content:center}}
+
+
+.board{display:grid;gap:16px;margin-top:24px}
+@media(min-width:540px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:960px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--panel);border-radius:24px;padding:18px 20px}
+.card h3{margin:0;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
+.card h3 i{width:14px;height:14px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:var(--c)}
+.card .num{font-size:44px;margin-top:6px}.card .num small{font-size:17px}
+.card svg{display:block;width:100%;height:54px;margin:6px 0 8px}
+.card dl{margin:0;display:grid;grid-template-columns:1fr auto;font-size:15px}
+.card dd{margin:0;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+
+
+.chartHead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+.range{display:flex;gap:6px}
+.range button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:none}
+.range button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 0 6px;font-weight:700;font-size:15px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.plot{position:relative}#chart{display:block;width:100%;height:360px;touch-action:pan-y}
+#chart text{font:500 13px "Zen Maru Gothic",sans-serif;fill:var(--sub)}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:14px;padding:8px 14px;font-size:14px;line-height:1.5;white-space:pre;visibility:hidden}
+
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px 40px;margin-top:22px}
+.facts h3{margin:0 0 2px;font-size:20px;font-weight:900}.facts .num{font-size:40px}
+
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:14px}
+th,td{text-align:right;padding:9px 6px;border-bottom:2px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{font-weight:900;font-size:14px}td:nth-child(2){font-weight:900}
+#more{margin-top:18px;min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--ink);color:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px 56px}
+footer{font-size:15px}footer p+p{margin-top:10px}
+
+.proto{font-size:14px;font-weight:700;background:var(--ink);color:var(--panel);padding:8px max(5vw,16px);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+:root{--bg:#ffcfdc;--ink:#3b1238;--panel:#fff;--line:#f3dfe8;--sub:#75506f;--sun:#fff2a8;--lav:#dccfff;--butter:#fff0a6;--n:#5fdcae;--p:#74bcff;--g:#ffcd42;--j:#ff85b8;--nl:#12a578;--pl:#2f86ee;--gl:#dd9a00;--jl:#e8488b;--k:#3b1238}
+h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(100px,17vw,210px);margin:0 .06em}
+.amt{font-weight:900;font-size:clamp(16px,2.2vw,24px);line-height:1.5;margin-top:12px;max-width:none}
+.when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
+.poster{padding-bottom:0}
+.piles{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.6vw,22px);max-width:1320px;width:100%;margin:-34px auto 0;padding:0 max(2.5vw,12px);position:relative;z-index:1;pointer-events:none}
+.pile{pointer-events:auto;flex:var(--w) 0 0;border:0;background:none;padding:0;color:inherit;display:block}
+.pile svg{display:block;width:100%;height:auto;overflow:visible}
+.ground{background:var(--lav);position:relative;margin-top:-16px;padding:30px max(2.5vw,12px) 20px}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:radial-gradient(circle at 18px 16px,var(--lav) 16px,#0000 16.6px) 0 0/36px 12px repeat-x}
+.tags{display:flex;gap:clamp(8px,1.6vw,22px);max-width:1320px;margin:auto;position:relative}
+.tags div{flex:var(--w) 0 0;text-align:center;font-weight:900;font-size:clamp(14px,1.6vw,20px);line-height:1.25;white-space:nowrap}
+.tags .num{display:block;font-size:clamp(22px,3vw,40px);margin-top:.1em}
+.unit{text-align:center;max-width:none;font-weight:700;font-size:14px;margin-top:8px}
+.drop{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-70px)}}
+.hop{animation:hop 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{0%,60%,100%{transform:none}70%{transform:scale(1.08,.9)}82%{transform:translateY(-12px) scale(.96,1.05)}92%{transform:scale(1.05,.94)}}
+.count{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 10px}.count svg{width:34px;height:auto;overflow:visible}.count.b svg{width:50px}
+.pk{background:var(--lav)}.bt{background:var(--butter)}
+.leg i{border:2px solid var(--ink);border-radius:50%}.card h3 i{border-radius:50%;border:2px solid var(--ink)}
+.card .num{white-space:nowrap;font-size:30px}.card .num small{font-size:14px}
+.ways{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:24px 0 18px}
+.ways .card{padding:22px 24px}.ways .num{font-size:clamp(40px,5vw,58px);margin:8px 0}.ways .num small{font-size:22px}.ways p{font-size:15px}
+.scroll{overflow-x:auto}#more{display:block}
+@media(min-width:600px){.piles{margin-top:max(-13vw,-172px)}.pile:first-child,.tags div:first-child{order:9}}
+@media(max-width:599px){h1{font-size:min(26px,6.6vw);margin-top:66px}h1 b{font-size:min(100px,25vw)}h1 span{font-size:min(24px,6.4vw)}.sun{top:-84px;right:-34px;width:164px;font-size:13px;padding:72px 22px 0 0}.sun b{font-size:23px}.when{max-width:60%}.piles{flex-wrap:wrap;margin-top:6px;row-gap:0}.pile:first-child{flex:0 0 100%}.pile{padding-top:4px}.tags{flex-wrap:wrap;row-gap:10px}.tags div:first-child{flex:0 0 100%}.range{width:100%}.range button{flex:1;padding:0 8px}th,td{font-size:14px;padding:9px 3px}}
+</style></head><body>
+<header class="hero"><div class="poster"><div class="sun">前の月より<b id="diff"><i>▼</i>107</b>億ドル</div>
+<div class="when" id="asof">2026年11月末の数字</div>
+<h1>外貨準備、あとどれくらい？<span>輸入の約<b id="big">17</b>か月分</span></h1>
+<p class="amt" id="amt">1兆1,685億ドル（約186兆円）</p></div><div class="piles" id="piles"></div><div class="ground"><div class="tags" id="tags"></div><p class="unit">札束・コイン・金の延べ棒は、どれも1つで約100億ドル。数字の単位は億ドル。</p></div></header>
+<section class="band white" style="padding-block:28px 40px"><div class="in"><p style="font-weight:700;font-size:17px">外貨準備は、円が急に安くなったときなどに使う、国の外貨の蓄え。</p>
+<p class="talk" id="talk" aria-live="polite"></p><p class="hint">お金の山をタップすると、その中身の増減が出ます。上に乗っている子は、数に入っていません。</p></div></section>
+<section class="band"><div class="in"><h2>「あとどれくらい」を2つのものさしで</h2><div class="ways" id="ways"></div>
+<p class="hint" style="color:inherit">どちらも大きさをつかむための割り算です。輸入の支払いは、ふだんは企業などが自分のお金でしているので、この月数がすぎたら底をつくという意味ではありません。</p></div></section>
+<section class="band white"><div class="in"><div class="chartHead"><h2 id="story"></h2><div class="range" id="range"><button aria-pressed="false" data-n="13">1年</button><button aria-pressed="false" data-n="61">5年</button><button aria-pressed="true" data-n="0">全部</button></div></div>
+<div class="leg" id="leg"></div><div class="plot"><svg id="chart" role="img" aria-label="外貨準備高の月ごとの推移。数値は下の表にあります"></svg><div id="tip"></div></div>
+<p class="hint" id="chint"></p></div></section>
+<section class="band bt"><div class="in"><h2 id="bh"></h2><div class="board" id="board"></div></div></section>
+<section class="band white"><div class="in"><h2>ふえたり、へったりするのはなぜ？</h2><div class="facts">
+<div><h3>円を買い支えたとき</h3><p>円安を抑えるために、持っているドルを売って円を買う（為替介入）と、その分へる。</p></div>
+<div><h3>値段が動いたとき</h3><p>証券と金は、そのときの値段で数える。使っていなくても、値下がりすればへる。</p></div>
+<div><h3>為替が動いたとき</h3><p>ドル以外で持っている分もドルに直して数えるので、為替しだいで金額が変わる。</p></div></div></div></section>
+<section class="band pk"><div class="in"><h2>外貨準備の中身、なにが違うの？</h2><div class="facts">
+<div><h3>証券</h3><p>外国の国債など。準備のいちばん大きな部分。</p></div>
+<div><h3>預金</h3><p>外国の中央銀行などに預けている外貨。すぐに動かしやすい。</p></div>
+<div><h3>金</h3><p>国が持っている金。重さが同じでも、金の値段で金額が変わる。</p></div>
+<div><h3>IMFなど</h3><p>国際通貨基金（IMF）から引き出せる枠や、SDRという国際的な準備資産など。</p></div></div></div></section>
+<section class="band white"><div class="in two"><div><h2>記録</h2><div class="facts" id="rec" style="grid-template-columns:1fr"></div></div>
+<div><h2>月ごとの数字</h2><table><thead><tr><th>月末</th><th>合計</th><th>証券</th><th>預金</th><th>金</th></tr></thead><tbody id="rows"></tbody></table><p class="hint">単位は億ドル。</p><button id="more">全部の月を見る</button></div></div></section>
+<footer class="band"><div class="in"><p>数字の出典は財務省ウェブサイトの<a href="https://www.mof.go.jp/policy/international_policy/reference/official_reserve_assets/data/index.htm">「外貨準備等の状況」</a>と<a href="https://www.mof.go.jp/policy/international_policy/reference/feio/data/index.html">「外国為替平衡操作の実施状況」</a>、税関ウェブサイトの<a href="https://www.customs.go.jp/toukei/suii/html/time.htm">「貿易統計」</a>と<a href="https://www.customs.go.jp/tetsuzuki/kawase/index.htm">「外国為替相場」</a>（<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約 第1.0版</a>）。これらを加工して作成しています。「3か月分」の目安と限界は<a href="https://www.dir.co.jp/report/asia/asian_insight/20130919_007697.html">大和総研の解説</a>を参考にしました。</p>
+<p><span id="how"></span>1億ドル未満は四捨五入しているので、足し算が合わないことがあります。</p><p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p>
+<p>個人が作った非公式ページです。政府とは関係ありません。</p></div></footer>
+<script>{
+// 月末, 合計, 証券, 預金, 金（百万ドル）。残りがIMFなど
+const D=`2000-04,338582,252396,71713,6664
+2000-05,341136,255902,70792,6596
+2000-06,344846,261435,68510,6981
+2000-07,344881,262521,67909,6793
+2000-08,344853,265356,65388,6800
+2000-09,348948,267057,67914,6718
+2000-10,349055,268914,66583,6493
+2000-11,354558,273289,67555,6606
+2000-12,361638,279544,67668,6737
+2001-01,364219,281904,67992,6493
+2001-02,363690,282327,67114,6547
+2001-03,361472,281973,65828,6326
+2001-04,362611,283312,65579,6460
+2001-05,361904,282069,65808,6581
+2001-06,362666,284754,63829,6657
+2001-07,367676,288305,65155,6542
+2001-08,372217,290821,66805,6716
+2001-09,397015,302774,77899,7211
+2001-10,405701,320371,69658,6858
+2001-11,403880,324317,64250,6778
+2001-12,401959,322905,64822,6803
+2002-01,400877,320589,66092,6946
+2002-02,403486,324088,63682,7303
+2002-03,401518,327576,58099,7415
+2002-04,406700,330477,60635,7582
+2002-05,419652,337366,65966,8035
+2002-06,446198,363384,65466,7836
+2002-07,453091,369664,66516,7495
+2002-08,456069,371760,67228,7696
+2002-09,460725,375762,67334,7964
+2002-10,460975,375803,67779,7796
+2002-11,460472,378694,64368,7850
+2002-12,469728,387743,63715,8542
+2003-01,478593,392291,67547,9042
+2003-02,485265,398602,68472,8548
+2003-03,496181,409548,68230,8238
+2003-04,499442,409298,71693,8285
+2003-05,543088,441832,81959,8891
+2003-06,545618,443630,82943,8513
+2003-07,556836,442151,95507,8727
+2003-08,555088,443400,92107,9241
+2003-09,604873,467159,116960,9546
+2003-10,626269,483889,121794,9503
+2003-11,644569,505186,118598,9800
+2003-12,673529,525967,126823,10241
+2004-01,741246,556401,164544,9835
+2004-02,776857,584195,172398,9738
+2004-03,826577,625782,180237,10425
+2004-04,814969,623744,171730,9558
+2004-05,816848,637811,159338,9675
+2004-06,817951,658107,140506,9737
+2004-07,819203,661824,138235,9629
+2004-08,827954,686685,121687,10019
+2004-09,830992,688612,122553,10226
+2004-10,837878,696422,121248,10470
+2004-11,840087,696275,122866,11155
+2004-12,844543,699398,124866,10776
+2005-01,840966,696978,124225,10386
+2005-02,840564,696633,123848,10713
+2005-03,837718,696133,122422,10518
+2005-04,843601,702307,121900,10719
+2005-05,842468,700685,123179,10196
+2005-06,843537,703650,121317,10754
+2005-07,839378,700132,121543,10554
+2005-08,847766,707373,122508,10659
+2005-09,843563,703348,121507,11643
+2005-10,841792,700393,122783,11581
+2005-11,843268,702081,122188,12194
+2005-12,846897,706262,122551,12621
+2006-01,851666,710551,122295,13993
+2006-02,850058,710183,121401,13679
+2006-03,852030,710210,122438,14318
+2006-04,860242,717457,121773,15844
+2006-05,864112,719445,123357,16066
+2006-06,864878,722148,121880,15094
+2006-07,871938,727440,123160,15561
+2006-08,878748,735459,122403,15340
+2006-09,881273,737906,123201,14743
+2006-10,885554,740946,124635,14854
+2006-11,896949,750989,124956,15911
+2006-12,895320,749291,125305,15639
+2007-01,895383,749006,125526,16004
+2007-02,905048,758231,125802,16341
+2007-03,908958,762305,125678,16281
+2007-04,915623,768632,125645,16656
+2007-05,911137,765180,124939,16216
+2007-06,913572,768407,124354,16004
+2007-07,923718,778582,123956,16373
+2007-08,932157,785602,125265,16533
+2007-09,945601,797037,125501,18279
+2007-10,954484,804839,125420,19423
+2007-11,970185,820862,125227,19276
+2007-12,973365,823532,124455,20580
+2008-01,996044,844478,124004,22714
+2008-02,1007981,856769,122427,23901
+2008-03,1015587,866960,120705,22966
+2008-04,1003836,858761,118752,21428
+2008-05,996975,853511,116495,21792
+2008-06,1001549,859245,114206,22887
+2008-07,1004658,865267,111680,22585
+2008-08,996741,862287,108966,20494
+2008-09,995890,864223,105013,21761
+2008-10,977723,853022,102046,17979
+2008-11,1002861,878779,98128,20038
+2008-12,1030647,908015,95285,21281
+2009-01,1010958,890773,91684,22622
+2009-02,1009354,892340,87805,23422
+2009-03,1018549,905526,84204,22548
+2009-04,1011473,902495,80730,21730
+2009-05,1024012,915331,77126,23999
+2009-06,1019175,914522,73976,22991
+2009-07,1022657,921286,70646,23101
+2009-08,1042340,928704,66981,23508
+2009-09,1052598,938637,63605,24498
+2009-10,1056769,946107,59128,25586
+2009-11,1073712,962886,55528,28926
+2009-12,1049397,945058,51494,27161
+2010-01,1053070,953723,47345,26533
+2010-02,1051079,955919,42796,27266
+2010-03,1042715,952812,37701,27444
+2010-04,1046873,960224,33013,29012
+2010-05,1041318,960016,27619,29708
+2010-06,1050235,972040,23635,30605
+2010-07,1063513,987801,21960,28761
+2010-08,1070145,993822,20863,30655
+2010-09,1109591,1031682,19792,32156
+2010-10,1118121,1041171,17725,33133
+2010-11,1101031,1026365,15325,34037
+2010-12,1096185,1021985,13832,34695
+2011-01,1092980,1020591,13710,32647
+2011-02,1091485,1018354,12189,34714
+2011-03,1116025,1027573,13836,35403
+2011-04,1135549,1044784,12894,37777
+2011-05,1139524,1049259,12997,37801
+2011-06,1137809,1048622,12833,37039
+2011-07,1150877,1059532,11999,40065
+2011-08,1218501,1106948,28238,44617
+2011-09,1200593,1103731,19191,39856
+2011-10,1209882,1115845,13269,42366
+2011-11,1304763,1179497,45308,42955
+2011-12,1295841,1181027,39758,37666
+2012-01,1306668,1198056,27926,42906
+2012-02,1302877,1200540,21480,43546
+2012-03,1288703,1193315,17162,40901
+2012-04,1289542,1198093,12836,40625
+2012-05,1277716,1191481,12561,38330
+2012-06,1270547,1183193,12386,39327
+2012-07,1272777,1183515,13855,39905
+2012-08,1273242,1184305,13968,40557
+2012-09,1277000,1183815,14289,43694
+2012-10,1274160,1181973,14871,42291
+2012-11,1270848,1179516,15211,42464
+2012-12,1268125,1177832,15245,40939
+2013-01,1267299,1175347,16280,40957
+2013-02,1258809,1169427,17157,39081
+2013-03,1254356,1163863,17946,39321
+2013-04,1257964,1169951,18532,36141
+2013-05,1250243,1163222,19703,34309
+2013-06,1238713,1157455,18411,29326
+2013-07,1254033,1168661,18899,32340
+2013-08,1254204,1167050,18739,34314
+2013-09,1273446,1189025,17309,32636
+2013-10,1276751,1192624,17136,32574
+2013-11,1275352,1192645,17169,30826
+2013-12,1266815,1185830,16613,29560
+2014-01,1277058,1194982,16491,30777
+2014-02,1288206,1204657,16451,32636
+2014-03,1279346,1197495,15439,31780
+2014-04,1282822,1200547,16257,31700
+2014-05,1283920,1202989,16282,30766
+2014-06,1283921,1201708,14297,32353
+2014-07,1276027,1193676,15790,31620
+2014-08,1278011,1196822,15191,31633
+2014-09,1264405,1187638,13488,29929
+2014-10,1265925,1190655,13507,28643
+2014-11,1269079,1194071,13469,29099
+2014-12,1260548,1179359,20292,29504
+2015-01,1261103,1167587,32210,31006
+2015-02,1251112,1143191,48410,29868
+2015-03,1245316,1124518,63340,29203
+2015-04,1250073,1129517,62890,29037
+2015-05,1245755,1125516,62636,29312
+2015-06,1242935,1123229,62632,28810
+2015-07,1242316,1124758,62771,27024
+2015-08,1244150,1119146,68658,27924
+2015-09,1248936,1114865,78082,27407
+2015-10,1244211,1093953,93841,28105
+2015-11,1233008,1076245,102829,26126
+2015-12,1233214,1064227,114777,26134
+2016-01,1248107,1067634,125190,27353
+2016-02,1254149,1068486,125197,30381
+2016-03,1262099,1076126,125070,30434
+2016-04,1262509,1075380,125027,31630
+2016-05,1253967,1069261,124728,29821
+2016-06,1265402,1077607,125079,32494
+2016-07,1264750,1076267,125571,33017
+2016-08,1256053,1066903,126441,32210
+2016-09,1260145,1068188,128046,32537
+2016-10,1242792,1054462,125963,31295
+2016-11,1219291,1031886,127435,28984
+2016-12,1216903,1031902,125888,28516
+2017-01,1231573,1043826,126977,29837
+2017-02,1232340,1042763,127897,30891
+2017-03,1230330,1042952,125957,30626
+2017-04,1242295,1052925,127121,31157
+2017-05,1251868,1061544,127816,31151
+2017-06,1249847,1062210,125929,30562
+2017-07,1260040,1074963,122589,31185
+2017-08,1268006,1081532,122694,32272
+2017-09,1266310,1080790,122446,31567
+2017-10,1260925,1076041,122423,31249
+2017-11,1261242,1076384,122549,31496
+2017-12,1264283,1079459,122612,31897
+2018-01,1268535,1082243,122503,33091
+2018-02,1261749,1076009,122848,32422
+2018-03,1268287,1080727,124422,32570
+2018-04,1256018,1068584,124929,32308
+2018-05,1254477,1063435,129161,32115
+2018-06,1258748,1068386,129107,30765
+2018-07,1256276,1067226,128591,30039
+2018-08,1259305,1067254,132030,29583
+2018-09,1259673,1067658,132498,29209
+2018-10,1252873,1059856,132725,29891
+2018-11,1258264,1066004,131842,29955
+2018-12,1270975,1077824,131134,31531
+2019-01,1279297,1084831,131280,32555
+2019-02,1281846,1086966,131797,32454
+2019-03,1291813,1098444,130962,31870
+2019-04,1293499,1098066,131792,31548
+2019-05,1307975,1112922,131264,31874
+2019-06,1322279,1125615,130270,34665
+2019-07,1316452,1119115,130912,35122
+2019-08,1331583,1132148,130659,37602
+2019-09,1322581,1124348,130694,36542
+2019-10,1324468,1126020,129860,37173
+2019-11,1317322,1120782,130168,35923
+2019-12,1323750,1125048,130274,37469
+2020-01,1342267,1143435,129026,38976
+2020-02,1359036,1161926,126776,39606
+2020-03,1366177,1168262,127899,39584
+2020-04,1368567,1167833,126970,41892
+2020-05,1378239,1175985,127150,42530
+2020-06,1383164,1179056,126856,43499
+2020-07,1402475,1192089,127240,48341
+2020-08,1398516,1188509,126937,48156
+2020-09,1389779,1179103,129726,46422
+2020-10,1384372,1171657,131783,46298
+2020-11,1384615,1174513,131646,43363
+2020-12,1394680,1179613,132547,46526
+2021-01,1392058,1176850,133358,45854
+2021-02,1379412,1167264,133319,42878
+2021-03,1368465,1147660,140092,45995
+2021-04,1378467,1156492,138715,48079
+2021-05,1387508,1163025,137407,51677
+2021-06,1376478,1156782,136867,47956
+2021-07,1386504,1166411,135501,49658
+2021-08,1424284,1163323,134697,49362
+2021-09,1409309,1149860,135044,47402
+2021-10,1404520,1143440,134996,48119
+2021-11,1405754,1144721,134785,49078
+2021-12,1405750,1143851,135074,49505
+2022-01,1385932,1125046,134889,48829
+2022-02,1384573,1119806,135035,51946
+2022-03,1356071,1089379,136867,52825
+2022-04,1322193,1058328,137087,51985
+2022-05,1329651,1067545,136994,50011
+2022-06,1311254,1052734,136092,49421
+2022-07,1323034,1064930,137623,47691
+2022-08,1292072,1036781,136110,46671
+2022-09,1238056,985272,136112,45470
+2022-10,1194568,941331,137017,44580
+2022-11,1226332,968061,137091,47694
+2022-12,1227576,966703,137204,49295
+2023-01,1250228,985289,137223,52328
+2023-02,1226044,964999,137088,49627
+2023-03,1257061,991448,137301,53846
+2023-04,1265414,1000421,136533,53924
+2023-05,1254522,988105,138278,53430
+2023-06,1247179,984184,135968,52012
+2023-07,1253673,987946,136329,53600
+2023-08,1251171,986675,135711,52829
+2023-09,1237248,973710,136193,50876
+2023-10,1238000,961749,145275,54314
+2023-11,1269707,982657,153788,55362
+2023-12,1294637,1005227,154622,56095
+2024-01,1291792,1000806,155363,55846
+2024-02,1281484,989583,155659,55705
+2024-03,1290606,994868,155020,60229
+2024-04,1278977,978004,157709,62748
+2024-05,1231572,927579,158955,63870
+2024-06,1231495,928214,158257,63399
+2024-07,1219077,911134,158679,65993
+2024-08,1235749,923634,159007,68361
+2024-09,1254898,938409,159486,71533
+2024-10,1238950,921125,159346,74367
+2024-11,1238999,924013,159781,72106
+2024-12,1230715,917567,159570,71013
+2025-01,1240631,921498,159869,76485
+2025-02,1253281,933151,159863,77098
+2025-03,1272511,943250,160090,84728
+2025-04,1298249,961015,159726,89813
+2025-05,1298139,961262,159892,89147
+2025-06,1313782,975254,160019,89416
+2025-07,1304436,965568,161760,89726
+2025-08,1324210,981399,161069,93270
+2025-09,1341268,987914,160812,104045
+2025-10,1347378,989345,161297,109109
+2025-11,1359358,996419,161264,113993
+2025-12,1369775,1003757,160439,117172
+2026-01,1394750,1008357,161742,135502
+2026-02,1410699,1018350,161550,142042
+2026-03,1374734,1000090,161729,125343
+2026-04,1382994,1007241,162197,125425
+2026-05,1305874,931678,162235,123646
+2026-06,1287476,928581,161934,109505
+2026-07,1287099,927332,162285,109520
+2026-08,1207524,839559,155417,124103
+2026-09,1178396,821691,155222,113592
+2026-10,1179119,834555,150673,106437
+2026-11,1168458,831063,151645,99364`.trim().split('\n').map(l=>{const[m,...v]=l.split(','),[t,s,d,g]=v.map(Number);return{m,total:t,sec:s,dep:d,gold:g,imf:t-s-d-g}});
+// 円買い介入のあった月と金額（億円）
+const FX=[["2022-09", 28382], ["2022-10", 63498], ["2024-04", 59185], ["2024-05", 38700], ["2024-07", 55348], ["2026-04", 62787], ["2026-05", 54561], ["2026-07", 135279], ["2026-08", 18714]];
+// 月末をふくむ週の公示レートと、直近12か月の輸入額（百万円）
+const RATE=159.52,IMP=[["2025-11", 9447403], ["2025-12", 10353990], ["2026-01", 10350880], ["2026-02", 9523046], ["2026-03", 10350131], ["2026-04", 10224100], ["2026-05", 9894203], ["2026-06", 11338792], ["2026-07", 12154294], ["2026-08", 11163907], ["2026-09", 11517915], ["2026-10", 12246223]];
+const $=i=>document.getElementById(i),K=['sec','dep','gold','imf'],L={total:'合計',sec:'証券',dep:'預金',gold:'金',imf:'IMFなど'},C={total:'var(--ink)',sec:'var(--n)',dep:'var(--p)',gold:'var(--g)',imf:'var(--j)'},CL={total:'var(--ink)',sec:'var(--nl)',dep:'var(--pl)',gold:'var(--gl)',imf:'var(--jl)'};
+const O=v=>Math.round(v/100),f=v=>O(v).toLocaleString('ja-JP'),yo=v=>{const n=O(v);return n>=1e4?`${Math.floor(n/1e4)}兆${n%1e4?(n%1e4).toLocaleString('ja-JP'):''}`:n.toLocaleString('ja-JP')},ym=m=>`${+m.slice(0,4)}年${+m.slice(5)}月`,sg=n=>O(n)>0?`▲ ${f(n)}ふえた`:O(n)<0?`▼ ${f(-n)}へった`:'変わらず',sp=n=>O(n)>0?`${f(n)}億ドルふえた`:O(n)<0?`${f(-n)}億ドルへった`:'ほとんど変わらず';
+const N=D.at(-1),Y=D.at(-2),F=D.at(-13),yen=N.total*RATE,mon=yen/(IMP.reduce((a,q)=>a+q[1],0)/12);
+// お金の部品。どれも1ますが幅60
+const ST='stroke="var(--k)" stroke-width="2.4" stroke-linejoin="round"',
+bill=(c,b='#ff7fb0')=>`<g ${ST}><path d="M2 11 9 1h53l-7 10z" fill="${c}"/><path d="M55 11 62 1v20l-7 11z" fill="#fff"/><rect x="2" y="11" width="53" height="21" rx="2" fill="#fffdf6"/></g><path d="M5 17h47M5 22h47M5 27h47" stroke="${c}" stroke-width="2"/><path d="M20 11 27 1h13l-7 10v21H20z" fill="${b}" stroke="var(--k)" stroke-width="2"/><path d="M20 11h13" stroke="var(--k)" stroke-width="1.6"/>`,
+bar=c=>`<g ${ST}><path d="M10 10 16 2h36l-5 8z" fill="#fff3b8"/><path d="M47 10l5-8 9 20-5 10z" fill="#f0b63a"/><path d="M10 10h37l9 22H1z" fill="${c}"/></g><path d="M15 16h16" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`,
+coin=c=>`<g ${ST}><path d="M3 10v13c0 5 12 9 27 9s27-4 27-9V10z" fill="${c}"/><ellipse cx="30" cy="10" rx="27" ry="8.5" fill="${c}"/></g><ellipse cx="30" cy="10" rx="18" ry="5" fill="#fff" opacity=".6"/><path d="M12 22v6M22 24v6M38 24v6M48 22v6" stroke="#fff" stroke-width="2.4" opacity=".8"/>`;
+const eyes=m=>`<g fill="#3b1a44"><ellipse cx="33" cy="48" rx="5.5" ry="7.5"/><ellipse cx="67" cy="48" rx="5.5" ry="7.5"/></g><g fill="#fff"><circle cx="35" cy="45" r="2.4"/><circle cx="69" cy="45" r="2.4"/><circle cx="31.5" cy="51" r="1.2"/><circle cx="65.5" cy="51" r="1.2"/></g><g fill="#ff7fa8" opacity=".6"><ellipse cx="22" cy="60" rx="7" ry="4.5"/><ellipse cx="78" cy="60" rx="7" ry="4.5"/></g>${m>0?'<path d="M42 57q8 13 16 0z" fill="#d8396f" stroke="#3b1a44" stroke-width="2.5" stroke-linejoin="round"/>':'<path d="M44 63q6-6 12 0M25 37l9-4M75 37l-9-4" stroke="#3b1a44" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M79 47q5 7 0 9-5-2 0-9z" fill="#8fd0ff" stroke="#3b1a44" stroke-width="1.5"/>'}`;
+const body={sec:c=>`<rect x="6" y="20" width="88" height="62" rx="12" fill="${c}"/><path d="M42 20h16v10H42zM42 72h16v10H42z" fill="#ff8fb8"/>`,dep:c=>`<circle cx="50" cy="50" r="40" fill="${c}"/>`,gold:c=>`<path d="M22 20h56q5 0 7 5l11 50q1 7-6 7H10q-7 0-6-7l11-50q2-5 7-5z" fill="${c}"/>`,imf:c=>`<circle cx="50" cy="50" r="40" fill="${c}"/>`};
+const kid=(k,m,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><g class="hop"><g stroke="var(--k)" stroke-width="4" stroke-linejoin="round">${body[k](C[k])}</g>${eyes(m)}</g></g>`;
+// 1つ＝100億ドルで積む。札束は高さのちがう束の列、金は三角の山、コインは塔
+const heap=n=>{let b=1;while(b*(b+1)/2<n)b++;const P=[];for(let r=0;n>0;r++){const c=Math.min(b-r,n);for(let i=0;i<c;i++)P.push([(r+(b-r-c))*30+i*60,r*21]);n-=c}return{P,w:b*60+6}},
+stacks=n=>{const c=9,h=Array(c).fill(0),W=h.map((_,i)=>.32+Math.cos((i-4.2)/4.6*1.45));for(let q=0;q<n;q++){let b=0;W.forEach((w,i)=>{if(w/(h[i]+.6)>W[b]/(h[b]+.6))b=i});h[b]++}
+const P=[];for(let r=0;r<Math.max(...h);r++)h.forEach((v,i)=>{if(r<v)P.push([4+i*60+((i*5+r*7)%5-2)*1.7,r*21])});return{P,w:c*60+12}},
+tower=n=>{const h=[0,0,0];for(let i=0;i<n;i++)h[[1,0,1,2,0,1,2,0,2][i%9]]++;const P=[];[0,2,1].forEach(t=>{for(let r=0;r<h[t];r++)P.push([t===1?62:t===0?4:120,r*14-(t===1?-0:0)])});return{P,w:186}};
+const pile=k=>{const n=Math.max(1,Math.round(N[k]/1e4)),{P,w}=(k==='sec'?stacks:k==='gold'?heap:tower)(n),top=Math.max(...P.map(p=>p[1])),z=k==='sec'?1.05:.8,H=top+34+z*84,cx=P.filter(p=>p[1]===top).reduce((a,p,_,A)=>a+p[0]/A.length,0)+30;
+const one=k==='sec'?bill(C[k]):k==='gold'?bar(C[k]):coin(C[k]);
+return{w,h:`<button class="pile" data-k="${k}" style="--w:${w}" aria-label="${L[k]}の増減を見る"><svg viewBox="0 0 ${w} ${H}" aria-hidden="true">${P.map((p,i)=>`<g transform="translate(${p[0]} ${H-34-p[1]})"><g class="drop" style="animation-delay:${Math.round(i/P.length*900)}ms">${one}</g></g>`).join('')}${kid(k,N[k]-Y[k],cx-50*z,H-34-top-z*(k==='dep'||k==='imf'?80:76),z)}</svg></button>`}};
+$('big').textContent=Math.round(mon);$('asof').textContent=`${ym(N.m)}末の数字`;$('diff').innerHTML=`<i>${N.total<Y.total?'▼':'▲'}</i>${f(Math.abs(N.total-Y.total))}`;
+$('how').textContent=`輸入の月数は、外貨準備を${ym(N.m)}末の週に税関が公示したレート（1ドル${RATE}円）で円に直し、${ym(IMP[0][0])}から${ym(IMP.at(-1)[0])}までの輸入額の平均で割ったもの。最近の輸入額は、あとから訂正されることがあります。`;
+$('amt').textContent=`${yo(N.total)}億ドル（約${Math.round(yen/1e6)}兆円）`;
+const PL=K.map(k=>[k,pile(k)]);
+$('piles').innerHTML=PL.map(q=>q[1].h).join('');$('tags').innerHTML=PL.map(([k,q])=>`<div style="--w:${q.w}">${L[k]}<span class="num">${f(N[k])}</span></div>`).join('');
+const talk=k=>$('talk').textContent=`${L[k]}：前の月から${sp(N[k]-Y[k])}。1年前からは${sp(N[k]-F[k])}。`;talk('gold');
+document.addEventListener('click',e=>{const b=e.target.closest('.pile');if(b)talk(b.dataset.k)});
+const fy=FX.at(-1)[0].slice(0,4),FY=FX.filter(q=>q[0].startsWith(fy)),m1=+FY[0][0].slice(5),m2=+FY.at(-1)[0].slice(5),span=`${fy}年${m1}月${m2>m1?`から${m2}月`:''}`,sum=FY.reduce((a,q)=>a+q[1],0),cnt=yen/100/sum;
+$('ways').innerHTML=`<div class="card"><h3>輸入で数えると</h3><div class="num">約${mon.toFixed(1)}<small>か月分</small></div><div class="count" role="img" aria-label="目安の3か月分に対して約${mon.toFixed(1)}か月分">${Array.from({length:Math.round(mon)},(_,i)=>`<svg viewBox="0 0 60 34">${coin(i<3?C.imf:C.gold)}</svg>`).join('')}</div><p>コイン1枚が1か月分。ピンクの3枚が、昔からよく使われる目安の「3か月分」。いまは国をまたぐお金の動きが大きいので、これだけでは足りるか決められないとも言われる。</p></div>
+<div class="card"><h3>為替介入で数えると</h3><div class="num">約${cnt.toFixed(1)}<small>回分</small></div><div class="count b" role="img" aria-label="${span}の介入は外貨準備の約${Math.round(100/cnt)}%">${Array.from({length:Math.round(cnt)},()=>`<svg viewBox="0 0 64 34">${bill(C.sec)}</svg>`).join('')}</div><p>${span}の円買い介入、合計${(sum/1e4).toFixed(1)}兆円を1回と数えた場合。札束1つが1回分。外貨準備をぜんぶ売れるとは限らない。</p></div>`;
+$('bh').textContent=`${+N.m.slice(5)}月末の外貨ボード`;
+$('board').innerHTML=['total',...K.slice(0,3)].map(k=>{const S=D.slice(-13).map(q=>q[k]),lo=Math.min(...S),hi=Math.max(...S);return`<div class="card" style="--c:${C[k]}"><h3><i></i>${L[k]}</h3><div class="num">${yo(N[k])}<small> 億ドル</small></div><svg viewBox="0 0 200 54" preserveAspectRatio="none" role="img" aria-label="1年間の動き"><polyline points="${S.map((v,i)=>`${i/12*200},${50-(v-lo)/(hi-lo)*46}`).join(' ')}" fill="none" stroke="${CL[k]}" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><dl>${[['前の月',Y],['3か月前',D.at(-4)],['1年前',F]].map(([a,q])=>`<dt>${a}から</dt><dd>${sg(N[k]-q[k])}</dd>`).join('')}</dl></div>`}).join('');
+$('leg').innerHTML=K.map(k=>`<span style="--c:${C[k]}"><i></i>${L[k]}</span>`).join('')+'<span>▼ 円買い介入があった月</span>';
+let all=false;const rows=()=>$('rows').innerHTML=D.slice(all?0:-13).reverse().map(q=>`<tr><td>${q.m.slice(2,4)}年${+q.m.slice(5)}月</td><td>${f(q.total)}</td><td>${f(q.sec)}</td><td>${f(q.dep)}</td><td>${f(q.gold)}</td></tr>`).join('');rows();
+$('more').onclick=()=>{all=!all;$('more').textContent=all?'たたむ':'全部の月を見る';rows()};
+const mx=D.reduce((a,q)=>q.total>a.total?q:a),mn=D.reduce((a,q)=>q.total<a.total?q:a);
+$('rec').innerHTML=[['いちばん多かった月',mx],['いちばん少なかった月',mn]].map(([a,q])=>`<div><h3>${a}</h3><div class="num" style="font-size:34px">${yo(q.total)}億ドル</div><p>${ym(q.m)}末</p></div>`).join('')+`<p>${ym(D[0].m)}末から数えた記録。</p>`;
+let G,num=0;function draw(){const s=$('chart'),A=num?D.slice(-num):D,n=A.length,W=s.clientWidth,H=360,l=52,r=8,t=26,b=30,x=i=>l+i*(W-l-r)/(n-1),y=v=>H-b-v*(H-t-b)/1.5e6;
+let h=[0,3,6,9,12,15].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v*1e5)}" y2="${y(v*1e5)}" stroke="var(--line)"/><text x="0" y="${y(v*1e5)+4}">${v===0?'0':v===15?'1.5兆$':v===12?'1.2兆$':v+'千億$'}</text>`).join(''),base=A.map(()=>0);
+for(const k of K){const up=A.map((q,i)=>base[i]+q[k]);h+=`<path d="M${up.map((v,i)=>x(i)+' '+y(v)).join('L')}L${base.map((v,i)=>x(i)+' '+y(v)).reverse().join('L')}Z" fill="${C[k]}" stroke="var(--panel)" stroke-width="${n>100?.6:1.5}"/>`;base=up}
+let last=-99;A.forEach((q,i)=>{const yr=+q.m.slice(0,4),mo=+q.m.slice(5),ok=n<=13?mo%3===2:n<=61?mo===1:mo===1&&yr%5===0;if(ok&&x(i)-last>40&&x(i)<=W-r+1){last=x(i);h+=`<text x="${Math.min(x(i),W-20)}" y="${H-8}" text-anchor="middle">${n<=13?mo+'月':yr+(W>600?'年':'')}</text>`}
+if(FX.some(z=>z[0]===q.m))h+=`<path d="M${x(i)-6} 6h12l-6 10z" fill="var(--ink)"/>`});
+s.innerHTML=h+`<line id="cur" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`;G={A,n,l,r,W,x};
+const a=A[0],m=A.reduce((p,q)=>q.total>p.total?q:p);$('story').textContent=num===13?`1年で${f(Math.abs(N.total-a.total))}億ドル${N.total<a.total?'へった':'ふえた'}`:num?`5年で${f(Math.abs(N.total-a.total))}億ドル${N.total<a.total?'へった':'ふえた'}`:`${+a.m.slice(0,4)}年の約${(N.total/a.total).toFixed(1)}倍。いちばん多かった${ym(m.m)}からは${f(m.total-N.total)}億ドルへった`;
+$('chint').textContent='グラフをなぞると、その月の数字が出ます。積み重ねた高さが合計です。月末に近い介入は、次の月の数字に表れることがあります。'}
+const hover=e=>{const i=Math.max(0,Math.min(G.n-1,Math.round((e.clientX-$('chart').getBoundingClientRect().left-G.l)*(G.n-1)/(G.W-G.l-G.r)))),q=G.A[i],T=$('tip'),X=G.x(i),c=$('cur'),z=FX.find(v=>v[0]===q.m);c.setAttribute('x1',X);c.setAttribute('x2',X);c.setAttribute('visibility','visible');
+T.textContent=`${ym(q.m)}末　${yo(q.total)}億ドル\n${K.slice(0,2).map(k=>L[k]+' '+f(q[k])).join('　')}\n${K.slice(2).map(k=>L[k]+' '+f(q[k])).join('　')}${z?`\n円買い介入 ${z[1].toLocaleString('ja-JP')}億円`:''}`;T.style.visibility='visible';T.style.left=Math.max(0,X>G.W/2?X-T.offsetWidth-10:Math.min(G.W-T.offsetWidth,X+10))+'px'},hide=()=>{$('tip').style.visibility='hidden';$('cur')?.setAttribute('visibility','hidden')};
+$('chart').addEventListener('pointermove',hover);$('chart').addEventListener('pointerdown',hover);$('chart').addEventListener('pointerleave',hide);
+$('range').onclick=e=>{const q=e.target.closest('button');if(!q)return;num=+q.dataset.n;for(const o of $('range').children)o.setAttribute('aria-pressed',o===q);hide();draw()};
+draw();new ResizeObserver(draw).observe($('chart'));
+}</script>
+<script>{
+// アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
+if(/^(www\.)?bichikun\.com$/.test(location.hostname)){
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z68N56NHBJ';document.head.append(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-Z68N56NHBJ',{allow_google_signals:false,allow_ad_personalization_signals:false});
+}}</script></body></html>

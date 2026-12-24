@@ -4,7 +4,7 @@
   intervention.csv 円買い介入（月ごと、億円）
   imports.csv      輸入額（月ごと、百万円）
   rates.csv        月末をふくむ週に税関が公示する1ドルの円。最新の週しかCSVがないので、毎回ためていく"""
-import calendar, csv, datetime as dt, io, re, sys, urllib.request
+import calendar, csv, datetime as dt, io, re, sys, time, urllib.request
 from pathlib import Path
 B = "https://www.mof.go.jp/policy/international_policy/reference/"
 RES = B + "official_reserve_assets/historical.csv"
@@ -18,11 +18,15 @@ class Problem(Exception):
     pass
 
 def text(url):
-    try:
-        with urllib.request.urlopen(url, timeout=60) as r:
-            raw = r.read()
-    except OSError as e:
-        raise Problem(f"{url} を読めない: {e}")
+    for i in range(3):      # 一時的な不調なら、少し待ってやり直す
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                raw = r.read()
+            break
+        except OSError as e:
+            if i == 2:
+                raise Problem(f"{url} を読めない: {e}")
+            time.sleep(30)
     try:
         return raw.decode("utf-8-sig")
     except UnicodeDecodeError:
