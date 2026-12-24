@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>世界の石油備蓄マップ｜どの国にどれだけ？｜世界のせきゆ びちくん</title>
+<meta name="description" content="世界地図の国にカーソルを合わせると、その国の石油備蓄量がタンク型のメスシリンダーに注がれる。日本・中国・アメリカ・ヨーロッパなど/*COUNT*/か国を、量と「輸入の何日分」で見くらべられる非公式サイト。">
+<link rel="canonical" href="https://bichikun.com/world/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="せきゆ びちくん">
+<meta property="og:title" content="世界の石油備蓄マップ｜どの国にどれだけ？｜世界のせきゆ びちくん">
+<meta property="og:description" content="世界地図の国にカーソルを合わせると、その国の石油備蓄量がタンク型のメスシリンダーに注がれる。日本・中国・アメリカ・ヨーロッパなど/*COUNT*/か国を、量と「輸入の何日分」で見くらべられる非公式サイト。">
+<meta property="og:url" content="https://bichikun.com/world/">
+<meta property="og:image" content="https://bichikun.com/world/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="国ごとに色分けした世界地図と、石油の入ったメスシリンダー">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-96.png?v=2" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<!-- 国旗: flag-icons
+The MIT License (MIT)
+
+Copyright (c) 2013 Panayiotis Lipiridis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>/*BASE*/
+:root{--bg:light-dark(#8fd3f5,#173a63);--ink:light-dark(#3b1238,#ffeaf1);--land:light-dark(#fffaf0,#54406a);--edge:light-dark(#8a6a86,#1b1030);--c1:light-dark(#ffd3a1,#8a4a3a);--c2:light-dark(#ff9d63,#c25a35);--c3:light-dark(#f0522f,#f07a45);--c4:light-dark(#a3200f,#ffc08a);--pick:#ffe02e;--glass:light-dark(#ffffffb8,#ffffff1c)}
+h1 span{display:inline-block;font-size:inherit;line-height:inherit}
+h1{font-size:clamp(25px,3.05vw,43px);margin:6px 0 0;text-wrap:balance}
+.hd{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);margin-bottom:16px}.drum{flex:none;width:clamp(66px,7.4vw,98px);animation:bob 3s ease-in-out infinite}
+.side h2{display:flex;align-items:center;justify-content:center;gap:10px}#flag{flex:none;width:44px;height:33px;border-radius:5px;border:2px solid var(--ink);background:#fff url(/world/flags.webp) 0 0/1400% auto}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,27vw,360px);gap:clamp(10px,2vw,28px);max-width:1400px;margin:auto;padding:clamp(16px,2.2vw,28px) max(3vw,16px) 34px;align-items:center}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.range{flex-wrap:wrap}.tools .range button{padding:0 14px}
+#map{display:block;width:100%;aspect-ratio:4000/2189;cursor:pointer;touch-action:manipulation;overflow:hidden;border-radius:22px;background:light-dark(#b9e5fb,#0f2b4d)}
+#map path{fill:var(--land);stroke:var(--edge);stroke-width:.6px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map .q1{fill:var(--c1)}#map .q2{fill:var(--c2)}#map .q3{fill:var(--c3)}#map .q4{fill:var(--c4)}
+#map path.on{fill:var(--pick);stroke:var(--ink);stroke-width:1.7px}
+#map circle{stroke:var(--edge);stroke-width:1px;vector-effect:non-scaling-stroke}#map circle.on{fill:var(--pick);stroke:var(--ink);stroke-width:2.6px}
+.leg{margin:10px 0 0;font-size:14px}.leg i{border:1px solid var(--edge)}
+.side{display:grid;justify-items:center;text-align:center}
+.side h2{font-size:clamp(22px,2.3vw,31px);min-height:1.3em}
+.side .num{font-size:clamp(38px,4.4vw,60px);white-space:nowrap}.side .num small{font-size:.42em;margin-left:.15em}.side .num.none{font-size:30px}
+.side .also{font-weight:900}.side .note{font-size:14px;line-height:1.55;margin-top:6px;min-height:4.7em;text-wrap:pretty}
+#tank{display:block;width:min(100%,320px);height:clamp(250px,30vw,390px);margin:4px 0}
+#tank{overflow:visible}#tank text{font:900 21px "Zen Maru Gothic",sans-serif;fill:var(--ink)}
+#liq,#liq2{transition:transform .7s cubic-bezier(.3,1.3,.5,1)}#wave{animation:w 2.6s linear infinite}@keyframes w{to{transform:translateX(-40px)}}
+#kid{animation:bob 3s ease-in-out infinite;transform-origin:150px 0}
+select{font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:22px;min-height:44px;padding:0 14px;max-width:100%;align-self:start}
+.rank{display:grid;gap:3px;margin-top:22px}
+.rank button{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:12px;align-items:center;min-height:44px;border:0;background:none;padding:0 6px;text-align:left;border-radius:12px}
+.rank button:hover{background:var(--line)}.rank span{line-height:1.25}
+.rank em{display:flex;align-items:center;gap:8px;font-style:normal;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank i{height:22px;min-width:3px;border-radius:0 11px 11px 0;background:var(--c3);flex:none}.rank .g i{background:repeating-linear-gradient(115deg,var(--c3) 0 7px,var(--c2) 7px 14px)}
+.ninety{font-weight:700;margin-top:10px;max-width:none}
+.facts p{font-size:16px}
+.cmp{position:relative}.cmp .rank{position:relative;z-index:1}.depot{display:block;pointer-events:none}.pet{animation:hop 2.8s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-7px)}}
+:root{--grass:light-dark(#a9e2c4,#24665f)}
+@media(min-width:1000px){.depot{position:absolute;right:0;top:590px;width:33%}}
+@media(max-width:999px){.cmp{display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,30vw,220px);column-gap:14px;align-items:center}.cmp .rank{grid-column:1/3}.cmp .depot{grid-column:2;grid-row:1/3;width:100%}.cmp h2{align-self:end}.cmp .ninety{align-self:start}}
+.tojapan{text-align:center;margin-top:clamp(32px,4vw,52px)}.tojapan a{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:8px 28px 8px 16px;border-radius:40px;background:light-dark(#ffcfdc,#5a2a66);border:3px solid var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,21px);line-height:1.3;text-decoration:none}.tojapan svg{width:38px;flex:none}.tojapan i{font-style:normal;transition:transform .2s}.tojapan a:hover i{transform:translateX(5px)}
+.guide{padding-bottom:0}.lane{position:relative;overflow:hidden;margin:clamp(22px,4vw,44px) calc(-1*max(5vw,16px)) 0;padding:0 max(7vw,18px);border-bottom:22px solid light-dark(#75506f,#0d2342)}
+.lane::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--ink)}
+.truck{display:block;width:clamp(170px,25vw,290px);margin:0 0 -3px auto;overflow:visible}
+.wait .truck{transform:translateX(-100vw)}.go .truck{animation:drive 11s cubic-bezier(.3,.35,.4,1) both}@keyframes drive{from{transform:translateX(-100vw)}}
+.go .wh{animation:roll 11s cubic-bezier(.3,.35,.4,1) both}@keyframes roll{from{transform:rotate(-2200deg)}}.go .body{animation:jig .5s ease-in-out 21}@keyframes jig{50%{transform:translateY(-2px)}}
+.puff{visibility:hidden}.go .puff{visibility:visible;animation:puff .9s ease-out 12 both}@keyframes puff{from{transform:none;opacity:.35}to{transform:translate(-26px,-14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wait .truck{transform:none}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr);padding-bottom:26px}.side{grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:12px;text-align:left;justify-items:start;grid-template-rows:repeat(4,auto) 1fr}#tank{grid-row:1/6;height:300px;align-self:center}#tank text{font-size:27px}.side h2{min-height:0;margin-top:14px;justify-content:flex-start;gap:8px}#flag{width:36px;height:27px}.side .num{font-size:min(40px,8.7vw)}.side .num.none{font-size:22px}.side .note{min-height:7.8em;font-size:13px}.tools .range button{padding:0 11px;font-size:15px}}
+</style></head><body>
+<header><div class="stage"><div><div class="hd"><svg class="drum" viewBox="6 1 52 62" aria-hidden="true"><path d="M10 13v38c0 5 10 9 22 9s22-4 22-9V13z" fill="#f0522f" stroke="#3b1238" stroke-width="4" stroke-linejoin="round"/><path d="M10 25c0 5 10 8 22 8s22-3 22-8" fill="none" stroke="#3b1238" stroke-width="3"/><ellipse cx="32" cy="13" rx="22" ry="8" fill="#ff8a63" stroke="#3b1238" stroke-width="4"/><ellipse cx="41" cy="13" rx="5" ry="2.6" fill="#3b1238"/><g fill="#2a0d28"><ellipse cx="23" cy="42" rx="3.8" ry="5"/><ellipse cx="41" cy="42" rx="3.8" ry="5"/></g><g fill="#fff"><circle cx="24.3" cy="40" r="1.5"/><circle cx="42.3" cy="40" r="1.5"/></g><g fill="#ffd0dc"><ellipse cx="16.5" cy="48" rx="3.6" ry="2.6"/><ellipse cx="47.5" cy="48" rx="3.6" ry="2.6"/></g><path d="M27 48q5 6 10 0" stroke="#2a0d28" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div><div class="brand">世界のせきゆ びちくん</div><h1><span>世界の石油備蓄、</span><wbr><span>どの国にどれだけ？</span></h1></div></div><div class="tools"><div class="range" id="mode" role="group" aria-label="見るもの"><button data-m="v" aria-pressed="true">量</button><button data-m="d" aria-pressed="false">輸入の何日分</button></div>
+<div class="range" id="zoom" role="group" aria-label="地図の範囲"><button data-z="w" aria-pressed="true">世界</button><button data-z="e" aria-pressed="false">ヨーロッパ</button><button data-z="a" aria-pressed="false">アジア</button></div></div>
+<svg id="map" role="img" aria-label="国別の石油備蓄の世界地図。下の「国をえらぶ」からも同じ数字が見られます"></svg>
+<div class="leg" id="leg"></div></div>
+<div class="side" id="side"><h2><i id="flag" aria-hidden="true"></i><span id="name" aria-live="polite"></span></h2><svg id="tank" viewBox="0 0 300 390" aria-hidden="true"></svg><div class="num" id="val"></div><div class="also" id="also"></div><p class="note" id="note"></p><select id="pick" aria-label="国をえらぶ"></select></div></div></header>
+<section class="band white"><div class="in cmp"><h2 id="rh"></h2><p class="ninety" id="rp"></p><svg class="depot" viewBox="0 0 380 310" aria-hidden="true"><ellipse cx="190" cy="280" rx="182" ry="24" fill="var(--grass)"/>
+<g stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M190 52V14" fill="none"/><path class="flagw" d="M192 14q14-8 26 0t24 0v20q-12 8-24 0t-26 0z" fill="#fff2a8"/>
+<path d="M62 92v170c0 14 56 24 128 24s128-10 128-24V92z" fill="#ffb9cb"/><path d="M62 218v44c0 14 56 24 128 24s128-10 128-24v-44c0 14-56 24-128 24S62 232 62 218z" fill="#f0522f"/>
+<path d="M62 92q0-14 128-42 128 28 128 42c0 14-56 24-128 24S62 106 62 92z" fill="#ff8a63"/><path d="M84 132v62" stroke="#fff" stroke-width="9" opacity=".75" fill="none"/>
+<path d="M306 270V256H294V239H282V222H270V205H258V188H246V171H234V154H222V137" fill="none"/><path d="M306 256V228L228 118V137M270 205v-27" fill="none" stroke-width="3.5"/></g><g transform="translate(144 164) scale(1.2)"><g fill="#2a0d28"><ellipse cx="-19" cy="0" rx="6" ry="8.5"/><ellipse cx="19" cy="0" rx="6" ry="8.5"/></g><circle cx="-16.5" cy="-3.5" r="2.4" fill="#fff"/><circle cx="21.5" cy="-3.5" r="2.4" fill="#fff"/><g fill="#ff8fa8"><ellipse cx="-34" cy="13" rx="8" ry="5"/><ellipse cx="34" cy="13" rx="8" ry="5"/></g><path d="M-9 11q9 9 18 0" stroke="#2a0d28" stroke-width="4.5" stroke-linecap="round" fill="none"/></g>
+<path d="M38 284v-17" stroke="#0a9a8c" stroke-width="4" stroke-linecap="round"/><g fill="#ff8fa8"><circle cx="38" cy="258" r="5"/><circle cx="44" cy="264" r="5"/><circle cx="38" cy="270" r="5"/><circle cx="32" cy="264" r="5"/></g><circle cx="38" cy="264" r="4" fill="#fff2a8"/><path d="M16 276v-17" stroke="#0a9a8c" stroke-width="4" stroke-linecap="round"/><g fill="#ffc22e"><circle cx="16" cy="250" r="5"/><circle cx="22" cy="256" r="5"/><circle cx="16" cy="262" r="5"/><circle cx="10" cy="256" r="5"/></g><circle cx="16" cy="256" r="4" fill="#fff2a8"/><path d="M346 286v-17" stroke="#0a9a8c" stroke-width="4" stroke-linecap="round"/><g fill="#ff8fa8"><circle cx="346" cy="260" r="5"/><circle cx="352" cy="266" r="5"/><circle cx="346" cy="272" r="5"/><circle cx="340" cy="266" r="5"/></g><circle cx="346" cy="266" r="4" fill="#fff2a8"/>
+<g class="pet"><path d="M334 214c4 13 21 22 21 36a21 19 0 0 1-42 0c0-14 17-23 21-36z" fill="#5b86ff" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><g fill="#2a0d28"><ellipse cx="327" cy="249" rx="2.8" ry="4"/><ellipse cx="341" cy="249" rx="2.8" ry="4"/></g><path d="M330 256q4 4 8 0" stroke="#2a0d28" stroke-width="2.6" stroke-linecap="round" fill="none"/></g></svg><div class="rank" id="rank"></div></div></section>
+<section class="band guide"><div class="in"><h2>数字の見かた</h2><div class="facts">
+<div><h3>国によって数えかたが違う</h3><p>日本とヨーロッパの国は、国の分に、法律で決められた会社などの分を足した量。アメリカ、韓国、インドは国の分だけ。サウジアラビア、イラン、UAEは、国などが陸上に置いている分の推計。中国は会社の在庫も入った推計。きっちりした順位ではなく、だいたいの大きさとして見てください。</p></div>
+<div><h3>「90日分」が目安</h3><p>国際エネルギー機関（IEA）に入っている国は、輸入量の90日分以上をためておく約束。EUにもほぼ同じ決まりがある。2026年は各国が協力して備蓄を放出したこともあり、下回っている国が多い。</p></div>
+<div><h3>「数字なし」は、ゼロではない</h3><p>自由に使える公的な統計に、数字が見つからなかった国。備蓄を持っていても、ここには出ていません。</p></div>
+<div><h3>日本の日数は、なぜ2つある？</h3><p>輸入量で割る国際的な数えかただと<span id="jd"></span>日分。<a href="https://bichikun.com/">せきゆ びちくん</a>の日数は国内で使う量で割るので、もっと大きくなります。</p></div></div><div class="tojapan"><a href="/"><svg viewBox="6 1 52 62" aria-hidden="true"><path d="M10 13v38c0 5 10 9 22 9s22-4 22-9V13z" fill="#f0522f" stroke="#3b1238" stroke-width="4" stroke-linejoin="round"/><path d="M10 25c0 5 10 8 22 8s22-3 22-8" fill="none" stroke="#3b1238" stroke-width="3"/><ellipse cx="32" cy="13" rx="22" ry="8" fill="#ff8a63" stroke="#3b1238" stroke-width="4"/><ellipse cx="41" cy="13" rx="5" ry="2.6" fill="#3b1238"/><g fill="#2a0d28"><ellipse cx="23" cy="42" rx="3.8" ry="5"/><ellipse cx="41" cy="42" rx="3.8" ry="5"/></g><g fill="#fff"><circle cx="24.3" cy="40" r="1.5"/><circle cx="42.3" cy="40" r="1.5"/></g><g fill="#ffd0dc"><ellipse cx="16.5" cy="48" rx="3.6" ry="2.6"/><ellipse cx="47.5" cy="48" rx="3.6" ry="2.6"/></g><path d="M27 48q5 6 10 0" stroke="#2a0d28" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>日本の石油備蓄は？<i aria-hidden="true">→</i></a></div></div><div class="lane" id="lane" aria-hidden="true"><svg class="truck" viewBox="0 0 320 146"><g class="body"><g stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M14 106h292v12H14z" fill="#75506f"/><rect x="92" y="16" width="44" height="14" rx="6" fill="#ff8a63"/><rect x="10" y="28" width="206" height="80" rx="38" fill="#f0522f"/><path d="M12 82q4 26 36 26h130q32 0 36-26z" fill="#ffb9cb"/><path d="M40 44h70" stroke="#fff" stroke-width="8" opacity=".7"/>
+<path d="M228 112V50q0-10 10-10h32q9 0 13 8l14 28q9 3 9 13v23z" fill="#fff2a8"/><path d="M246 54h22q4 0 6 4l9 20h-37z" fill="#b9e5fb"/><path d="M242 92h10" fill="none"/></g><circle cx="299" cy="98" r="6" fill="#fff" stroke="var(--ink)" stroke-width="4"/><g transform="translate(113 57) scale(0.95)"><g fill="#2a0d28"><ellipse cx="-19" cy="0" rx="6" ry="8.5"/><ellipse cx="19" cy="0" rx="6" ry="8.5"/></g><circle cx="-16.5" cy="-3.5" r="2.4" fill="#fff"/><circle cx="21.5" cy="-3.5" r="2.4" fill="#fff"/><g fill="#ff8fa8"><ellipse cx="-34" cy="13" rx="8" ry="5"/><ellipse cx="34" cy="13" rx="8" ry="5"/></g><path d="M-9 11q9 9 18 0" stroke="#2a0d28" stroke-width="4.5" stroke-linecap="round" fill="none"/></g></g>
+<g class="puff" fill="var(--ink)" opacity=".28"><circle cx="4" cy="112" r="4"/></g><g transform="translate(48 122)"><g class="wh"><circle r="17" fill="#3b1238" stroke="var(--ink)" stroke-width="4"/><circle r="7.5" fill="#fff2a8"/><path d="M0-12v4M0 12v-4M-12 0h4M12 0h-4" stroke="#fff2a8" stroke-width="3" stroke-linecap="round"/></g></g><g transform="translate(92 122)"><g class="wh"><circle r="17" fill="#3b1238" stroke="var(--ink)" stroke-width="4"/><circle r="7.5" fill="#fff2a8"/><path d="M0-12v4M0 12v-4M-12 0h4M12 0h-4" stroke="#fff2a8" stroke-width="3" stroke-linecap="round"/></g></g><g transform="translate(188 122)"><g class="wh"><circle r="17" fill="#3b1238" stroke="var(--ink)" stroke-width="4"/><circle r="7.5" fill="#fff2a8"/><path d="M0-12v4M0 12v-4M-12 0h4M12 0h-4" stroke="#fff2a8" stroke-width="3" stroke-linecap="round"/></g></g><g transform="translate(268 122)"><g class="wh"><circle r="17" fill="#3b1238" stroke="var(--ink)" stroke-width="4"/><circle r="7.5" fill="#fff2a8"/><path d="M0-12v4M0 12v-4M-12 0h4M12 0h-4" stroke="#fff2a8" stroke-width="3" stroke-linecap="round"/></g></g></svg></div></section>
+<footer class="band white"><div class="in"><p>出典：日本は資源エネルギー庁<a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/">「石油備蓄の現況」</a>（/*JPDATE*/末時点）。ヨーロッパは<a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_oilm/default/table">Eurostat（nrg_stk_oilm</a>、<a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_oem/default/table">nrg_stk_oem）</a>（/*EUDATE*/末時点。国によって違います）。そのほかはU.S. Energy Information Administration<a href="https://www.eia.gov/outlooks/steo/report/energysecurity/article.php">「Global Energy Security Data」</a>（/*EIADATE*/末時点）。これらを加工して作成しています。加工した数字に、各機関は責任を負いません。</p>
+<p>ヨーロッパの量は重さで公表されているので、1トンを約7.4バレルとして直したおよその値です。1バレルは約159リットル。</p>
+<p>地図はNatural Earth（日本の立場にもとづく国境版）。メルカトル図法なので、北や南の国ほど実際より大きく見えます。国旗の画像はflag-icons（MITライセンス）で、縦と横の比はそろえてあります。</p><p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p><p>個人が作った非公式ページです。どの国の政府とも関係ありません。</p></div></footer>
+<script>{
+// 国コード, 名前, 備蓄量（百万バレル）, 輸入の日数, 時点, 種類
+const D=/*DATA*/.map(([c,n,v,d,t,k])=>({c,n,v,d,t,k}));
+// [国コード, 名前, パス, 中心x, 中心y, 幅]
+const M=/*MAP*/;
+const $=i=>document.getElementById(i),by=Object.fromEntries(D.map(q=>[q.c,q])),nm=Object.fromEntries(M.c.map(q=>[q[0],q[1]]));
+const KIND={jp:'国の分（約/*GOV*/億バレル）に、会社が法律でためている分と、産油国と共同の分を足した量。',cn:'国の分と会社の在庫を合わせた推計。中国政府は量を公表していません。',gov:'国が持っている分だけ。会社の在庫は入っていません。',land:'国や国営会社が陸上に置いている分の推計。',eu:'EUのルールで数えた、緊急用の備蓄。'};
+const V={v:{max:1500,cut:[10,50,150],leg:['1000万バレルまで','5000万まで','1.5億まで','それ以上']},d:{max:200,cut:[70,90,120],leg:['70日分まで','90日分まで','120日分まで','それ以上']}};
+// 国旗は1枚の画像に横14個ずつ並んでいる
+const FL=/*FLAGS*/,flag=c=>{const i=FL.indexOf(c),f=$('flag');f.hidden=i<0;f.style.backgroundPosition=`${i%14/13*100}% ${Math.floor(i/14)/(Math.ceil(FL.length/14)-1)*100}%`};
+let mode='v',cur='JPN',pin='JPN';
+const amt=v=>v>=100?[(v/100).toFixed(v>=1000?1:2).replace(/(\.\d)0$/,'$1'),'億バレル']:[(v>=10?Math.round(v)*100:Math.round(v*10)*10).toLocaleString('ja-JP'),'万バレル'];
+const val=q=>q&&(mode==='v'?q.v:q.d),show=q=>mode==='v'?amt(q.v):[Math.round(q.d),'日分'],q4=v=>v==null?0:1+V[mode].cut.filter(c=>v>=c).length;
+// 地図
+const map=$('map');map.innerHTML=M.c.map(q=>`<path data-c="${q[0]}" d="${q[2]}"/>`).join('')+M.c.filter(q=>by[q[0]]&&q[5]<14).map(q=>`<circle data-c="${q[0]}" cx="${q[3]}" cy="${q[4]}"/>`).join('');
+const shapes=[...map.children],Z={w:[0,0,4000,2189],e:[80,438,1100,602],a:[760,800,1200,657]};let vb=Z.w.slice(),raf=0;
+const put=()=>{map.setAttribute('viewBox',vb.join(' '));const r=vb[2]/(map.getBoundingClientRect().width||800)*5;for(const s of shapes)if(s.tagName==='circle')s.setAttribute('r',r)};
+const go=z=>{cancelAnimationFrame(raf);const a=vb.slice(),b=Z[z],t0=performance.now(),T=matchMedia('(prefers-reduced-motion:reduce)').matches?1:450;const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/T)),e=1-(1-p)**3;vb=a.map((v,i)=>v+(b[i]-v)*e);put();if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);for(const o of $('zoom').children)o.setAttribute('aria-pressed',o.dataset.z===z)};
+const paint=()=>{for(const s of shapes){const k=q4(val(by[s.dataset.c]));s.setAttribute('class',(k?'q'+k:'')+(s.dataset.c===cur?' on':''))}
+$('leg').innerHTML=V[mode].leg.map((l,i)=>`<span style="--c:var(--c${i+1})"><i></i>${l}</span>`).join('')+'<span style="--c:var(--land)"><i></i>数字なし</span>'};
+// タンク型メスシリンダー。量が小さい国は、小さいタンクに持ちかえる
+const SIZE=[1,10,50,200,400,1500],Y0=350,Y1=70,drop=`<svg x="112" y="-46" width="76" height="90" viewBox="0 0 100 118"><path d="M50 4C58 28 92 48 92 76a42 38 0 0 1-84 0C8 48 42 28 50 4z" fill="var(--sun)" stroke="#3b1238" stroke-width="5"/><g fill="#2a0d28"><ellipse cx="35" cy="74" rx="5" ry="7"/><ellipse cx="65" cy="74" rx="5" ry="7"/></g><circle cx="37" cy="71" r="2" fill="#fff"/><circle cx="67" cy="71" r="2" fill="#fff"/><g fill="#ff9db0"><ellipse cx="24" cy="86" rx="7" ry="4.5"/><ellipse cx="76" cy="86" rx="7" ry="4.5"/></g><path d="M42 86q8 7 16 0" stroke="#2a0d28" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+$('tank').innerHTML=`<defs><clipPath id="cp"><path id="in"/></clipPath></defs><ellipse cx="150" cy="372" rx="112" ry="12" fill="var(--ink)" opacity=".18"/><path id="foot" fill="var(--ink)"/><path id="glass" fill="var(--glass)"/><g clip-path="url(#cp)"><g id="liq"><path id="wave" d="M0 0${'q10-9 20 0t20 0'.repeat(9)}V420H0z" fill="var(--c3)"/></g></g><g id="ticks"></g><g id="liq2"><g id="kid">${drop}</g></g><path id="rim" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path id="shine" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".65"/>`;
+const tank=v=>{const max=mode==='d'?200:v==null?400:SIZE.find(s=>s>=v),i=mode==='d'?3:SIZE.indexOf(max),w=52+i*9,l=150-w,r=150+w,body=`M${l} 42V${Y0-14}q0 18 18 18H${r-18}q18 0 18-18V42`;
+$('in').setAttribute('d',`M${l} 0V${Y0-14}q0 18 18 18H${r-18}q18 0 18-18V0z`);$('glass').setAttribute('d',body+'z');
+$('rim').setAttribute('d',`M${l-16} 30q14 0 16 12V${Y0-14}q0 18 18 18H${r-18}q18 0 18-18V42q0-8 7-10M${l-16} 30H${r+7}`);
+$('foot').setAttribute('d',`M${l+6} ${Y0}H${r-6}l12 20H${l-6}z`);$('shine').setAttribute('d',`M${r-14} 74V${Y0-60}`);
+const lab=x=>mode==='d'?x+'日':x===0?'0':amt(x).join('').replace('バレル','').replace('.0','');let h='';
+for(let k=1;k<=10;k++){const y=Y0-(Y0-Y1)*k/10,b=k%5===0;h+=`<path d="M${l+2} ${y}h${b?30:16}" stroke="var(--ink)" stroke-width="${b?3.5:2}" stroke-linecap="round"/>`;if(b)h+=`<text x="${l-8}" y="${y}" dy=".36em" text-anchor="end">${lab(max*k/10)}</text>`}
+if(mode==='d'){const y=Y0-(Y0-Y1)*.45;h+=`<path d="M${l+2} ${y}H${r+4}" stroke="var(--n)" stroke-width="4" stroke-dasharray="8 6"/><text x="${r+8}" y="${y}" dy=".36em">90日</text>`}
+$('ticks').innerHTML=h;const ty=v==null?Y0+60:Y0-(Y0-Y1)*v/max;$('liq').style.transform=$('liq2').style.transform=`translateY(${ty}px)`;$('liq2').style.visibility=v==null?'hidden':''};
+const jp=q=>{if(q.c==='JPN')return'';const x=q.v/by.JPN.v;return x>=.95?`日本の約${x.toFixed(1)}倍`:x>=.1?`日本の約${Math.round(x*10)}割`:`日本の約${+(1/x).toPrecision(2)}分の1`};
+const sel=c=>{cur=c;flag(c);const q=by[c],v=val(q);$('name').textContent=q?q.n:nm[c];const N=$('val');N.className='num'+(v==null?' none':'');
+if(v==null){N.textContent='数字なし';$('also').textContent=q?`量は約${amt(q.v).join('')}`:'';$('note').textContent=q?'輸入の何日分かは、使える公的な統計に出ていません。':'使える公的な統計に数字が見つかりませんでした。備蓄がゼロという意味ではありません。'}
+else{const[a,u]=show(q);N.innerHTML=`<small>約</small>${a}<small>${u}</small>`;$('also').textContent=mode==='v'?[q.d&&`輸入の約${Math.round(q.d)}日分`,jp(q)].filter(Boolean).join('、'):`量は約${amt(q.v).join('')}`;$('note').textContent=`${+q.t.slice(0,4)}年${+q.t.slice(5)}月末。${KIND[q.k]}`}
+$('pick').value=q?c:'';tank(v);for(const s of shapes)s.classList.toggle('on',s.dataset.c===c);const e=shapes.find(s=>s.dataset.c===c);if(e&&e.nextSibling&&e.tagName==='path')map.insertBefore(e,map.querySelector('circle'))};
+$('pick').innerHTML='<option value="" disabled>国をえらぶ</option>'+[...D].sort((a,b)=>(b.c==='JPN')-(a.c==='JPN')||a.n.localeCompare(b.n,'ja')).map(q=>`<option value="${q.c}">${q.n}</option>`).join('');
+$('pick').onchange=e=>sel(pin=e.target.value);
+const at=e=>e.target.closest('[data-c]')?.dataset.c;
+map.addEventListener('pointerover',e=>{const c=at(e);if(e.pointerType==='mouse'&&c&&c!==cur)sel(c)});
+map.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cur!==pin)sel(pin)});
+// 指で押したときは、海や小さい国の近くでも、いちばん近い「数字のある国」を選ぶ
+map.addEventListener('click',e=>{let c=at(e);if(!by[c]){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse()),n=M.c.filter(q=>by[q[0]]&&q[5]<90).map(q=>[Math.hypot(q[3]-p.x,q[4]-p.y),q[0]]).sort((a,b)=>a[0]-b[0])[0];if(n&&n[0]<vb[2]/(map.getBoundingClientRect().width||800)*18)c=n[1]}if(c)sel(pin=c)});
+const rank=()=>{const L=D.filter(q=>val(q)!=null).sort((a,b)=>val(b)-val(a)),mx=val(L[0]);$('rh').textContent=mode==='v'?'同じ目盛りで見くらべる':'輸入の何日分かで見くらべる';
+const lo=L.filter(q=>q.d<90).length;$('rp').textContent=mode==='v'?'しま模様は、国の分だけ、または推計の国。':`目安の90日分に届いていないのは、${L.length}か国のうち${lo}か国。別の基準が使われる国もあります。`;
+$('rank').innerHTML=L.map(q=>`<button data-c="${q.c}" class="${mode==='v'&&!/eu|jp/.test(q.k)?'g':''}"><span>${q.n}</span><em><i style="width:calc((100% - 8em)*${val(q)/mx})"></i>${show(q).join('')}</em></button>`).join('')};
+$('rank').onclick=e=>{const b=e.target.closest('button');if(b){sel(pin=b.dataset.c);$('side').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const o of $('mode').children)o.setAttribute('aria-pressed',o===b);paint();rank();sel(cur)};
+$('zoom').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.z)};
+// タンクローリーは、画面に入ってきたときに左の端から走ってきて、右側で止まる
+const lane=$('lane');lane.classList.add('wait');const io=new IntersectionObserver(([e])=>{lane.classList.toggle('go',e.isIntersecting);lane.classList.toggle('wait',!e.isIntersecting)},{threshold:.15});io.observe(lane);
+$('jd').textContent=Math.round(by.JPN.d);put();paint();rank();sel('JPN');const ro=new ResizeObserver(put);ro.observe(map);
+}</script>
+<script>{
+// アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
+if(/^(www\.)?bichikun\.com$/.test(location.hostname)){
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z68N56NHBJ';document.head.append(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-Z68N56NHBJ',{allow_google_signals:false,allow_ad_personalization_signals:false});
+}}</script></body></html>
