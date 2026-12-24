@@ -7,6 +7,8 @@
 - `og.py` … Xなどに貼ったときに出る画像 `og.png` を作る（数字が変わるたびにGitHubで自動実行）
 - `world/` … 姉妹ページ「世界のせきゆ びちくん」（bichikun.com/world）の材料。`update.py` が数字を取り、`build.py` が `public/world/index.html` を組み立てる
 - `.github/workflows/world.yml` … 日本とヨーロッパの29か国を毎日取り直す。米EIAの7か国は3か月ごとに手で足す（`python3 world/update.py eia …` のあと `python3 world/build.py`）
+- `gaika/` … 姉妹ページ「外貨準備、あとどれくらい？」（bichikun.com/gaika）の材料。`update.py` が財務省と税関の数字を取り、`build.py` が `public/gaika/index.html` を、`og.py` がシェア用画像を作る
+- `.github/workflows/gaika.yml` … 外貨準備のページを毎日取り直す。変わったときだけ保存し、おかしいときだけ失敗する
 - `.github/workflows/watch.yml` … 毎日の見張り。更新が止まったときだけ失敗する
 
 出典：資源エネルギー庁「石油備蓄の状況（推計値の速報）」をもとに加工

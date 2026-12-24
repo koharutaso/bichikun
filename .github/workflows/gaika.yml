@@ -1,0 +1,33 @@
+name: 外貨準備の更新
+# 財務省(外貨準備・介入)と税関(輸入額・為替)の数字を毎日取り直し、変わったときだけページを作り直す
+# 数字がおかしい・取れない・古いときは失敗し、GitHubからメールが届く
+on:
+  schedule:
+    - cron: "37 1 * * *"   # 日本時間 10:37
+  push:
+    branches: [main]
+    paths: [gaika/**, .github/workflows/gaika.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: gaika
+jobs:
+  gaika:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 gaika/update.py
+      - run: python3 gaika/build.py
+      - run: |
+          git diff --quiet public/gaika/index.html && exit 0
+          pip install --quiet playwright
+          python3 gaika/og.py
+      - run: |
+          git add gaika/*.csv public/gaika
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "外貨準備の数字を更新"
+          git pull -q --rebase origin main
+          git push
