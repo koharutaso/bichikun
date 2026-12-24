@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>年金の積立金、あとどれくらい？｜GPIFの運用資産額の推移と内訳</title>
+<meta name="description" content="/*DESC*/">
+<link rel="canonical" href="https://bichikun.com/nenkin-tsumitate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="せきゆ びちくん">
+<meta property="og:title" content="年金の積立金、あとどれくらい？｜GPIFの運用資産額の推移と内訳">
+<meta property="og:description" content="/*DESC*/">
+<meta property="og:url" content="https://bichikun.com/nenkin-tsumitate/">
+<meta property="og:image" content="https://bichikun.com/nenkin-tsumitate/og.png?v=/*VER*/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="コインの入った4つのびんと、年金の積立金の金額">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-96.png?v=2" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>/*BASE*/
+:root{--bg:#ffe27d;--ink:#3b1238;--panel:#fff;--line:#f1e6d3;--sub:#6f5260;--sun:#ffc4d6;--mint:#bdebd3;--butter:#ffdbe5;--sky:#cfe9ff;--dbond:#5fdcae;--fbond:#74bcff;--dstock:#ff85b8;--fstock:#ff9d4d;--short:#cbb8d6;--up:#12a578;--down:#e8488b;--k:#3b1238}
+h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(60px,12vw,156px);margin:0 .04em 0 -.05em}
+h1 i{font-style:normal;margin-left:.12em}
+.amt{font-weight:900;font-size:clamp(17px,2.3vw,26px);line-height:1.5;margin-top:12px;max-width:none}
+.when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
+.poster{padding-bottom:0}.sun small{font-size:.72em;font-weight:900}.sun b{font-size:clamp(25px,4.2vw,48px)}
+.jars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,34px);max-width:1160px;margin:26px auto 0;padding:0 max(3vw,14px);position:relative;z-index:1;width:100%}
+.jar{border:0;background:none;padding:0;text-align:center;font-weight:900;font-size:clamp(15px,1.7vw,21px);line-height:1.25;display:block}
+.talk{background:#fff0b8}.jar svg{display:block;width:100%;height:auto;overflow:visible}.jar .num{display:block;font-size:clamp(26px,3.4vw,44px);margin-top:.1em}.jar .num small{font:900 .5em "Zen Maru Gothic",sans-serif;margin-left:.1em}
+.ground{background:var(--mint);position:relative;margin-top:-92px;padding:104px max(3vw,14px) 22px}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:radial-gradient(circle at 18px 16px,var(--mint) 16px,#0000 16.6px) 0 0/36px 12px repeat-x}
+.unit{text-align:center;max-width:none;font-weight:700;font-size:14px}
+.drop{animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}@keyframes drop{from{opacity:0;transform:translateY(-90px)}}
+.hop{animation:hop 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{0%,62%,100%{transform:none}72%{transform:scale(1.05,.95)}84%{transform:translateY(-6px)}93%{transform:scale(1.03,.97)}}
+.ways{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:24px 0 18px}
+.ways .card{padding:22px 24px;display:flex;flex-direction:column}.ways .num{font-size:clamp(38px,4.4vw,52px);margin:8px 0}.ways .num small{font-size:21px}.ways p{font-size:15px}
+.ways .pic{height:150px;margin:8px 0 14px;overflow:visible}.ways .pic text{font:900 14px "Zen Maru Gothic",sans-serif;fill:var(--ink)}
+.mt{background:var(--mint)}.bt{background:var(--butter)}
+.leg i{border:2px solid var(--ink);border-radius:50%}
+.plot svg{display:block;width:100%;height:340px;touch-action:pan-y}.plot text{font:500 13px "Zen Maru Gothic",sans-serif;fill:var(--sub)}.plot text.v{font-weight:900;font-size:14px;fill:var(--ink)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:14px;padding:8px 14px;font-size:14px;line-height:1.5;white-space:pre;visibility:hidden;z-index:2}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(32px,4vw,52px)}.links a{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:8px 28px 8px 16px;border-radius:40px;border:3px solid var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,21px);line-height:1.3;text-decoration:none}.links svg{width:38px;flex:none}.links i{font-style:normal}
+#more{display:block}.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}td small{font-size:.8em;font-weight:500;margin-left:.15em}.hint{max-width:none}
+@media(max-width:699px){.jars{grid-template-columns:repeat(2,minmax(0,1fr));max-width:460px;row-gap:18px}.ground{margin-top:-300px;padding-top:312px}}
+@media(max-width:599px){h1{font-size:min(24px,5.75vw);margin-top:74px}h1 b{font-size:min(84px,19vw)}h1 span{font-size:min(34px,7.7vw)}.sun{top:-74px;right:-40px;width:182px;font-size:13px;padding:66px 26px 0 0}.sun b{font-size:21px}.sun small{font-size:12px}.when{max-width:52%}.range{width:100%}.range button{flex:1;padding:0 8px}th,td{font-size:14px;padding:9px 3px}}
+</style></head><body>
+<header class="hero"><div class="poster"><div class="sun">3か月の運用で<b id="diff">/*DIFF*/</b><small id="dsub">/*SPAN*/</small></div>
+<div class="when" id="asof">/*ASOF*/</div>
+<h1>年金の積立金、あとどれくらい？<span><b id="cho">/*CHO*/</b>兆<i id="oku">/*OKU*/</i></span></h1>
+<p class="amt" id="amt">/*AMT*/</p></div><div class="jars" id="jars"></div><div class="ground"><p class="unit" id="unit"></p></div></header>
+<section class="band white" style="padding-block:28px 40px"><div class="in"><p style="font-weight:700;font-size:17px">年金の積立金は、みんなが納めた保険料のうち年金の支払いに使わなかった分をためて、将来のために運用しているお金。</p>
+<p class="talk" id="talk" aria-live="polite"></p><p class="hint">びんをタップすると、その中身の増減が出ます。顔は、3か月前よりふえたら笑顔、へったら泣き顔です。</p></div></section>
+<section class="band"><div class="in"><h2 id="wh"></h2><div class="ways" id="ways"></div>
+<p class="hint" style="color:inherit">どれも大きさをつかむための計算です。年金はおもに、いま納められている保険料と税金から払われています。積立金だけで払っているわけではないので、この年数がすぎたら年金がなくなるという意味ではありません。</p></div></section>
+<section class="band white"><div class="in"><h2 id="gh"></h2><p style="margin-top:10px" id="gp"></p>
+<div class="plot" style="margin-top:18px"><svg id="gain" role="img" aria-label="年度ごとの運用のプラスとマイナス。数値は下の表にあります"></svg><div class="tip"></div></div>
+<p class="hint">グラフをなぞると、その年度の金額が出ます。1年度は4月から次の年の3月まで。<span id="ghalf"></span></p></div></section>
+<section class="band bt"><div class="in"><h2>ふえたり、へったりしても大丈夫？</h2><div class="facts">
+<div><h3>すぐには使わない</h3><p>3か月でへっても、年金の額がすぐにへるわけではない。何十年もかけて使うお金なので、長い目で見て運用している。</p></div>
+<div><h3>年金の約1割を受け持つ</h3><p>この先おおむね100年でならすと、年金の支払いのうち積立金でまかなうのは1割くらい。残りは保険料と税金。</p></div>
+<div><h3>4つに分けて持つ</h3><p>日本と外国の、債券と株式。目標は25%ずつ。どれかが下がっても、ほかで補いやすくするため。</p></div></div></div></section>
+<section class="band white"><div class="in"><h2 id="sh"></h2><div class="leg" id="leg"></div>
+<div class="plot"><svg id="stock" role="img" aria-label="年度末ごとの運用資産額と中身。数値は下の表にあります"></svg><div class="tip"></div></div>
+<p class="hint">2001年度から2007年度までの大きな伸びは、運用のもうけよりも、運用にまわすお金が新しく入った分のほうが大きい時期です。</p></div></section>
+<section class="band mt"><div class="in"><h2>4つの中身、なにが違うの？</h2><div class="facts four">
+<div><h3>国内債券</h3><p>おもに日本の国が借りているお金の証書。利子がもらえる。金利が上がると値段は下がる。</p></div>
+<div><h3>外国債券</h3><p>外国の国などが借りているお金の証書。円高になると、円で数えた金額はへる。</p></div>
+<div><h3>国内株式</h3><p>日本の会社の株。値動きは大きいけれど、配当と値上がりが期待できる。</p></div>
+<div><h3>外国株式</h3><p>外国の会社の株。株の値動きと、為替の動きの両方で金額が変わる。</p></div></div></div></section>
+<section class="band white"><div class="in two"><div><h2>記録</h2><div class="facts" id="rec" style="grid-template-columns:1fr"></div></div>
+<div><h2>年度ごとの数字</h2><table><thead><tr><th>年度</th><th>年度末の金額</th><th>運用の結果</th></tr></thead><tbody id="rows"></tbody></table><button id="more">全部の年度を見る</button></div></div><div class="links"><a href="/" style="background:#ffcfdc"><svg viewBox="6 1 52 62" aria-hidden="true"><path d="M10 13v38c0 5 10 9 22 9s22-4 22-9V13z" fill="#f0522f" stroke="#3b1238" stroke-width="4" stroke-linejoin="round"/><path d="M10 25c0 5 10 8 22 8s22-3 22-8" fill="none" stroke="#3b1238" stroke-width="3"/><ellipse cx="32" cy="13" rx="22" ry="8" fill="#ff8a63" stroke="#3b1238" stroke-width="4"/><ellipse cx="41" cy="13" rx="5" ry="2.6" fill="#3b1238"/><g fill="#2a0d28"><ellipse cx="23" cy="42" rx="3.8" ry="5"/><ellipse cx="41" cy="42" rx="3.8" ry="5"/></g><g fill="#fff"><circle cx="24.3" cy="40" r="1.5"/><circle cx="42.3" cy="40" r="1.5"/></g><g fill="#ffd0dc"><ellipse cx="16.5" cy="48" rx="3.6" ry="2.6"/><ellipse cx="47.5" cy="48" rx="3.6" ry="2.6"/></g><path d="M27 48q5 6 10 0" stroke="#2a0d28" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>日本の石油備蓄は？<i aria-hidden="true">→</i></a><a href="/world/" style="background:#8fd3f5"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#3b1238" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="20" fill="#dff1ff"/><path d="M7 14q8-9 17-9 3 5-2 8t-3 7-7 4-7 7q-5-9 2-17zM29 20q6-4 13-1 4 8-2 16-5 2-7-3t-5-4-1-8z" fill="#12a594" stroke-width="2.5"/></g><g fill="#2a0d28"><circle cx="18" cy="28" r="2.6"/><circle cx="30" cy="28" r="2.6"/></g><path d="M20.500 33q3.500 3.500 7 0" fill="none" stroke="#2a0d28" stroke-width="2.500" stroke-linecap="round"/></svg>世界の石油備蓄は？<i aria-hidden="true">→</i></a><a href="/gaika/" style="background:#dccfff"><svg viewBox="3 6 94 80" aria-hidden="true"><g stroke="#3b1238" stroke-width="6" stroke-linejoin="round"><rect x="8" y="16" width="84" height="64" rx="12" fill="#5fdcae"/><path d="M41 16h18v11H41zM41 69h18v11H41z" fill="#ff7fb0" stroke-width="4"/></g><g fill="#2a0d28"><ellipse cx="32" cy="45" rx="5.5" ry="7.500"/><ellipse cx="68" cy="45" rx="5.5" ry="7.500"/></g><g fill="#fff"><circle cx="34" cy="42" r="2.300"/><circle cx="70" cy="42" r="2.300"/></g><g fill="#ffd0dc"><ellipse cx="20" cy="56" rx="6" ry="4"/><ellipse cx="80" cy="56" rx="6" ry="4"/></g><path d="M42 54q8 9 16 0" stroke="#2a0d28" stroke-width="5" stroke-linecap="round" fill="none"/></svg>日本の外貨準備は？<i aria-hidden="true">→</i></a><a href="/kome/" style="background:#c4eba6"><svg viewBox="2 4 96 84" aria-hidden="true"><path d="M50 6q9 0 15 11l27 47q8 20-13 22H21Q0 84 8 64l27-47Q41 6 50 6z" fill="#fff" stroke="#3b1238" stroke-width="6" stroke-linejoin="round"/><path d="M33 66h34v20H33z" fill="#2f4a3a" stroke="#3b1238" stroke-width="5" stroke-linejoin="round"/><g fill="#2a0d28"><ellipse cx="35" cy="45" rx="5" ry="7"/><ellipse cx="65" cy="45" rx="5" ry="7"/></g><g fill="#ffb3c8"><ellipse cx="24" cy="56" rx="6" ry="4"/><ellipse cx="76" cy="56" rx="6" ry="4"/></g><path d="M43 53q7 8 14 0" stroke="#2a0d28" stroke-width="4.500" stroke-linecap="round" fill="none"/></svg>国の備蓄米は？<i aria-hidden="true">→</i></a></div></section>
+<footer class="band"><div class="in"><p>数字の出典：GPIFウェブサイト（<a href="https://www.gpif.go.jp/operation/the-latest-results.html">今年度の運用状況</a>、<a href="https://www.gpif.go.jp/operation/last-years-results.html">前の年度の運用状況</a>）。リンク先は年金積立金管理運用独立行政法人（GPIF）ウェブサイトです。年金の支払額は厚生労働省<a href="https://www.mhlw.go.jp/content/001778802.pdf">「令和7年度 厚生年金保険・国民年金事業の概況」</a>、人口は総務省統計局<a href="https://www.stat.go.jp/data/jinsui/new.html">「人口推計」</a>。これらをもとに、このページで計算とグラフ作りをしています。</p>
+<p id="how"></p>
+<p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p>
+<p>個人が作った非公式ページです。GPIFや政府とは関係ありません。</p></div></footer>
+<script>{
+// 年度, 年度末の運用資産額, 国内債券, 外国債券, 国内株式, 外国株式, 短期資産, 1年の収益額（億円）
+const Y=`/*YEARS*/`.trim().split('\n').map(l=>{const[y,total,dbond,fbond,dstock,fstock,short,gain]=l.split(',').map(Number);return{y,total,dbond,fbond,dstock,fstock,short,gain}});
+// 四半期末, 運用資産額, 3か月の収益額, 2001年度からの累積, 年金積立金全体, 国内債券, 外国債券, 国内株式, 外国株式（億円）
+const Q=`/*QUARTERS*/`.trim().split('\n').map(l=>{const[m,...v]=l.split(','),[total,gain,cum,whole,dbond,fbond,dstock,fstock]=v.map(Number);return{m,total,gain,cum,whole,dbond,fbond,dstock,fstock}});
+// 公的年金受給者の年金総額（2025年度末、億円）と、日本の人口（2026年12月1日の概算値、万人）
+const PAY=592619,POP=12239;
+const $=i=>document.getElementById(i),K=['dbond','fbond','dstock','fstock'],L={dbond:'国内債券',fbond:'外国債券',dstock:'国内株式',fstock:'外国株式',short:'短期資産'},
+n0=v=>v.toLocaleString('ja-JP'),yen=v=>{v=Math.abs(v);const c=Math.floor(v/1e4),o=v%1e4;return`${c?c+'兆':''}${o||!c?n0(o):''}${o||!c?'億':''}円`},ch=v=>(Math.abs(v)/1e4).toFixed(1),sg=v=>v<0?'−':'＋',ym=m=>`${+m.slice(0,4)}年${+m.slice(5)}月`,mv=v=>v>0?`${yen(v)}ふえた`:v<0?`${yen(v)}へった`:'変わらず';
+const N=Q.at(-1),P=Q.at(-2),same=(N.whole===N.total)===(P.whole===P.total),mo=+N.m.slice(5),FY=+N.m.slice(0,4)-(mo<4?1:0),cur=Q.filter(q=>{const m=+q.m.slice(5);return+q.m.slice(0,4)-(m<4?1:0)===FY}),part=cur.reduce((a,q)=>a+q.gain,0),years=N.total/PAY;
+$('asof').textContent=`${ym(N.m)}末の数字`;$('cho').textContent=Math.floor(N.total/1e4);$('oku').textContent=`${n0(N.total%1e4)}億円`;
+$('diff').textContent=`${N.gain<0?'▼':'▲'}${ch(N.gain)}兆円`;$('dsub').textContent=`${(mo+9)%12+1}月から${mo}月`;
+$('amt').textContent=`いま払っている年金の、約${years.toFixed(1)}年分`;
+$('unit').textContent=N.whole===N.total?'コイン1枚で約1兆円。':`コイン1枚で約1兆円。4つを足すと約${Math.round(N.whole/1e4)}兆円で、上の金額に、国の会計に置いてある約${((N.whole-N.total)/1e4).toFixed(1)}兆円を加えた数字です。`;
+// びん。コインの枚数は金額に合わせて変わる
+const face=up=>`<g fill="#3b1a44"><ellipse cx="80" cy="150" rx="6.500" ry="8.500"/><ellipse cx="120" cy="150" rx="6.500" ry="8.500"/></g><g fill="#fff"><circle cx="82.500" cy="146.500" r="2.600"/><circle cx="122.500" cy="146.500" r="2.600"/></g><g fill="#ff7fa8" opacity=".6"><ellipse cx="67" cy="163" rx="8" ry="5"/><ellipse cx="133" cy="163" rx="8" ry="5"/></g>${up?'<path d="M91 161q9 14 18 0z" fill="#d8396f" stroke="#3b1a44" stroke-width="2.500" stroke-linejoin="round"/>':'<path d="M93 168q7-7 14 0M71 137l10-4M129 137l-10-4" stroke="#3b1a44" stroke-width="3.200" fill="none" stroke-linecap="round"/><path d="M134 150q6 9 0 11-6-2 0-11z" fill="#8fd0ff" stroke="#3b1a44" stroke-width="1.500"/>'}`;
+const jar=(k,z)=>{const n=Math.round(N[k]/1e4),up=same?N[k]>=P[k]:N.gain>=0,dy=Math.min(11,176/Math.ceil(n/6));let g='';for(let r=0,c=0;c<n;r++){const m=Math.min(6,n-c);let s='';for(let i=0;i<m;i++){const x=32.5+(i+(6-m)/2)*27+((i*7+r*5)%5-2)*1.200,y=222-r*dy-((i*3+r)%3);s+=`<g transform="translate(${x} ${y})"><path d="M-14 0v6c0 7 28 7 28 0V0z" fill="var(--${k})" stroke="var(--k)" stroke-width="1.800"/><ellipse rx="14" ry="5" fill="var(--${k})" stroke="var(--k)" stroke-width="1.800"/><ellipse rx="8.500" ry="2.600" fill="#fff" opacity=".65"/></g>`}g+=`<g class="drop" style="animation-delay:${z*90+r*45}ms">${s}</g>`;c+=m}
+return`<button class="jar" data-k="${k}" aria-label="${L[k]} 約${n}兆円。増減を見る"><svg viewBox="0 0 200 244" aria-hidden="true"><path d="M34 34h132q24 14 24 40v138q0 26-26 26H36q-26 0-26-26V74q0-26 24-40z" fill="#fff" opacity=".6"/>${g}<path d="M34 34h132q24 14 24 40v138q0 26-26 26H36q-26 0-26-26V74q0-26 24-40z" fill="none" stroke="var(--k)" stroke-width="5"/><path d="M24 78v92" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/><rect x="26" y="8" width="148" height="28" rx="10" fill="var(--${k})" stroke="var(--k)" stroke-width="5"/><path d="M42 18h60" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><g class="hop" style="animation-delay:${-z*.7}s"><ellipse cx="100" cy="153" rx="55" ry="35" fill="#fffdf6" stroke="var(--k)" stroke-width="4"/>${face(up)}</g></svg>${L[k]}<span class="num">${n}<small>兆円</small></span></button>`};
+$('jars').innerHTML=K.map(jar).join('');
+const talk=k=>$('talk').textContent=`${L[k]}：${yen(N[k])}（全体の${(N[k]/N.whole*100).toFixed(1)}%）。${same?`3か月前から${mv(N[k]-P[k])}。`:''}`;talk('dbond');
+$('jars').onclick=e=>{const b=e.target.closest('.jar');if(b)talk(b.dataset.k)};
+// ものさし
+const km=N.total/1e4*10,iss=km/400,per=N.total/POP,full=Math.floor(years);
+$('wh').textContent=`${Math.floor(N.total/1e4)}兆円って、どれくらい？`;
+const cal=(x,f)=>`<g transform="translate(${x} 40)"><clipPath id="c${x}"><rect x="-3" y="-8" width="${3+42*f+(f===1?3:0)}" height="72"/></clipPath><rect width="42" height="50" rx="8" fill="#fff" stroke="var(--k)" stroke-width="2.500" opacity="${f<1?.45:1}"/><g clip-path="url(#c${x})"><rect width="42" height="50" rx="8" fill="var(--dstock)" stroke="var(--k)" stroke-width="2.500"/><path d="M1 16h40v26q0 7-7 7H8q-7 0-7-7z" fill="#fffdf6"/><path d="M12-5v10M30-5v10" stroke="var(--k)" stroke-width="4" stroke-linecap="round"/><text x="21" y="38" text-anchor="middle">1年</text></g></g>`;
+$('ways').innerHTML=`<div class="card"><h3>年金で数えると</h3><div class="num">約${years.toFixed(1)}<small>年分</small></div><svg class="pic" viewBox="0 0 300 120" aria-hidden="true">${Array.from({length:Math.ceil(years)},(_,i)=>cal(4+i*50,Math.min(1,years-i))).join('')}</svg><p>年金を受け取っている人への支払いは、1年で約${Math.round(PAY/1e4)}兆円。積立金をその${full}倍以上ためている計算。</p></div>
+<div class="card"><h3>1万円札を積むと</h3><div class="num">約${n0(Math.round(km))}<small>km</small></div><svg class="pic" viewBox="0 0 300 150" aria-hidden="true"><path d="M0 140h300" stroke="var(--k)" stroke-width="3"/><g stroke="var(--k)" stroke-width="2.500"><rect x="40" y="6" width="44" height="134" rx="4" fill="var(--dbond)"/><path d="M40 28h44M40 50h44M40 72h44M40 94h44M40 116h44" stroke-width="1.500"/></g><text x="96" y="22">お札 約${n0(Math.round(km))}km</text><g transform="translate(150 ${140-134/iss})"><path d="M-26-7h18v14h-18zM8-7h18v14H8z" fill="var(--fbond)" stroke="var(--k)" stroke-width="2"/><rect x="-8" y="-4" width="16" height="8" rx="3" fill="#fff" stroke="var(--k)" stroke-width="2"/></g><text x="184" y="${128-134/iss}">国際宇宙</text><text x="184" y="${144-134/iss}">ステーション</text></svg><p>国際宇宙ステーションが飛んでいる高さ（約400km）の、約${Math.round(iss)}倍。お札1枚の厚さは0.1mmで計算。</p></div>
+<div class="card"><h3>1人あたりにすると</h3><div class="num">約${Math.round(per)}<small>万円</small></div><svg class="pic" viewBox="0 0 300 130" aria-hidden="true"><g stroke="var(--k)" stroke-width="3" stroke-linejoin="round"><path d="M40 122q0-44 34-44t34 44z" fill="var(--fbond)"/><circle cx="74" cy="48" r="29" fill="#ffe3cf"/><path d="M45 44q2-28 29-28t29 28q-14-3-21-13-14 13-37 13z" fill="#7a4a3a"/></g><g fill="var(--k)"><circle cx="64" cy="53" r="3.200"/><circle cx="84" cy="53" r="3.200"/></g><path d="M68 62q6 6 12 0" fill="none" stroke="var(--k)" stroke-width="2.800" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>`<g transform="translate(${150+i%2*4} ${106-i*15})" stroke="var(--k)" stroke-width="2.500"><rect width="100" height="16" rx="3" fill="#fffdf6"/><rect x="38" width="22" height="16" fill="var(--dstock)"/></g>`).join('')}</svg><p>日本に住む約${(POP/1e4).toFixed(2)}億人で割った金額。1人ずつの口座にお金が入っているわけではない。</p></div>`;
+// 毎年のプラスとマイナス
+const G=[...Y.map(q=>({y:q.y,v:q.gain})),...(FY>Y.at(-1).y?[{y:FY,v:part,p:1}]:[])],neg=Y.filter(q=>q.gain<0).length;
+$('gh').textContent=`${Y.length}年のうち、マイナスは${neg}回`;
+$('ghalf').textContent=G.at(-1).p?'いちばん右は、まだ途中の年度です。':'';
+$('gp').innerHTML=`2001年度からの運用の結果を全部足すと、<b>${sg(N.cum)}${yen(N.cum)}</b>。`;
+const T=(s,W,H,l,r,ys,y,f)=>ys.map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--line)':'var(--ink)'}" stroke-width="${v?1:2}"/><text x="0" y="${y(v)+4}">${f(v)}</text>`).join('');
+const xl=(A,x,W,H)=>{let o='',p=-99;A.forEach((q,i)=>{if((q.y%5===0||i===0)&&x(i)-p>44&&x(i)<W-14){p=x(i);o+=`<text x="${p}" y="${H-6}" text-anchor="middle">${q.y}${W>600?'年度':''}</text>`}});return o};
+const geo={};
+function drawGain(){const s=$('gain'),W=s.clientWidth,H=340,l=56,r=4,b=(W-l-r)/G.length,x=i=>l+(i+.5)*b,mx=G.reduce((a,q)=>q.v>a.v?q:a),mn=G.reduce((a,q)=>q.v<a.v?q:a),hi=Math.max(5e5,mx.v*1.1),lo=Math.min(-1.5e5,mn.v*1.4),y=v=>24+(hi-v)*(H-60)/(hi-lo),w=Math.min(26,b*.72);
+s.innerHTML=T(s,W,H,l,r,[4e5,2e5,0,-1e5],y,v=>v?`${v<0?'−':''}${Math.abs(v/1e4)}兆円`:'0円')+G.map((q,i)=>{const a=y(Math.max(q.v,0)),h=Math.max(2,Math.abs(y(q.v)-y(0)));return`<rect x="${x(i)-w/2}" y="${a}" width="${w}" height="${h}" rx="${Math.min(4,h/2)}" fill="var(--${q.v<0?'down':'up'})" opacity="${q.p?.55:1}"/>`}).join('')+[mx,mn].map(q=>{const i=G.indexOf(q);return`<text class="v" x="${Math.min(x(i),W-42)}" y="${q.v>0?y(q.v)-8:y(q.v)+18}" text-anchor="middle">${sg(q.v)}${ch(q.v)}兆円</text>`}).join('')+xl(G,x,W,H);
+geo.gain={A:G,b,l,W,t:q=>`${q.y}年度${q.p?`（${mo}月まで）`:''}\n${sg(q.v)}${yen(q.v)}`}}
+// 年度末の金額と中身
+const KS=['dbond','fbond','dstock','fstock','short'],a0=Y[0],aN=Y.at(-1);
+$('sh').textContent=`${a0.y}年度末の約${Math.round(a0.total/1e4)}兆円から、${aN.y}年度末は約${Math.round(aN.total/1e4)}兆円に`;
+$('leg').innerHTML=KS.map(k=>`<span style="--c:var(--${k})"><i></i>${L[k]}</span>`).join('');
+function drawStock(){const s=$('stock'),W=s.clientWidth,H=340,l=56,r=4,b=(W-l-r)/Y.length,x=i=>l+(i+.5)*b,top=Math.max(3e6,...Y.map(q=>q.total)),y=v=>H-28-v*(H-52)/top,w=Math.min(28,b*.76);
+s.innerHTML=T(s,W,H,l,r,[5e6,4e6,3e6,2e6,1e6,0].filter(v=>v<=top),y,v=>v?`${v/1e4}兆円`:'0円')+Y.map((q,i)=>{let a=0;return KS.map(k=>{const h=y(a)-y(a+q[k]);a+=q[k];return h>.4?`<rect x="${x(i)-w/2}" y="${y(a)}" width="${w}" height="${Math.max(.5,h-1.500)}" fill="var(--${k})"/>`:''}).join('')}).join('')+xl(Y,x,W,H);
+geo.stock={A:Y,b,l,W,t:q=>`${q.y}年度末　${yen(q.total)}\n${KS.filter(k=>q[k]).map(k=>`${L[k]} ${ch(q[k])}兆円`).join('\n')}`}}
+for(const id of['gain','stock']){const s=$(id),t=s.nextElementSibling,go=e=>{const g=geo[id],i=Math.max(0,Math.min(g.A.length-1,Math.floor((e.clientX-s.getBoundingClientRect().left-g.l)/g.b))),X=g.l+(i+.5)*g.b;t.textContent=g.t(g.A[i]);t.style.visibility='visible';t.style.left=Math.max(0,X>g.W/2?X-t.offsetWidth-14:Math.min(g.W-t.offsetWidth,X+14))+'px'};s.onpointermove=go;s.onpointerdown=go;s.onpointerleave=()=>t.style.visibility='hidden'}
+const best=Y.reduce((a,q)=>q.gain>a.gain?q:a),worst=Y.reduce((a,q)=>q.gain<a.gain?q:a);
+$('rec').innerHTML=[['いちばんふえた年度',best],['いちばんへった年度',worst]].map(([a,q])=>`<div><h3>${a}</h3><div class="num" style="font-size:34px">${sg(q.gain)}${yen(q.gain)}</div><p>${q.y}年度の運用の結果</p></div>`).join('');
+let all=false;const rows=()=>$('rows').innerHTML=Y.slice(all?0:-10).reverse().map(q=>`<tr><td>${q.y}年度</td><td>${ch(q.total)}<small>兆円</small></td><td>${sg(q.gain)}${ch(q.gain)}<small>兆円</small></td></tr>`).join('');rows();
+$('more').onclick=()=>{all=!all;$('more').textContent=all?'たたむ':'全部の年度を見る';rows()};
+$('how').textContent=`「年金の何年分」は、積立金を公的年金の受給者への年金総額（2025年度末、${yen(PAY)}）で割ったもの。年金総額には、積立金を別に持っている公務員などの共済の分もふくまれます。今年度の数字は速報で、あとから変わることがあります。四捨五入しているので、足し算が合わないことがあります。`;
+const draw=()=>{if($('gain').clientWidth>60){drawGain();drawStock()}};draw();const ro=new ResizeObserver(draw);ro.observe($('gain'));
+}</script>
+<script>{
+// アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
+if(/^(www\.)?bichikun\.com$/.test(location.hostname)){
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z68N56NHBJ';document.head.append(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-Z68N56NHBJ',{allow_google_signals:false,allow_ad_personalization_signals:false});
+}}</script></body></html>
