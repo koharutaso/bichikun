@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>備蓄米、あとどれくらい？｜政府備蓄米の在庫と推移</title>
+<meta name="description" content="/*DESC*/">
+<link rel="canonical" href="https://bichikun.com/kome/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="せきゆ びちくん">
+<meta property="og:title" content="備蓄米、あとどれくらい？｜政府備蓄米の在庫と推移">
+<meta property="og:description" content="/*DESC*/">
+<meta property="og:url" content="https://bichikun.com/kome/">
+<meta property="og:image" content="https://bichikun.com/kome/og.png?v=/*VER*/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="積まれた米俵の上にいるおにぎりと、国の備蓄米が約何日分かの数字">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-96.png?v=2" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>/*BASE*/
+:root{--bg:#ffcfdc;--ink:#3b1238;--panel:#fff;--line:#f3dfe8;--sub:#75506f;--sun:#fff2a8;--field:#c4eba6;--butter:#fff0a6;--k:#3b1238;--a:#eeb04c;--b:#ffd766;--c3:#fff3b4;--new:#8fdc9a;--back:#8ccbff;--more:#c9b6ff;--priv:#ff9fc4;--red:#e0457b}
+h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.2em;font-size:clamp(30px,6vw,74px)}h1 b{font-size:clamp(104px,15vw,190px);margin:0 .04em 0 -.03em}
+.when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
+.amt{font-weight:900;font-size:clamp(19px,2.9vw,34px);line-height:1.35;margin-top:10px;max-width:none}
+.poster{padding-bottom:0}
+.heap{max-width:1240px;width:100%;margin:clamp(-34px,-2vw,0px) auto 0;padding:0 max(2.5vw,12px);position:relative;z-index:1}
+.heap svg{display:block;width:100%;height:auto;overflow:visible}
+.ghost{fill:#fff;fill-opacity:.36;stroke:var(--k);stroke-opacity:.38;stroke-width:1.6;stroke-dasharray:5 5}
+.bale{cursor:pointer}
+.ground{background:var(--field);position:relative;margin-top:-10px;padding:30px max(2.5vw,12px) 22px}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:radial-gradient(circle at 18px 16px,var(--field) 16px,#0000 16.6px) 0 0/36px 12px repeat-x}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;max-width:1080px;margin:auto;position:relative}
+.tags button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 12px;border:2.5px solid var(--ink);border-radius:28px;background:#fff;font-weight:900;font-size:clamp(15px,1.6vw,18px);line-height:1.2}
+.tags svg{width:44px;flex:none;overflow:visible}.tags .num{font-size:1.35em;margin-left:.1em}
+.tags button[aria-pressed=true]{background:var(--ink);color:#fff}
+.unit{text-align:center;max-width:none;font-weight:700;font-size:14px;margin-top:12px;position:relative}
+.drop{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-70px)}}
+.hop{animation:hop 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{0%,60%,100%{transform:none}70%{transform:scale(1.08,.9)}82%{transform:translateY(-12px) scale(.96,1.05)}92%{transform:scale(1.05,.94)}}
+.lead{font-weight:700;font-size:17px}
+h2{word-break:auto-phrase}.gr{background:var(--field)}.bt{background:var(--butter)}
+.ways{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:24px 0 18px}
+.ways .card{padding:22px 24px}.ways .num{font-size:clamp(38px,4.6vw,54px);margin:8px 0}.ways .num small{font-size:20px}.ways p{font-size:15px}
+.dots{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:14px 0 12px}.dots i{aspect-ratio:1;border-radius:50%;border:2px dashed #3b123855}.dots i.on{background:var(--b);border:2px solid var(--ink)}
+.bowls{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:14px 0 12px}.card .bowls svg{width:100%;height:auto;margin:0}
+.gauge{height:44px;border-radius:22px;border:3px solid var(--ink);background:#fff;overflow:hidden;margin:20px 0 8px}.gauge i{display:block;height:100%;background:var(--b);border-right:3px solid var(--ink)}
+.ends{display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin-bottom:14px}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:end;font-weight:700;line-height:1.45}
+.steps .num{font-size:clamp(24px,3vw,34px);white-space:nowrap}.steps .num small{font-size:.55em}
+.track{grid-column:1/-1;height:30px;border-radius:15px;background:#ffffffa8;position:relative}.track i{position:absolute;top:0;bottom:0;border-radius:15px;border:2.5px solid var(--ink)}
+.moves{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
+.move{border-radius:24px;padding:20px 22px;border:3px solid var(--ink)}.move h3{margin:0;font-size:18px;font-weight:900}.move .num{font-size:40px;margin:6px 0}.move .num small{font-size:18px}.move p{font-size:15px}
+.in-r{background:#dff6e2}.out-r{background:#ffe3ec}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,4vw,56px);height:400px;margin:56px 0 0;position:relative;align-items:end;border-bottom:4px solid var(--ink)}
+.plan::before{content:"目安 100万トン";position:absolute;left:0;right:0;bottom:calc(100%/1.05);border-bottom:3px dashed var(--ink);font-weight:900;font-size:15px;line-height:1.7}
+.col{display:flex;flex-direction:column-reverse;height:100%;position:relative}
+.col div{flex:none;border:2.5px solid var(--ink);border-bottom-width:0;display:grid;place-content:center;text-align:center;font-weight:900;font-size:clamp(12px,1.5vw,16px);line-height:1.2;padding:0 3px}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,4vw,56px);text-align:center;font-weight:900;line-height:1.35;margin-top:10px;font-size:clamp(13px,1.6vw,17px)}.years .num{display:block;font-size:clamp(21px,3.4vw,40px);white-space:nowrap}.years .num small{font-size:.5em}.years em{font-style:normal;font-weight:700;display:block;font-size:14px}
+#chart{height:340px}
+#more{display:block}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(32px,4vw,52px)}.links a{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:8px 28px 8px 16px;border-radius:40px;background:var(--sea);border:3px solid var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,21px);line-height:1.3;text-decoration:none}.links svg{width:38px;flex:none}.links i{font-style:normal;transition:transform .2s}.links a:hover i{transform:translateX(5px)}.links a[href="/"]{background:#ffcfdc}.links a[href="/world/"]{background:#8fd3f5}.links a[href="/gaika/"]{background:#dccfff}
+@media(max-width:599px){h1{font-size:min(26px,6.6vw);margin-top:60px}h1 span{font-size:min(30px,8vw)}h1 b{font-size:min(118px,31vw)}.sun{top:-78px;right:-34px;width:172px;font-size:13px;padding:62px 24px 0 0}.sun b{font-size:27px}.when{max-width:56%}.heap{margin-top:14px}.tags{gap:8px}.tags button{padding:6px 14px 6px 10px}.plan{height:360px}.col div{font-size:12px;padding:0}.thin{font-size:11px;white-space:nowrap}h1{margin-top:74px!important}}
+</style></head><body>
+<header class="hero"><div class="poster"><div class="sun">/*PREV*/年より<b id="diff">/*DIFF*/</b>万トン</div>
+<div class="when">/*ASOF*/</div>
+<h1>備蓄米、あとどれくらい？<span>約<b id="days">/*DAYS*/</b>日分</span></h1>
+<p class="amt" id="amt">国の倉庫に、/*AMT*/。</p></div><div class="heap" id="heap"></div>
+<div class="ground"><div class="tags" id="tags"></div><p class="unit">米俵の絵は1つで1万トン。点線は、国が目安にしている100万トンまで足りない分。</p></div></header>
+<section class="band white" style="padding-block:28px 40px"><div class="in"><p class="lead">備蓄米は、お米がひどく足りなくなったときのために、国が買って倉庫に置いているお米。お店や農家にあるお米は、この数字に入っていない。</p>
+<p class="talk" id="talk" aria-live="polite"></p><p class="hint">米俵や、その下のボタンをタップすると、何年にとれたお米かが出ます。</p></div></section>
+<section class="band"><div class="in"><h2>「あとどれくらい」を3つのものさしで</h2><div class="ways" id="ways"></div>
+<p class="hint" style="color:inherit">どれも大きさをつかむための割り算です。お店や会社などにもお米はあるので、この日数がすぎたら食べるお米がなくなる、という意味ではありません。</p></div></section>
+<section class="band bt"><div class="in"><h2>96万トンが、1年あまりで32万トンに</h2><p style="margin-top:10px">お米の値段が上がった2025年に、国が備蓄米を売り出した。</p><ol class="steps" id="steps"></ol></div></section>
+<section class="band white"><div class="in"><h2>2026年6月末のあとに、出入りするお米</h2><p style="margin-top:10px">2026年12月4日の資料に書かれていた予定。上の32万トンには足し引きしていない。</p><div class="moves" id="moves"></div></div></section>
+<section class="band gr"><div class="in"><h2>2028年に、目安の100万トンへ戻す計画</h2><div class="plan" id="plan"></div><div class="years" id="years"></div>
+<p class="hint" style="color:inherit;margin-top:18px">2027年と2028年は、国が2026年12月に出した見込み。「民間」は、国の代わりに会社に持っておいてもらう新しい備蓄で、2028年4月から正式に始まる予定。</p></div></section>
+<section class="band white"><div class="in"><h2 id="story"></h2><p style="margin-top:10px">毎年6月末（2002年までは10月末）に国が持っていた量。</p><div class="plot" style="margin-top:18px"><svg id="chart" role="img" aria-label="1995年からの備蓄米の量。数値は下の表にあります"></svg><div id="tip"></div></div><p class="hint">グラフをなぞると、その年の数字が出ます。</p></div></section>
+<section class="band"><div class="in"><h2>備蓄米は、どうやって入れかえる？</h2><div class="facts">
+<div><h3>毎年、新しいお米を買う</h3><p>ふつうの年は20万〜21万トン。田植えの前に、買う約束をする。</p></div>
+<div><h3>何年か置いておく</h3><p>これまでは5年くらい。すぐ食べられる品質のうちに出せるよう、3年くらいに縮めていく。</p></div>
+<div><h3>古くなったら、えさなどに</h3><p>ふだんは、ごはん用には売らない。お米の値段に影響しないように、家畜のえさなどにする。</p></div></div></div></section>
+<section class="band white"><div class="in two"><div><h2>記録</h2><div class="facts" id="rec" style="grid-template-columns:1fr"></div></div>
+<div><h2>年ごとの数字</h2><table><thead><tr><th>年</th><th>備蓄米</th><th>前の年から</th></tr></thead><tbody id="rows"></tbody></table><button id="more">全部の年を見る</button></div></div>
+<div class="links"><a href="/"><svg viewBox="6 1 52 62" aria-hidden="true"><path d="M10 13v38c0 5 10 9 22 9s22-4 22-9V13z" fill="#f0522f" stroke="#3b1238" stroke-width="4" stroke-linejoin="round"/><path d="M10 25c0 5 10 8 22 8s22-3 22-8" fill="none" stroke="#3b1238" stroke-width="3"/><ellipse cx="32" cy="13" rx="22" ry="8" fill="#ff8a63" stroke="#3b1238" stroke-width="4"/><ellipse cx="41" cy="13" rx="5" ry="2.6" fill="#3b1238"/><g fill="#2a0d28"><ellipse cx="23" cy="42" rx="3.8" ry="5"/><ellipse cx="41" cy="42" rx="3.8" ry="5"/></g><g fill="#fff"><circle cx="24.3" cy="40" r="1.5"/><circle cx="42.3" cy="40" r="1.5"/></g><g fill="#ffd0dc"><ellipse cx="16.5" cy="48" rx="3.6" ry="2.6"/><ellipse cx="47.5" cy="48" rx="3.6" ry="2.6"/></g><path d="M27 48q5 6 10 0" stroke="#2a0d28" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>日本の石油備蓄は？<i aria-hidden="true">→</i></a><a href="/world/"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#3b1238" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="20" fill="#dff1ff"/><path d="M7 14q8-9 17-9 3 5-2 8t-3 7-7 4-7 7q-5-9 2-17zM29 20q6-4 13-1 4 8-2 16-5 2-7-3t-5-4-1-8z" fill="#12a594" stroke-width="2.5"/></g><g fill="#2a0d28"><circle cx="18" cy="28" r="2.6"/><circle cx="30" cy="28" r="2.6"/></g><path d="M20.500 33q3.500 3.500 7 0" fill="none" stroke="#2a0d28" stroke-width="2.500" stroke-linecap="round"/></svg>世界の石油備蓄は？<i aria-hidden="true">→</i></a><a href="/gaika/"><svg viewBox="3 6 94 80" aria-hidden="true"><g stroke="#3b1238" stroke-width="6" stroke-linejoin="round"><rect x="8" y="16" width="84" height="64" rx="12" fill="#5fdcae"/><path d="M41 16h18v11H41zM41 69h18v11H41z" fill="#ff7fb0" stroke-width="4"/></g><g fill="#2a0d28"><ellipse cx="32" cy="45" rx="5.5" ry="7.500"/><ellipse cx="68" cy="45" rx="5.5" ry="7.500"/></g><g fill="#fff"><circle cx="34" cy="42" r="2.300"/><circle cx="70" cy="42" r="2.300"/></g><g fill="#ffd0dc"><ellipse cx="20" cy="56" rx="6" ry="4"/><ellipse cx="80" cy="56" rx="6" ry="4"/></g><path d="M42 54q8 9 16 0" stroke="#2a0d28" stroke-width="5" stroke-linecap="round" fill="none"/></svg>日本の外貨準備は？<i aria-hidden="true">→</i></a></div></section>
+<footer class="band"><div class="in"><p>数字の出典は農林水産省ウェブサイトの<a href="https://www.maff.go.jp/j/council/seisaku/syokuryo/261204/hp/sanko1.pdf">「米の需給見通しについて」（2026年12月）</a>、<a href="https://www.maff.go.jp/j/council/seisaku/syokuryo/20260728/shiryo5/sanko4.pdf">「米をめぐる状況について」（2026年7月）</a>、<a href="https://www.maff.go.jp/j/council/seisaku/syokuryo/251224/attach/pdf/1224-9.pdf">同（2025年12月）</a>、<a href="https://www.maff.go.jp/j/council/seisaku/syokuryo/251031/attach/pdf/1031-13.pdf">「米の備蓄政策について」（2025年10月）</a>（<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約 第1.0版</a>）。これらを加工して作成しています。</p>
+<p id="how"></p><p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p><p>個人が作った非公式ページです。政府とは関係ありません。</p></div></footer>
+<script>{
+// 年, 万トン（玄米）
+const S=/*STOCK*/;
+const Q=/*NOW*/;
+const $=i=>document.getElementById(i),[Y,N]=S.at(-1),P=S.at(-2)[1],perDay=Q.demand/365,days=N/perDay,goal=Q.target/perDay,milled=Q.demand_milled/Q.demand,kg=N*milled*1000/Q.population,cups=kg*1000/65;
+const COL=['var(--a)','var(--b)','var(--c3)'];
+const bale=c=>`<g stroke="var(--k)" stroke-width="2.2" stroke-linejoin="round"><path d="M9 5 1 2l3 7-4 4 4 4-4 4 4 4-3 7 8-3zM51 5l8-3-3 7 4 4-4 4 4 4-4 4 3 7-8-3z" fill="#fff6d6"/><rect x="7" y="2" width="46" height="30" rx="9" fill="${c}"/></g><path d="M13 9h9M26 8h11M41 10h7M12 25h7M24 26h9M38 25h10" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75"/><path d="M17 2.500q-3 14 0 29M30 2q-3 15 0 30M43 2.500q-3 14 0 29" fill="none" stroke="#a85f2a" stroke-width="3"/>`;
+// 前の年よりへっていたら、こまった顔
+const kid=`<g class="hop"><path d="M50 6q9 0 15 11l27 47q8 20-13 22H21Q0 84 8 64l27-47Q41 6 50 6z" fill="#fff" stroke="var(--k)" stroke-width="4" stroke-linejoin="round"/><path d="M33 66h34v20H33z" fill="#2f4a3a" stroke="var(--k)" stroke-width="4" stroke-linejoin="round"/><g fill="#3b1a44"><ellipse cx="35" cy="46" rx="4.800" ry="6.500"/><ellipse cx="65" cy="46" rx="4.800" ry="6.500"/></g><g fill="#fff"><circle cx="36.800" cy="43.500" r="2"/><circle cx="66.800" cy="43.500" r="2"/></g><g fill="#ff7fa8" opacity=".6"><ellipse cx="24" cy="57" rx="6" ry="4"/><ellipse cx="76" cy="57" rx="6" ry="4"/></g>${N>=P?'<path d="M43 53q7 10 14 0z" fill="#d8396f" stroke="#3b1a44" stroke-width="2.500" stroke-linejoin="round"/>':'<path d="M45 58q5-5 10 0M28 36l8-4M72 36l-8-4" stroke="#3b1a44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M80 40q5 7 0 9-5-2 0-9z" fill="#8fd0ff" stroke="#3b1a44" stroke-width="1.500"/>'}</g>`;
+// 1つ＝1万トン。点線で目安の100万トンの山を、その中に今ある分を下から積む
+const lotOf=i=>{let s=0;return Q.lots.findIndex(l=>(s+=l[1])>i)};
+let shape=0;
+function heap(){const phone=innerWidth<600,b=phone?10:22;if(shape===b)return;shape=b;
+const w=r=>phone?b-r%2:b-r,rows=[];for(let r=0,left=Math.max(Q.target,N);left>0;r++){const n=Math.min(w(r),left);rows.push(n);left-=n}
+const fill=B=>{let left=N;const f=rows.map((n,r)=>{const k=Math.max(0,Math.min(n,B-r,left));left-=k;return k});return left?0:f};let B=Math.min(b,10),F;while(!(F=fill(B)))B++;
+const H=rows.length*29+8+(phone?0:34),W=b*60,at=(r,i)=>[(phone?r%2*30:r*30)+i*60,H-34-r*29];let g='',s='',n=0;
+rows.forEach((c,r)=>{const o=Math.floor((w(r)-c)/2),q=Math.floor((w(r)-F[r])/2);
+for(let i=0;i<c;i++){const j=i+o;if(j>=q&&j<q+F[r])continue;const[x,y]=at(r,j);g+=`<rect class="ghost" x="${x+4}" y="${y+3}" width="52" height="27" rx="9"/>`}
+for(let i=0;i<F[r];i++){const[x,y]=at(r,q+i),k=lotOf(n);s+=`<g class="bale" data-k="${k}" transform="translate(${x} ${y})"><g class="drop" style="animation-delay:${n*26}ms">${bale(COL[k])}</g></g>`;n++}});
+const top=F.filter(v=>v).length-1,z=phone?1.05:.92,[tx,ty]=at(top,Math.floor((w(top)-F[top])/2));
+$('heap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="100万トンの目安に対して、${N}万トン分の米俵が積まれている絵">${g}${s}<g transform="translate(${tx+F[top]*30-50*z} ${ty-84*z}) scale(${z})">${kid}</g></svg>`}
+heap();addEventListener('resize',heap);
+$('days').textContent=Math.round(days);$('diff').innerHTML=`<i>${N<P?'▼':'▲'}</i>${Math.abs(N-P)}`;
+$('tags').innerHTML=Q.lots.map((l,i)=>`<button data-k="${i}" aria-pressed="false"><svg viewBox="0 0 60 34" aria-hidden="true">${bale(COL[i])}</svg><span>${l[0]}<br><span class="num">${l[1]}</span>万トン</span></button>`).join('');
+const talk=k=>{const[a,v]=Q.lots[k];$('talk').textContent=`${a}のお米：${v}万トン。全体の約${Math.round(v/N*100)}%で、約${Math.round(v/perDay)}日分。`;for(const b of $('tags').children)b.setAttribute('aria-pressed',b.dataset.k==k)};talk(0);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)talk(+b.dataset.k)});
+const bowl='<svg viewBox="0 0 40 34" aria-hidden="true"><g stroke="var(--k)" stroke-width="2.4" stroke-linejoin="round"><path d="M6 15q2-12 14-12t14 12z" fill="#fff"/><path d="M2 14h36q-1 13-11 16v2H13v-2Q3 27 2 14z" fill="#ff9fc4"/></g></svg>';
+$('ways').innerHTML=`<div class="card"><h3>食べる日数で数えると</h3><div class="num">約${Math.round(days)}<small>日分</small></div><div class="dots" role="img" aria-label="目安の約${Math.round(goal)}日分のうち約${Math.round(days)}日分">${Array.from({length:Math.round(goal)},(_,i)=>`<i${i<Math.round(days)?' class="on"':''}></i>`).join('')}</div><p>丸1つが1日分。ぜんぶ埋まると、目安の100万トン（約${Math.round(goal)}日分）。</p></div>
+<div class="card"><h3>1人分にすると</h3><div class="num">約${Math.round(cups)}<small>杯</small></div><div class="bowls" role="img" aria-label="茶わん約${Math.round(cups)}杯">${bowl.repeat(Math.round(cups))}</div><p>白いお米にすると、1人あたり約${kg.toFixed(1)}kg。茶わん1杯を、炊く前のお米65gで数えた場合。</p></div>
+<div class="card"><h3>国の目安とくらべると</h3><div class="num">${Math.round(N/Q.target*100)}<small>%</small></div><div class="gauge" role="img" aria-label="目安の${Math.round(N/Q.target*100)}%"><i style="width:${Math.min(100,N/Q.target*100)}%"></i></div><div class="ends"><span>6月末 ${N}万トン</span><span>目安 100万トン</span></div><p>100万トンは、10年に1度の不作や、ふつうの不作が2年続いたときでも、国産のお米でしのげるように決めた量。</p></div>`;
+let at=96;$('steps').innerHTML=[['2025年3月末の備蓄米',96,0,'var(--a)'],['お米を集める会社へ、入札で売った（同じ量を買い戻す約束つき）',31,1,'var(--back)'],['スーパーやお米屋さんなどへ、決まった値段で直接売った',28,1,'var(--priv)'],['お酒やお菓子などの材料用に売った',5,1,'var(--more)'],['2026年6月末の備蓄米',32,0,'var(--b)']].map(([t,v,m,c])=>{if(m)at-=v;return`<li><span>${t}</span><span class="num">${m?'−':''}${v}<small>万トン</small></span><div class="track"><i style="left:${m?at/.96:0}%;width:${v/.96}%;background:${c}"></i></div></li>`}).join('');
+$('moves').innerHTML=[['in-r','入ってくる：買い戻し','21','万トン','2025年にとれたお米。2026年9月に契約が終わった分。2027年に入ったら、さらに約10万トンを買い戻す予定。'],['in-r','入ってくる：新しいお米','21','万トン','2026年にとれたお米。契約はすべて終わっていて、2026年の秋から順番に倉庫へ入る。'],['out-r','出ていく：古いお米','約4','万トン','2020年にとれたお米を、家畜のえさ用に2026年12月末までに引き渡す予定の量。ほかに、お酒やお菓子などの材料用にも約1.8万トン（精米）を売り出した。']].map(([c,t,v,u,p])=>`<div class="move ${c}"><h3>${t}</h3><div class="num">${v}<small>${u}</small></div><p>${p}</p></div>`).join('');
+const PC={'2020年産':'var(--a)','2021年産':'var(--b)','2022〜24年産':'var(--c3)','2021〜24年産':'var(--b)','2025年産':'var(--back)','買い戻しの追加分':'var(--more)','2026年産':'var(--new)','2027年産':'#ffb98a'},cols=[{y:Y,gov:N,priv:0,lots:Q.lots},...Q.plan];
+$('plan').innerHTML=cols.map(p=>`<div class="col">${[...p.lots,...(p.priv?[['民間',p.priv]]:[])].map(([a,v])=>`<div style="height:${v/1.05}%;background:${PC[a]||'#fff'}"><span${v<9?' class="thin"':''}>${v<9?a.replace(/20(\d\d〜)/,'$1').replace('産',''):a+'<br>'} ${v}万トン</span></div>`).join('')}</div>`).join('');
+$('years').innerHTML=cols.map((p,i)=>`<div>${p.y}年6月末${i?'<em>見込み</em>':'<em>確定</em>'}<span class="num">${p.gov+p.priv}<small>万トン</small></span><em>${p.priv?`国 ${p.gov}万トン<br>民間 ${p.priv}万トン`:'国だけ'}</em></div>`).join('');
+$('story').textContent=`${S.filter(q=>q[0]>=2013&&q[1]===91).length}年つづいた91万トンが、${Y-2024}年で${N}万トンに`;
+let all=false;const rows=()=>$('rows').innerHTML=S.map((q,i)=>[q,i]).slice(all?0:-8).reverse().map(([q,i])=>{const d=i?q[1]-S[i-1][1]:null;return`<tr><td>${q[0]}年</td><td>${q[1]}万トン</td><td>${d===null?'':d>0?`▲ ${d}万トン`:d<0?`▼ ${-d}万トン`:'同じ'}</td></tr>`}).join('');rows();
+$('more').onclick=()=>{all=!all;$('more').textContent=all?'たたむ':'全部の年を見る';rows()};
+const mx=S.reduce((a,q)=>q[1]>a[1]?q:a),mn=S.reduce((a,q)=>q[1]<a[1]?q:a);
+$('rec').innerHTML=[['いちばん多かった年',mx],['いちばん少なかった年',mn]].map(([a,q])=>`<div><h3>${a}</h3><div class="num" style="font-size:34px">${q[1]}万トン</div><p>${q[0]}年${q[0]<2003?10:6}月末</p></div>`).join('')+`<p>${S[0][0]}年から数えた記録。</p>`;
+$('how').textContent=`トンは玄米の重さ。日数は、備蓄米を、2025年7月から2026年6月に食べられた主食用のお米（${Q.demand}万トン）の1日分で割ったもの。1杯は、同じ期間の精米の割合と、人口${Math.round(Q.population).toLocaleString('ja-JP')}万人で計算しています。このページは年に1回、6月末の在庫が公表されたあとに更新します。`;
+let G;function draw(){const s=$('chart'),W=s.clientWidth,H=340,l=34,t=26,b=30,n=S.length,step=(W-l)/n,y=v=>H-b-v*(H-t-b)/300;
+let h=[0,100,200,300].map(v=>`<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v===100?'var(--red)':'var(--line)'}" stroke-width="${v===100?2:1}" ${v===100?'stroke-dasharray="6 5"':''}/><text x="0" y="${y(v)+4}">${v}</text>`).join('')+`<text x="0" y="12">万トン</text>`;
+S.forEach(([yr,v],i)=>{const x=l+i*step;h+=`<rect x="${x+step*.12}" y="${y(v)}" width="${step*.76}" height="${H-b-y(v)}" rx="${Math.min(5,step*.2)}" fill="${i===n-1?'var(--red)':'var(--a)'}" stroke="var(--k)" stroke-width="${W>600?1.8:1}"/>`;if(yr%5===0&&yr<Y-2||i===n-1)h+=`<text x="${Math.min(x+step/2,W-15)}" y="${H-8}" text-anchor="middle">${yr}</text>`});
+h+=`<text x="${W-2}" y="${y(100)-9}" text-anchor="end" style="fill:var(--red);font-weight:900">目安 100万トン（2002年から）</text>`;
+s.innerHTML=h+`<rect id="cur" y="${t}" width="${step}" height="${H-b-t}" fill="var(--ink)" opacity=".12" visibility="hidden"/>`;G={l,step,W,n}}
+const hover=e=>{const i=Math.max(0,Math.min(G.n-1,Math.floor((e.clientX-$('chart').getBoundingClientRect().left-G.l)/G.step))),q=S[i],T=$('tip'),X=G.l+i*G.step,c=$('cur');c.setAttribute('x',X);c.setAttribute('visibility','visible');T.textContent=`${q[0]}年${q[0]<2003?10:6}月末\n${q[1]}万トン`;T.style.visibility='visible';T.style.left=Math.max(0,X>G.W/2?X-T.offsetWidth-8:X+G.step+8)+'px'},hide=()=>{$('tip').style.visibility='hidden';$('cur')?.setAttribute('visibility','hidden')};
+$('chart').addEventListener('pointermove',hover);$('chart').addEventListener('pointerdown',hover);$('chart').addEventListener('pointerleave',hide);
+draw();new ResizeObserver(draw).observe($('chart'));
+}</script>
+<script>{
+// アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
+if(/^(www\.)?bichikun\.com$/.test(location.hostname)){
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z68N56NHBJ';document.head.append(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-Z68N56NHBJ',{allow_google_signals:false,allow_ad_personalization_signals:false});
+}}</script></body></html>
