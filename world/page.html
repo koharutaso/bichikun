@@ -44,7 +44,7 @@ SOFTWARE.
 h1 span{display:inline-block;font-size:inherit;line-height:inherit}
 h1{font-size:clamp(25px,3.05vw,43px);margin:6px 0 0;text-wrap:balance}
 .hd{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);margin-bottom:16px}.drum{flex:none;width:clamp(66px,7.4vw,98px);animation:bob 3s ease-in-out infinite}
-.side h2{display:flex;align-items:center;justify-content:center;gap:10px}#flag{flex:none;width:44px;height:33px;border-radius:5px;border:2px solid var(--ink);background:#fff url(/world/flags.webp) 0 0/1400% auto}
+.side h2{word-break:normal;display:flex;align-items:center;justify-content:center;gap:10px}#flag{flex:none;width:44px;height:33px;border-radius:5px;border:2px solid var(--ink);background:#fff url(/world/flags.webp) 0 0/1400% auto}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,27vw,360px);gap:clamp(10px,2vw,28px);max-width:1400px;margin:auto;padding:clamp(16px,2.2vw,28px) max(3vw,16px) 34px;align-items:center}
 .tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
 .range{flex-wrap:wrap}.tools .range button{padding:0 14px}
@@ -111,7 +111,7 @@ select{font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:va
 <li><div class="num">2022年</div><h3>いっしょに<wbr>石油を<wbr>出す</h3><p>ロシアがウクライナに<ruby>攻<rt>せ</rt></ruby>めこんだとき、IEAの国ぐにが2回にわけて、あわせて1億8000万バレルを出すと決めた。</p></li>
 <li><div class="num">2026年</div><h3>ふたたび、<wbr>いっしょに</h3><p>中東の船の通り道が通れなくなって、また各国が協力して石油を出した。</p></li>
 </ol></div><p class="moto">このコーナーは、資源エネルギー庁の<a href="https://www.enecho.meti.go.jp/about/special/johoteikyo/government_stockpiled_oil.html">「日本の石油備蓄のしくみ」</a>と<a href="https://www.enecho.meti.go.jp/about/special/tokushu/anzenhosho/kasekinenryo.html">「石油がとまると何が起こるのか？」</a>、経済産業省の<a href="https://www.meti.go.jp/shingikai/energy_environment/oil_reserves/pdf/001_04_00.pdf">石油備蓄の会議の資料</a>、<a href="https://eur-lex.europa.eu/eli/dir/1968/414/oj/eng">ヨーロッパの1968年の決まり（68/414/EEC）</a>、<a href="https://www.energy.gov/node/4040106">米エネルギー省の「SPR Origins」</a>をもとに、やさしく書き直したものです。</p></div></section>
-<section class="band guide"><div class="in"><h2>数字の見かた</h2><div class="facts">
+<section class="band guide"><div class="in"><h2>数字の<wbr>見かた</h2><div class="facts">
 <div><h3>国によって数えかたが違う</h3><p>日本とヨーロッパの国は、国の分に、法律で決められた会社などの分を足した量。アメリカ、韓国、インドは国の分だけ。サウジアラビア、イラン、UAEは、国などが陸上に置いている分の推計。中国は会社の在庫も入った推計。きっちりした順位ではなく、だいたいの大きさとして見てください。</p></div>
 <div><h3>「90日分」が目安</h3><p>国際エネルギー機関（IEA）に入っている国は、輸入量の90日分以上をためておく約束。EUにもほぼ同じ決まりがある。2026年は各国が協力して備蓄を放出したこともあり、下回っている国が多い。</p></div>
 <div><h3>「数字なし」は、ゼロではない</h3><p>自由に使える公的な統計に、数字が見つからなかった国。備蓄を持っていても、ここには出ていません。</p></div>
@@ -167,7 +167,7 @@ map.addEventListener('pointerover',e=>{const c=at(e);if(e.pointerType==='mouse'&
 map.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cur!==pin)sel(pin)});
 // 指で押したときは、海や小さい国の近くでも、いちばん近い「数字のある国」を選ぶ
 map.addEventListener('click',e=>{let c=at(e);if(!by[c]){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse()),n=M.c.filter(q=>by[q[0]]&&q[5]<90).map(q=>[Math.hypot(q[3]-p.x,q[4]-p.y),q[0]]).sort((a,b)=>a[0]-b[0])[0];if(n&&n[0]<vb[2]/(map.getBoundingClientRect().width||800)*18)c=n[1]}if(c)sel(pin=c)});
-const rank=()=>{const L=D.filter(q=>val(q)!=null).sort((a,b)=>val(b)-val(a)),mx=val(L[0]);$('rh').textContent=mode==='v'?'同じ目盛りで見くらべる':'輸入の何日分かで見くらべる';
+const rank=()=>{const L=D.filter(q=>val(q)!=null).sort((a,b)=>val(b)-val(a)),mx=val(L[0]);$('rh').innerHTML=mode==='v'?'同じ目盛りで<wbr>見くらべる':'輸入の<wbr>何日分かで<wbr>見くらべる';
 const lo=L.filter(q=>q.d<90).length;$('rp').textContent=mode==='v'?'しま模様は、国の分だけ、または推計の国。':`目安の90日分に届いていないのは、${L.length}か国のうち${lo}か国。別の基準が使われる国もあります。`;
 $('rank').innerHTML=L.map(q=>`<button data-c="${q.c}" class="${mode==='v'&&!/eu|jp/.test(q.k)?'g':''}"><span>${q.n}</span><em><i style="width:calc((100% - 8em)*${val(q)/mx})"></i>${show(q).join('')}</em></button>`).join('')};
 $('rank').onclick=e=>{const b=e.target.closest('button');if(b){sel(pin=b.dataset.c);$('side').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};

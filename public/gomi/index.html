@@ -19,7 +19,10 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0}
-h2{font-size:clamp(24px,3.6vw,36px);line-height:1.3;text-wrap:balance}
+/* 見出しは中央。改行は <wbr> の所と「、」のあとだけ（Safariは word-break:auto-phrase に対応していない） */
+h2{font-size:clamp(24px,3.6vw,36px);line-height:1.3;text-wrap:balance;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+h2+p{width:fit-content;margin-inline:auto}
+.chartHead+.leg,h2+.leg,h2+p+.leg{justify-content:center}
 p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
 .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
 button{font:700 16px "Zen Maru Gothic",sans-serif;color:inherit;cursor:pointer}
@@ -73,7 +76,7 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 .card dd{margin:0;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
 
 
-.chartHead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+.chartHead{display:flex;flex-direction:column;gap:16px;align-items:center}
 .range{display:flex;gap:6px}
 .range button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:none}
 .range button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
@@ -91,7 +94,7 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:14px}
 th,td{text-align:right;padding:9px 6px;border-bottom:2px solid var(--line)}th:first-child,td:first-child{text-align:left}
 th{font-weight:900;font-size:14px}td:nth-child(2){font-weight:900}
-#more{margin-top:18px;min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--ink);color:var(--panel)}
+#more{display:block;margin:18px auto 0;min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--ink);color:var(--panel)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px 56px}
 footer{font-size:15px}footer p+p{margin-top:10px}
 
@@ -154,27 +157,27 @@ select{font:900 18px "Zen Maru Gothic",sans-serif;color:inherit;min-height:48px;
 <section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p style="font-weight:700;font-size:17px">家や店から出たごみは、燃やしたあとの灰なども最後は埋立地へ行く。いまのペースで埋めつづけ、新しい埋立地を作らなかったら、という計算。埋立地は正式には「最終処分場」、満杯までの年数は「残余年数」という。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fgomi%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div>
 <p class="talk">このページを開いてから、全国で約<span class="num" id="tick" style="font-size:1.6em;margin:0 .15em">0</span>リットル埋まった。</p><p class="hint" id="tickN"></p></div></section>
 
-<section class="band"><div class="in"><h2>穴の残りはへったのに、年数はのびている</h2>
+<section class="band"><div class="in"><h2>穴の<wbr>残りは<wbr>へったのに、<wbr>年数は<wbr>のびている</h2>
 <div class="grid" id="trend"></div><p class="hint" style="color:inherit" id="why"></p></div></section>
 
-<section class="band butter"><div class="in"><h2>埋めるごみの量が変わったら？</h2><div class="play"><div><label for="cut" id="cutL"></label><input type="range" id="cut" min="-50" max="50" step="5" value="0"><div class="ends"><span>半分にへらす</span><span>1.5倍にふえる</span></div></div>
+<section class="band butter"><div class="in"><h2>埋める<wbr>ごみの量が<wbr>変わったら？</h2><div class="play"><div><label for="cut" id="cutL"></label><input type="range" id="cut" min="-50" max="50" step="5" value="0"><div class="ends"><span>半分にへらす</span><span>1.5倍にふえる</span></div></div>
 <div aria-live="polite"><div class="num big"><span id="cy"></span><small> 年で満杯</small></div><p id="ct" style="font-weight:700"></p></div></div></div></section>
 
-<section class="band white"><div class="in"><h2>1人分にすると、どれくらい？</h2><div class="grid" id="one"></div></div></section>
+<section class="band white"><div class="in"><h2>1人分に<wbr>すると、<wbr>どれくらい？</h2><div class="grid" id="one"></div></div></section>
 
-<section class="band lav"><div class="in"><h2>都道府県の埋立地、どれだけ残ってる？</h2>
+<section class="band lav"><div class="in"><h2>都道府県の<wbr>埋立地、<wbr>どれだけ<wbr>残ってる？</h2>
 <div class="pref"><div><div class="map" id="map"></div><div class="key" id="key"></div><p class="hint" style="color:inherit">市町村などが持つ埋立地だけの数字。ほかの県や民間の埋立地に運んでいるところもあるので、残りが少ない県のごみがすぐ行き場をなくすわけではありません。</p></div>
 <div><select id="sel" aria-label="都道府県をえらぶ"></select><div class="mini" id="mini"></div><p id="prefT" aria-live="polite"></p><p id="prefD"></p></div></div></div></section>
 
-<section class="band white"><div class="in"><h2>地域で年数はちがう</h2><div class="grid" id="area"></div><p class="hint" id="areaN"></p></div></section>
+<section class="band white"><div class="in"><h2>地域で<wbr>年数は<wbr>ちがう</h2><div class="grid" id="area"></div><p class="hint" id="areaN"></p></div></section>
 
-<section class="band"><div class="in"><h2>知っておきたいこと</h2><div class="facts">
+<section class="band"><div class="in"><h2>知って<wbr>おきたいこと</h2><div class="facts">
 <div><h3>満杯の日は決まっていない</h3><p>年数は毎年計算しなおす。ごみがへったり、新しい埋立地ができたりすれば、のびる。</p></div>
 <div><h3>埋めているのは、ほとんどが処理したあとの残り</h3><p id="mid"></p></div>
 <div><h3>数えていない穴もある</h3><p id="pri"></p></div>
 <div><h3>工場や工事のごみは別の埋立地</h3><p>産業廃棄物の埋立地は別に数えていて、2024年4月1日の時点であと20.3年。</p></div></div></div></section>
 
-<section class="band white"><div class="in"><h2>年度ごとの数字</h2><div class="scroll"><table><thead><tr><th>年度</th><th>あと何年</th><th>残り（万m³）</th><th>埋めた量（万トン）</th></tr></thead><tbody id="rows"></tbody></table></div>
+<section class="band white"><div class="in"><h2>年度ごとの<wbr>数字</h2><div class="scroll"><table><thead><tr><th>年度</th><th>あと何年</th><th>残り（万m³）</th><th>埋めた量（万トン）</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="links"><a href="/"><svg viewBox="6 1 52 62" aria-hidden="true"><path d="M10 13v38c0 5 10 9 22 9s22-4 22-9V13z" fill="#f0522f" stroke="#3b1238" stroke-width="4" stroke-linejoin="round"/><path d="M10 25c0 5 10 8 22 8s22-3 22-8" fill="none" stroke="#3b1238" stroke-width="3"/><ellipse cx="32" cy="13" rx="22" ry="8" fill="#ff8a63" stroke="#3b1238" stroke-width="4"/><ellipse cx="41" cy="13" rx="5" ry="2.6" fill="#3b1238"/><g fill="#2a0d28"><ellipse cx="23" cy="42" rx="3.8" ry="5"/><ellipse cx="41" cy="42" rx="3.8" ry="5"/></g><path d="M27 48q5 6 10 0" stroke="#2a0d28" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>日本の石油備蓄は？<i aria-hidden="true">→</i></a><a href="/world/"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#3b1238" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="20" fill="#dff1ff"/><path d="M7 14q8-9 17-9 3 5-2 8t-3 7-7 4-7 7q-5-9 2-17zM29 20q6-4 13-1 4 8-2 16-5 2-7-3t-5-4-1-8z" fill="#12a594" stroke-width="2.5"/></g><g fill="#2a0d28"><circle cx="18" cy="28" r="2.6"/><circle cx="30" cy="28" r="2.6"/></g><path d="M20.500 33q3.500 3.500 7 0" fill="none" stroke="#2a0d28" stroke-width="2.500" stroke-linecap="round"/></svg>世界の石油備蓄は？<i aria-hidden="true">→</i></a><a href="/gaika/"><svg viewBox="0 0 64 34" aria-hidden="true"><g stroke="#3b1238" stroke-width="2.4" stroke-linejoin="round"><path d="M2 11 9 1h53l-7 10z" fill="#5fdcae"/><path d="M55 11 62 1v20l-7 11z" fill="#fff"/><rect x="2" y="11" width="53" height="21" rx="2" fill="#fffdf6"/><path d="M20 11 27 1h13l-7 10v21H20z" fill="#ff7fb0"/></g></svg>日本の外貨準備は？<i aria-hidden="true">→</i></a></div></div></section>
 
 <footer class="band"><div class="in"><p>数字の出典は環境省ホームページの<a href="https://www.env.go.jp/press/press_03502.html">「一般廃棄物の排出及び処理状況等（令和6年度）」</a>、<a href="https://www.env.go.jp/recycle/waste_tech/ippan/r6/data/disposal.pdf">「日本の廃棄物処理（令和6年度版）」</a>、<a href="https://www.env.go.jp/press/press_03483.html">「産業廃棄物処理施設の設置状況等（令和5年度実績）」</a>（<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約 第1.0版</a>）。これらを加工して作成しています。</p>
