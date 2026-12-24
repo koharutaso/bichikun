@@ -118,7 +118,7 @@ $('big').textContent=yo(N.total);$('asof').textContent=`${ym(N.m)}末の数字`;
 $('how').textContent=`輸入の月数は、外貨準備を${ym(N.m)}末の週に税関が公示したレート（1ドル${RATE}円）で円に直し、${ym(IMP[0][0])}から${ym(IMP.at(-1)[0])}までの輸入額の平均で割ったもの。最近の輸入額は、あとから訂正されることがあります。`;
 $('yen').textContent=`（約${Math.round(yen/1e6)}兆円）`;$('amt').textContent=`輸入の約${Math.round(mon)}か月分`;
 // 月ごとにURLを変えて、Xに古い月の画像が残らないようにする
-{const c=N.total-Y.total;$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`日本の外貨準備は${yo(N.total)}億ドル（約${Math.round(yen/1e6)}兆円、${ym(N.m)}末）\n前の月より${sp(c)}\n輸入の約${Math.round(mon)}か月分\n#外貨準備\n`,url:`https://bichikun.com/gaika/?m=${N.m.slice(0,4)}${N.m.slice(5).padStart(2,'0')}`})}
+{const c=N.total-Y.total;$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`日本の外貨準備は${yo(N.total)}億ドル（約${Math.round(yen/1e6)}兆円）💰\n前の月${O(c)?`より${sp(c)}よ`:'とほとんど同じだよ'}（${ym(N.m)}末）\n#外貨準備\n`,url:`https://bichikun.com/gaika/?m=${N.m.slice(0,4)}${N.m.slice(5).padStart(2,'0')}`})}
 
 const PL=K.map(k=>[k,pile(k)]);
 $('piles').innerHTML=PL.map(q=>q[1].h).join('');$('tags').innerHTML=PL.map(([k,q])=>`<div style="--w:${q.w}">${L[k]}<span class="num">${f(N[k])}</span><small>億ドル</small></div>`).join('');
