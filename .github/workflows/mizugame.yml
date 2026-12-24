@@ -1,0 +1,24 @@
+name: 水がめの数字を更新
+# 試作中：mizugame ブランチに変更を入れた時だけ動く。毎日の自動実行は公開時に足す
+on:
+  push:
+    branches: [mizugame]
+    paths: [mizugame.py, .github/workflows/mizugame.yml]
+permissions:
+  contents: write
+concurrency: mizugame
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 mizugame.py
+      - run: |
+          git add public/mizugame/data.csv
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "水がめの数字を更新"
+          git pull -q --rebase origin mizugame
+          git push
