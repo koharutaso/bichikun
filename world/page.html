@@ -104,7 +104,7 @@ select{font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:va
 <g class="puff" fill="var(--ink)" opacity=".28"><circle cx="4" cy="112" r="4"/></g><g transform="translate(48 122)"><g class="wh"><circle r="17" fill="#3b1238" stroke="var(--ink)" stroke-width="4"/><circle r="7.5" fill="#fff2a8"/><path d="M0-12v4M0 12v-4M-12 0h4M12 0h-4" stroke="#fff2a8" stroke-width="3" stroke-linecap="round"/></g></g><g transform="translate(92 122)"><g class="wh"><circle r="17" fill="#3b1238" stroke="var(--ink)" stroke-width="4"/><circle r="7.5" fill="#fff2a8"/><path d="M0-12v4M0 12v-4M-12 0h4M12 0h-4" stroke="#fff2a8" stroke-width="3" stroke-linecap="round"/></g></g><g transform="translate(188 122)"><g class="wh"><circle r="17" fill="#3b1238" stroke="var(--ink)" stroke-width="4"/><circle r="7.5" fill="#fff2a8"/><path d="M0-12v4M0 12v-4M-12 0h4M12 0h-4" stroke="#fff2a8" stroke-width="3" stroke-linecap="round"/></g></g><g transform="translate(268 122)"><g class="wh"><circle r="17" fill="#3b1238" stroke="var(--ink)" stroke-width="4"/><circle r="7.5" fill="#fff2a8"/><path d="M0-12v4M0 12v-4M-12 0h4M12 0h-4" stroke="#fff2a8" stroke-width="3" stroke-linecap="round"/></g></g></svg></div></section>
 <footer class="band white"><div class="in"><p>出典：日本は資源エネルギー庁<a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/">「石油備蓄の現況」</a>（/*JPDATE*/末時点）。ヨーロッパは<a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_oilm/default/table">Eurostat（nrg_stk_oilm</a>、<a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_oem/default/table">nrg_stk_oem）</a>（/*EUDATE*/末時点。国によって違います）。そのほかはU.S. Energy Information Administration<a href="https://www.eia.gov/outlooks/steo/report/energysecurity/article.php">「Global Energy Security Data」</a>（/*EIADATE*/末時点）。これらを加工して作成しています。加工した数字に、各機関は責任を負いません。</p>
 <p>ヨーロッパの量は重さで公表されているので、1トンを約7.4バレルとして直したおよその値です。1バレルは約159リットル。</p>
-<p>地図はNatural Earth（日本の立場にもとづく国境版）。メルカトル図法なので、北や南の国ほど実際より大きく見えます。国旗の画像はflag-icons（MITライセンス）で、縦と横の比はそろえてあります。</p><p>個人が作った非公式ページです。どの国の政府とも関係ありません。</p></div></footer>
+<p>地図はNatural Earth（日本の立場にもとづく国境版）。メルカトル図法なので、北や南の国ほど実際より大きく見えます。国旗の画像はflag-icons（MITライセンス）で、縦と横の比はそろえてあります。</p><p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p><p>個人が作った非公式ページです。どの国の政府とも関係ありません。</p></div></footer>
 <script>{
 // 国コード, 名前, 備蓄量（百万バレル）, 輸入の日数, 時点, 種類
 const D=/*DATA*/.map(([c,n,v,d,t,k])=>({c,n,v,d,t,k}));
@@ -157,4 +157,11 @@ $('zoom').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.z)};
 // タンクローリーは、画面に入ってきたときに左の端から走ってきて、右側で止まる
 const lane=$('lane');lane.classList.add('wait');const io=new IntersectionObserver(([e])=>{lane.classList.toggle('go',e.isIntersecting);lane.classList.toggle('wait',!e.isIntersecting)},{threshold:.15});io.observe(lane);
 $('jd').textContent=Math.round(by.JPN.d);put();paint();rank();sel('JPN');const ro=new ResizeObserver(put);ro.observe(map);
-}</script></body></html>
+}</script>
+<script>{
+// アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
+if(/^(www\.)?bichikun\.com$/.test(location.hostname)){
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z68N56NHBJ';document.head.append(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-Z68N56NHBJ',{allow_google_signals:false,allow_ad_personalization_signals:false});
+}}</script></body></html>
