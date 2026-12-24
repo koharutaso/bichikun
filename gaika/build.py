@@ -25,10 +25,11 @@ amt = f"{cho(oku(total))}億ドル（約{int(yen / 1e6 + .5)}兆円）"
 move = f"前の月より{oku(abs(diff)):,}億ドル{'ふえた' if diff > 0 else 'へった'}"
 desc = f"日本の外貨準備は{amt}、輸入の約{months}か月分（{asof}、{move}）。2000年からの推移、証券・預金・金の内訳、円買い介入のあった月をグラフで見られる非公式サイト。"
 
+# TIMES は、1953年末の外貨保有額 9億7,700万ドル（1954年の経済白書）の何倍か。100の位で切り捨て
 out = R("page.html")
 for k, (n, v) in {"/*BASE*/": (1, R("base.css")), "/*DATA*/": (1, "\n".join(R("data.csv").split("\n")[1:])), "/*FX*/": (1, json.dumps(fx)),
                   "/*IMP*/": (1, json.dumps(imp)), "/*RATE*/": (1, rate), "/*DESC*/": (2, desc), "/*MONTH*/": (1, last),
-                  "/*ASOF*/": (1, asof + "の数字"), "/*BIG*/": (1, cho(oku(total))), "/*YEN*/": (1, amt[amt.index("（"):]), "/*AMT*/": (1, f"輸入の約{months}か月分"),
+                  "/*ASOF*/": (1, asof + "の数字"), "/*BIG*/": (1, cho(oku(total))), "/*NOW*/": (1, cho(oku(total))), "/*TIMES*/": (1, f"{total // 977 // 100 * 100:,}"), "/*YEN*/": (1, amt[amt.index("（"):]), "/*AMT*/": (1, f"輸入の約{months}か月分"),
                   "/*DIFF*/": (1, f"<i>{'▼' if diff < 0 else '▲'}</i>{oku(abs(diff)):,}")}.items():
     assert out.count(k) == n, k
     out = out.replace(k, v)

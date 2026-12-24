@@ -1,0 +1,35 @@
+name: 年金の積立金の更新
+# GPIFの数字を毎日見に行き、変わったときだけページを作り直す（公表は3か月に1回）
+# 数字がおかしい・取れない・古いときは失敗し、GitHubからメールが届く。main 以外では確かめるだけで保存しない
+on:
+  schedule:
+    - cron: "52 1 * * *"   # 日本時間 10:52
+  push:
+    paths: [nenkin/**, .github/workflows/nenkin.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: nenkin-${{ github.ref }}
+jobs:
+  nenkin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 nenkin/update.py
+      - run: python3 nenkin/build.py
+      - run: git diff
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          git diff --quiet public/nenkin-tsumitate/index.html && exit 0
+          pip install --quiet playwright
+          python3 nenkin/og.py
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          git add nenkin/*.csv public/nenkin-tsumitate
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "年金の積立金の数字を更新"
+          git pull -q --rebase origin main
+          git push

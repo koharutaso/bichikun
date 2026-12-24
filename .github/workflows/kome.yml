@@ -1,0 +1,18 @@
+name: 備蓄米の年1回の更新
+# 6月末の在庫は、例年7月末の会議資料に出る。8月から12月の10日に見て、その年の数字がまだ入っていなければ失敗し、GitHubからメールが届く
+on:
+  schedule:
+    - cron: "23 2 10 8-12 *"   # 日本時間 11:23
+  push:
+    paths: [kome/**, .github/workflows/kome.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 kome/update.py check
+      - run: python3 kome/build.py && git diff --exit-code public/kome/index.html
