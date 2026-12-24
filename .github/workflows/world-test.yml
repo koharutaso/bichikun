@@ -1,5 +1,5 @@
 name: 世界の備蓄の取得テスト
-# 数字を自動で取れるかを確かめるだけ。ページには何も書き込まない
+# 自動実行の環境で数字を取り、検算できるかを確かめるだけ。何も書き込まず、公開もしない
 on:
   push:
     branches: [claude/project-thread-6umqdp]
@@ -9,7 +9,14 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - run: python3 world/probe.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils poppler-data >/dev/null
+      - run: |
+          echo "===== 取得"
+          python3 world/update.py
+          python3 world/update.py check
+          echo "===== 2回目は変わらないはず"
+          python3 world/update.py
+          echo "===== 日本の行"; grep JPN world/stocks.csv
