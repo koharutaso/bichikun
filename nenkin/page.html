@@ -16,6 +16,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>/*BASE*/
+.share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}.under p{flex:1 1 300px}
 :root{--bg:#ffe27d;--ink:#3b1238;--panel:#fff;--line:#f1e6d3;--sub:#6f5260;--sun:#ffc4d6;--mint:#bdebd3;--butter:#ffdbe5;--sky:#cfe9ff;--dbond:#5fdcae;--fbond:#74bcff;--dstock:#ff85b8;--fstock:#ff9d4d;--short:#cbb8d6;--up:#12a578;--down:#e8488b;--k:#3b1238}
 h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(60px,12vw,156px);margin:0 .04em 0 -.05em}
 h1 i{font-style:normal;margin-left:.12em}
@@ -47,7 +48,7 @@ h1 i{font-style:normal;margin-left:.12em}
 <div class="when" id="asof">/*ASOF*/</div>
 <h1>年金の積立金、あとどれくらい？<span><b id="cho">/*CHO*/</b>兆<i id="oku">/*OKU*/</i></span></h1>
 <p class="amt" id="amt">/*AMT*/</p></div><div class="jars" id="jars"></div><div class="ground"><p class="unit" id="unit"></p></div></header>
-<section class="band white" style="padding-block:28px 40px"><div class="in"><p style="font-weight:700;font-size:17px">年金の積立金は、みんなが納めた保険料のうち年金の支払いに使わなかった分をためて、将来のために運用しているお金。</p>
+<section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p style="font-weight:700;font-size:17px">年金の積立金は、みんなが納めた保険料のうち年金の支払いに使わなかった分をためて、将来のために運用しているお金。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fnenkin-tsumitate%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div>
 <p class="talk" id="talk" aria-live="polite"></p><p class="hint">びんをタップすると、その中身の増減が出ます。顔は、3か月前よりふえたら笑顔、へったら泣き顔です。</p></div></section>
 <section class="band"><div class="in"><h2 id="wh"></h2><div class="ways" id="ways"></div>
 <p class="hint" style="color:inherit">どれも大きさをつかむための計算です。年金はおもに、いま納められている保険料と税金から払われています。積立金だけで払っているわけではないので、この年数がすぎたら年金がなくなるという意味ではありません。</p></div></section>
@@ -125,6 +126,8 @@ let all=false;const rows=()=>$('rows').innerHTML=Y.slice(all?0:-10).reverse().ma
 $('more').onclick=()=>{all=!all;$('more').textContent=all?'たたむ':'全部の年度を見る';rows()};
 $('how').textContent=`「年金の何年分」は、積立金を公的年金の受給者への年金総額（2025年度末、${yen(PAY)}）で割ったもの。年金総額には、積立金を別に持っている公務員などの共済の分もふくまれます。今年度の数字は速報で、あとから変わることがあります。四捨五入しているので、足し算が合わないことがあります。`;
 const draw=()=>{if($('gain').clientWidth>60){drawGain();drawStock()}};draw();const ro=new ResizeObserver(draw);ro.observe($('gain'));
+// 数字が変わるとURLも変わるので、Xに古い画像が残らない
+$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`年金の積立金は${yen(N.total)}🪙\nいま払っている年金の、約${years.toFixed(1)}年分だよ（${ym(N.m)}末）\n#年金\n`,url:`https://bichikun.com/nenkin-tsumitate/?v=${N.m.replace('-','')}`});
 }</script>
 <script>{
 // アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない

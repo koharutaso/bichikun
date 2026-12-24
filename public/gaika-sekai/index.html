@@ -120,6 +120,7 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}.under p{flex:1 1 300px}
 :root{--bg:#ffcfdc;--ink:#3b1238;--panel:#fff;--line:#f3dfe8;--sub:#75506f;--sun:#fff2a8;--lav:#dccfff;--butter:#fff0a6;--k:#3b1238;--bill:#5fdcae;--gold:#ffcd42;--coin:#ff85b8;
 --sea:#c4e9fb;--land:#fffaf0;--edge:#8a6a86;--c1:#b5ecd0;--c2:#7fdcb2;--c3:#2fae83;--c4:#0b6b52;--pick:#ffe02e}
 h1{font-size:clamp(25px,3.05vw,43px);margin:6px 0 0;text-wrap:balance}h1 span{display:inline-block;font-size:inherit;line-height:inherit}
@@ -162,7 +163,7 @@ select{font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:va
 <div class="range" id="zoom" role="group" aria-label="地図の範囲"><button data-z="w" aria-pressed="true">世界</button><button data-z="e" aria-pressed="false">ヨーロッパ</button><button data-z="a" aria-pressed="false">アジア</button></div></div>
 <svg id="map" role="img" aria-label="国別の外貨準備の世界地図。「国をえらぶ」からも同じ数字が見られます"></svg><div class="leg" id="leg"></div></div>
 <div class="side" id="side"><h2><i id="flag" aria-hidden="true"></i><span id="name" aria-live="polite"></span></h2><div class="num" id="val"></div><div class="yen" id="yen"></div><svg id="pile" viewBox="0 -6 330 296" aria-hidden="true"></svg><p class="unit" id="unit"></p><div class="also" id="also"></div><p class="note" id="note"></p><select id="pick" aria-label="国をえらぶ"></select></div></div></header>
-<section class="band white" style="padding-block:28px"><div class="in"><p style="font-weight:700;font-size:17px;max-width:none">外貨準備は、自分の国のお金が急に安くなったときや、海外への支払いに困ったときのために、国が持っている外貨や金の蓄え。</p></div></section>
+<section class="band white" style="padding-block:28px"><div class="in"><div class="under"><p style="font-weight:700;font-size:17px;max-width:none">外貨準備は、自分の国のお金が急に安くなったときや、海外への支払いに困ったときのために、国が持っている外貨や金の蓄え。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fgaika-sekai%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div></div></section>
 <section class="band" style="background:var(--lav)"><div class="in"><h2 id="rh"></h2><p class="lead" id="rp"></p><div class="leg key" id="rk"></div><div class="rank" id="rank"></div><button id="more"></button></div></section>
 <section class="band" style="background:var(--butter)"><div class="in gold"><div><h2 id="gh"></h2><p class="lead" id="gp"></p><div class="leg key"><span style="--c:var(--bill)"><i></i>外貨など</span><span style="--c:var(--gold)"><i></i>金</span></div><div class="parts" id="parts"></div></div>
 <svg viewBox="0 0 300 290" aria-hidden="true"><ellipse cx="150" cy="268" rx="142" ry="18" fill="#f3d66a"/><g stroke="#3b1238" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M66 244v20M212 244v20" stroke-width="14"/><rect x="34" y="42" width="210" height="206" rx="26" fill="#a98bf0"/><rect x="58" y="66" width="162" height="158" rx="16" fill="#cdb9ff"/><path d="M244 84h12v34h-12M244 172h12v34h-12" fill="#75506f"/><circle cx="92" cy="198" r="15" fill="#fff2a8"/><path d="M92 176v44M70 198h44" stroke-width="4"/></g>
@@ -226,11 +227,13 @@ else{const n=Math.max(1,Math.round(q.v/100)),g=Math.round(q.g/100),c=Math.min(8,
 hi=Math.floor(Math.min(hi,t[1]-85*K));$('pile').setAttribute('viewBox',`0 ${hi} 330 ${290-hi}`);$('pile').innerHTML=h;$('unit').innerHTML=u};
 const jp=q=>{if(q.c==='JPN')return`${order.indexOf(q)+1}番目に多い`;const x=q.v/J.v;return x>=1.05?`日本の約${x.toFixed(1)}倍`:x>=.95?'日本とほぼ同じ':x>=.1?`日本の約${Math.round(x*10)}割`:`日本の約${L(+(1/x).toPrecision(2))}分の1`};
 const order=[...D].sort((a,b)=>b.v-a.v),gs=q=>{const p=q.g/q.v*100;return p<.5?'':p<1?'金は1%未満':`うち金が約${Math.round(p)}%`};
+// えらんだ国の文章でシェアする。そのリンクを開くと、同じ国が出る
+const share=q=>{$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`${q.n}の外貨準備は、約${usd(q.v)}💰\n${q.c==='JPN'?'世界で':''}${jp(q)}${q.c==='JPN'?'よ':'だよ'}（${q.y}年末）\n#外貨準備\n`,url:`https://bichikun.com/gaika-sekai/?c=${q.c}`})};
 const sel=c=>{cur=c;flag(c);const q=by[c],v=val(q),N=$('val');$('name').textContent=q?q.n:nm[c];N.className='num'+(v==null?' none':'');
 if(v==null){N.textContent='数字なし';$('yen').textContent=q?`金額は約${usd(q.v)}`:'';$('also').textContent='';$('note').textContent=q?'輸入の何か月分かは、もとの統計に新しい数字がありません。':'もとの統計に、新しい数字がありません。外貨準備がゼロという意味ではありません。'}
 else if(mode==='v'){N.innerHTML=`<small>約</small>${usd(q.v)}`;$('yen').textContent=`（約${yen(q.v)}）`;$('also').textContent=[jp(q),gs(q)].filter(Boolean).join('、');$('note').textContent=`${q.y}年末の数字。${q.d==null?'':`輸入の約${mon(q.d)}か月分${q.dy===q.y?'':`（${q.dy}年）`}。`}`}
 else{N.innerHTML=`<small>輸入の約</small>${mon(q.d)}<small>か月分</small>`;$('yen').textContent=`金額は約${usd(q.v)}`;$('also').textContent=q.d<3?'目安の3か月分より少ない':`目安の3か月分の約${(q.d/3).toFixed(1)}倍`;$('note').textContent=`輸入の月数は${q.dy}年、金額は${q.y}年末の数字。`}
-$('pick').value=q?c:'';pile(q);for(const s of shapes)s.classList.toggle('on',s.dataset.c===c);const e=shapes.find(s=>s.dataset.c===c);if(e&&e.tagName==='path')map.insertBefore(e,map.querySelector('circle'))};
+$('pick').value=q?c:'';share(q||by.JPN);pile(q);for(const s of shapes)s.classList.toggle('on',s.dataset.c===c);const e=shapes.find(s=>s.dataset.c===c);if(e&&e.tagName==='path')map.insertBefore(e,map.querySelector('circle'))};
 $('pick').innerHTML='<option value="" disabled>国をえらぶ</option>'+[...D].sort((a,b)=>(b.c==='JPN')-(a.c==='JPN')||a.n.localeCompare(b.n,'ja')).map(q=>`<option value="${q.c}">${q.n}</option>`).join('');
 $('pick').onchange=e=>sel(pin=e.target.value);
 const at=e=>e.target.closest('[data-c]')?.dataset.c;
@@ -253,7 +256,7 @@ $('zoom').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.z)};
 const U=by.USA,ps=q=>Math.round(q.g/q.v*100),nog=[...D].sort((a,b)=>b.x-a.x);
 $('gh').innerHTML=`<span>アメリカは${ps(U)}%が金、</span><wbr><span>日本は${ps(J)}%</span>`;$('gp').textContent=`金を入れるとアメリカは${order.indexOf(U)+1}番目。金を除いて数えると${nog.indexOf(U)+1}番目になります。`;
 $('parts').innerHTML=['USA','DEU','FRA','ITA','GBR','CHN','JPN','KOR'].map(c=>by[c]).sort((a,b)=>b.g/b.v-a.g/a.v).map(q=>`<div><span>${q.n}</span><span class="bar"><i style="flex:${q.x}"></i><i style="flex:${q.g}"></i></span><em>${ps(q)}%</em></div>`).join('');
-put();paint();rank();sel('JPN');const ro=new ResizeObserver(put);ro.observe(map);
+put();paint();rank();{const c=new URLSearchParams(location.search).get('c');sel(pin=by[c]?c:'JPN')}const ro=new ResizeObserver(put);ro.observe(map);
 }</script>
 <script>{
 // アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない

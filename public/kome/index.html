@@ -98,6 +98,7 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 .proto{font-size:14px;font-weight:700;background:var(--ink);color:var(--panel);padding:8px max(5vw,16px);text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}.under p{flex:1 1 300px}
 :root{--bg:#ffcfdc;--ink:#3b1238;--panel:#fff;--line:#f3dfe8;--sub:#75506f;--sun:#fff2a8;--field:#c4eba6;--butter:#fff0a6;--k:#3b1238;--a:#eeb04c;--b:#ffd766;--c3:#fff3b4;--new:#8fdc9a;--back:#8ccbff;--more:#c9b6ff;--priv:#ff9fc4;--red:#e0457b}
 h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.2em;font-size:clamp(30px,6vw,74px)}h1 b{font-size:clamp(104px,15vw,190px);margin:0 .04em 0 -.03em}
 .when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
@@ -148,7 +149,7 @@ h2{word-break:auto-phrase}.gr{background:var(--field)}.bt{background:var(--butte
 <h1>備蓄米、あとどれくらい？<span>約<b id="days">17</b>日分</span></h1>
 <p class="amt" id="amt">国の倉庫に、32万トン。</p></div><div class="heap" id="heap"></div>
 <div class="ground"><div class="tags" id="tags"></div><p class="unit">米俵の絵は1つで1万トン。点線は、国が目安にしている100万トンまで足りない分。</p></div></header>
-<section class="band white" style="padding-block:28px 40px"><div class="in"><p class="lead">備蓄米は、お米がひどく足りなくなったときのために、国が買って倉庫に置いているお米。お店や農家にあるお米は、この数字に入っていない。</p>
+<section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p class="lead">備蓄米は、お米がひどく足りなくなったときのために、国が買って倉庫に置いているお米。お店や農家にあるお米は、この数字に入っていない。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fkome%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div>
 <p class="talk" id="talk" aria-live="polite"></p><p class="hint">米俵や、その下のボタンをタップすると、何年にとれたお米かが出ます。</p></div></section>
 <section class="band"><div class="in"><h2>「あとどれくらい」を3つのものさしで</h2><div class="ways" id="ways"></div>
 <p class="hint" style="color:inherit">どれも大きさをつかむための割り算です。お店や会社などにもお米はあるので、この日数がすぎたら食べるお米がなくなる、という意味ではありません。</p></div></section>
@@ -215,6 +216,8 @@ s.innerHTML=h+`<rect id="cur" y="${t}" width="${step}" height="${H-b-t}" fill="v
 const hover=e=>{const i=Math.max(0,Math.min(G.n-1,Math.floor((e.clientX-$('chart').getBoundingClientRect().left-G.l)/G.step))),q=S[i],T=$('tip'),X=G.l+i*G.step,c=$('cur');c.setAttribute('x',X);c.setAttribute('visibility','visible');T.textContent=`${q[0]}年${q[0]<2003?10:6}月末\n${q[1]}万トン`;T.style.visibility='visible';T.style.left=Math.max(0,X>G.W/2?X-T.offsetWidth-8:X+G.step+8)+'px'},hide=()=>{$('tip').style.visibility='hidden';$('cur')?.setAttribute('visibility','hidden')};
 $('chart').addEventListener('pointermove',hover);$('chart').addEventListener('pointerdown',hover);$('chart').addEventListener('pointerleave',hide);
 draw();new ResizeObserver(draw).observe($('chart'));
+// 数字が変わるとURLも変わるので、Xに古い画像が残らない
+$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`国の備蓄米は${N}万トン🍙\nみんなで食べると、約${Math.round(days)}日分だよ（${Y}年6月末）\n#備蓄米\n`,url:`https://bichikun.com/kome/?v=${Y}`});
 }</script>
 <script>{
 // アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない

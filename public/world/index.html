@@ -121,6 +121,7 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}.under p{flex:1 1 300px}
 :root{--bg:light-dark(#8fd3f5,#173a63);--ink:light-dark(#3b1238,#ffeaf1);--land:light-dark(#fffaf0,#54406a);--edge:light-dark(#8a6a86,#1b1030);--c1:light-dark(#ffd3a1,#8a4a3a);--c2:light-dark(#ff9d63,#c25a35);--c3:light-dark(#f0522f,#f07a45);--c4:light-dark(#a3200f,#ffc08a);--pick:#ffe02e;--glass:light-dark(#ffffffb8,#ffffff1c)}
 h1 span{display:inline-block;font-size:inherit;line-height:inherit}
 h1{font-size:clamp(25px,3.05vw,43px);margin:6px 0 0;text-wrap:balance}
@@ -171,6 +172,7 @@ select{font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:va
 <svg id="map" role="img" aria-label="国別の石油備蓄の世界地図。下の「国をえらぶ」からも同じ数字が見られます"></svg>
 <div class="leg" id="leg"></div></div>
 <div class="side" id="side"><h2><i id="flag" aria-hidden="true"></i><span id="name" aria-live="polite"></span></h2><svg id="tank" viewBox="0 0 300 390" aria-hidden="true"></svg><div class="num" id="val"></div><div class="also" id="also"></div><p class="note" id="note"></p><select id="pick" aria-label="国をえらぶ"></select></div></div></header>
+<section class="band white" style="padding-block:28px 0"><div class="in"><div class="under"><p style="font-weight:700;font-size:17px">地図で国をえらぶと、その国の石油の量がわかるよ。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fworld%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div></div></section>
 <section class="band white"><div class="in cmp"><h2 id="rh"></h2><p class="ninety" id="rp"></p><svg class="depot" viewBox="0 0 380 310" aria-hidden="true"><ellipse cx="190" cy="280" rx="182" ry="24" fill="var(--grass)"/>
 <g stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M190 52V14" fill="none"/><path class="flagw" d="M192 14q14-8 26 0t24 0v20q-12 8-24 0t-26 0z" fill="#fff2a8"/>
 <path d="M62 92v170c0 14 56 24 128 24s128-10 128-24V92z" fill="#ffb9cb"/><path d="M62 218v44c0 14 56 24 128 24s128-10 128-24v-44c0 14-56 24-128 24S62 232 62 218z" fill="#f0522f"/>
@@ -234,10 +236,12 @@ for(let k=1;k<=10;k++){const y=Y0-(Y0-Y1)*k/10,b=k%5===0;h+=`<path d="M${l+2} ${
 if(mode==='d'){const y=Y0-(Y0-Y1)*.45;h+=`<path d="M${l+2} ${y}H${r+4}" stroke="var(--n)" stroke-width="4" stroke-dasharray="8 6"/><text x="${r+8}" y="${y}" dy=".36em">90日</text>`}
 $('ticks').innerHTML=h;const ty=v==null?Y0+60:Y0-(Y0-Y1)*v/max;$('liq').style.transform=$('liq2').style.transform=`translateY(${ty}px)`;$('liq2').style.visibility=v==null?'hidden':''};
 const jp=q=>{if(q.c==='JPN')return'';const x=q.v/by.JPN.v;return x>=.95?`日本の約${x.toFixed(1)}倍`:x>=.1?`日本の約${Math.round(x*10)}割`:`日本の約${+(1/x).toPrecision(2)}分の1`};
+// えらんだ国の文章でシェアする。そのリンクを開くと、同じ国が出る
+const share=q=>{$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`${q.n}の石油備蓄は、約${amt(q.v).join('')}🛢️\n${q.d?`輸入の約${Math.round(q.d)}日分だよ`:q.k==='gov'?'国が持っている分だけの数字だよ':'推計の数字だよ'}（${+q.t.slice(0,4)}年${+q.t.slice(5)}月末）\n#石油備蓄\n`,url:`https://bichikun.com/world/?c=${q.c}`})};
 const sel=c=>{cur=c;flag(c);const q=by[c],v=val(q);$('name').textContent=q?q.n:nm[c];const N=$('val');N.className='num'+(v==null?' none':'');
 if(v==null){N.textContent='数字なし';$('also').textContent=q?`量は約${amt(q.v).join('')}`:'';$('note').textContent=q?'輸入の何日分かは、使える公的な統計に出ていません。':'使える公的な統計に数字が見つかりませんでした。備蓄がゼロという意味ではありません。'}
 else{const[a,u]=show(q);N.innerHTML=`<small>約</small>${a}<small>${u}</small>`;$('also').textContent=mode==='v'?[q.d&&`輸入の約${Math.round(q.d)}日分`,jp(q)].filter(Boolean).join('、'):`量は約${amt(q.v).join('')}`;$('note').textContent=`${+q.t.slice(0,4)}年${+q.t.slice(5)}月末。${KIND[q.k]}`}
-$('pick').value=q?c:'';tank(v);for(const s of shapes)s.classList.toggle('on',s.dataset.c===c);const e=shapes.find(s=>s.dataset.c===c);if(e&&e.nextSibling&&e.tagName==='path')map.insertBefore(e,map.querySelector('circle'))};
+$('pick').value=q?c:'';share(q||by.JPN);tank(v);for(const s of shapes)s.classList.toggle('on',s.dataset.c===c);const e=shapes.find(s=>s.dataset.c===c);if(e&&e.nextSibling&&e.tagName==='path')map.insertBefore(e,map.querySelector('circle'))};
 $('pick').innerHTML='<option value="" disabled>国をえらぶ</option>'+[...D].sort((a,b)=>(b.c==='JPN')-(a.c==='JPN')||a.n.localeCompare(b.n,'ja')).map(q=>`<option value="${q.c}">${q.n}</option>`).join('');
 $('pick').onchange=e=>sel(pin=e.target.value);
 const at=e=>e.target.closest('[data-c]')?.dataset.c;
@@ -253,7 +257,7 @@ $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dat
 $('zoom').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.z)};
 // タンクローリーは、画面に入ってきたときに左の端から走ってきて、右側で止まる
 const lane=$('lane');lane.classList.add('wait');const io=new IntersectionObserver(([e])=>{lane.classList.toggle('go',e.isIntersecting);lane.classList.toggle('wait',!e.isIntersecting)},{threshold:.15});io.observe(lane);
-$('jd').textContent=Math.round(by.JPN.d);put();paint();rank();sel('JPN');const ro=new ResizeObserver(put);ro.observe(map);
+$('jd').textContent=Math.round(by.JPN.d);put();paint();rank();{const c=new URLSearchParams(location.search).get('c');sel(pin=by[c]?c:'JPN')}const ro=new ResizeObserver(put);ro.observe(map);
 }</script>
 <script>{
 // アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
