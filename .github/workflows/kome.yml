@@ -1,8 +1,8 @@
-name: 備蓄米の見張り
-# 農水省の会議に新しい資料が出ていないかを見る。反映が2週間止まったとき、数字が古いとき、読めないときだけ失敗し、GitHubからメールが届く
+name: 備蓄米の年1回の更新
+# 6月末の在庫は、例年7月末の会議資料に出る。8月から12月の10日に見て、その年の数字がまだ入っていなければ失敗し、GitHubからメールが届く
 on:
   schedule:
-    - cron: "23 2 * * *"   # 日本時間 11:23
+    - cron: "23 2 10 8-12 *"   # 日本時間 11:23
   push:
     paths: [kome/**, .github/workflows/kome.yml]
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
       - run: python3 kome/update.py check
