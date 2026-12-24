@@ -58,11 +58,11 @@ def parse(t, year, places):
     day = one(r"１人１日当たりの最終処分量 +((?:\d+ +){9}\d+)", table, "1人1日の最終処分量").group(1).split()[-1]
     out = one(r"1人1日当たりのごみ排出量 +((?:\d+ +){9}\d+)", t, "1人1日の排出量").group(1).split()[-1]
     each = one(r"1人当たりの残余容量\s+3? *((?:\d\.\d\d +){9}\d\.\d\d)", t, "1人当たりの残余容量").group(1).split()[-1]
-    # 都道府県の表。合計欄は行の最後の4つ
+    # 都道府県の表。合計欄は行の最後の4つ。ページ番号（-59-）が同じ行にまざることがある
     p = t[t.rindex("最終処分場（市町村・事務組合設置分）の整備状況"):]
     pref = []
     for name, *_, c, r in places:
-        v = one(rf"^ *{name} +((?:[\d,]+ +){{19}}[\d,]+) *$".replace("^", r"(?m:^)").replace("$", r"(?m:$)"), p, name).group(1).split()
+        v = one(rf"{name} +((?:[\d,]+ +){{19}}[\d,]+)(?: +-\d+-)? *\n", p, name).group(1).split()
         pref.append([name, v[16], v[18], v[19], c, r])
     for i, whole in ((1, sites[year][0]), (2, sites[year][1]), (3, sites[year][2])):
         total = sum(num(q[i]) for q in pref)
