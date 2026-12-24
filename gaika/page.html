@@ -10,15 +10,16 @@
 <meta property="og:image" content="https://bichikun.com/gaika/og.png?v=/*MONTH*/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="積み上がった札束とコインと金の延べ棒と、日本の外貨準備が輸入の何か月分か">
+<meta property="og:image:alt" content="積み上がった札束とコインと金の延べ棒と、日本の外貨準備の金額">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-96.png?v=2" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>/*BASE*/
 :root{--bg:#ffcfdc;--ink:#3b1238;--panel:#fff;--line:#f3dfe8;--sub:#75506f;--sun:#fff2a8;--lav:#dccfff;--butter:#fff0a6;--n:#5fdcae;--p:#74bcff;--g:#ffcd42;--j:#ff85b8;--nl:#12a578;--pl:#2f86ee;--gl:#dd9a00;--jl:#e8488b;--k:#3b1238}
-h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(100px,17vw,210px);margin:0 .06em}
+h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(60px,10.8vw,140px);margin:0 .06em 0 -.12em}
 .amt{font-weight:900;font-size:clamp(16px,2.2vw,24px);line-height:1.5;margin-top:12px;max-width:none}
+h1 em{display:block;font-style:normal;font-size:clamp(28px,4.2vw,54px);line-height:1.2;margin:.1em 0 0 -.4em}
 .when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
 .poster{padding-bottom:0}
 .piles{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.6vw,22px);max-width:1320px;width:100%;margin:-34px auto 0;padding:0 max(2.5vw,12px);position:relative;z-index:1;pointer-events:none}
@@ -43,11 +44,11 @@ h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24p
 .ways .card{padding:22px 24px}.ways .num{font-size:clamp(40px,5vw,58px);margin:8px 0}.ways .num small{font-size:22px}.ways p{font-size:15px}
 .scroll{overflow-x:auto}#more{display:block}
 @media(min-width:600px){.piles{margin-top:max(-13vw,-172px)}.pile:first-child,.tags div:first-child{order:9}}
-@media(max-width:599px){h1{font-size:min(26px,6.6vw);margin-top:66px}h1 b{font-size:min(100px,25vw)}h1 span{font-size:min(24px,6.4vw)}.sun{top:-84px;right:-34px;width:164px;font-size:13px;padding:72px 22px 0 0}.sun b{font-size:23px}.when{max-width:60%}.piles{flex-wrap:wrap;margin-top:6px;row-gap:0}.pile:first-child{flex:0 0 100%}.pile{padding-top:4px}.tags{flex-wrap:wrap;row-gap:10px}.tags div:first-child{flex:0 0 100%}.range{width:100%}.range button{flex:1;padding:0 8px}th,td{font-size:14px;padding:9px 3px}}
+@media(max-width:599px){h1{font-size:min(26px,6.6vw);margin-top:66px}h1 b{font-size:min(68px,16.6vw)}h1 span{font-size:min(24px,5.6vw)}h1 em{font-size:min(28px,7vw)}.sun{top:-84px;right:-34px;width:164px;font-size:13px;padding:72px 22px 0 0}.sun b{font-size:23px}.when{max-width:60%}.piles{flex-wrap:wrap;margin-top:6px;row-gap:0}.pile:first-child{flex:0 0 100%}.pile{padding-top:4px}.tags{flex-wrap:wrap;row-gap:10px}.tags div:first-child{flex:0 0 100%}.range{width:100%}.range button{flex:1;padding:0 8px}th,td{font-size:14px;padding:9px 3px}}
 </style></head><body>
 <header class="hero"><div class="poster"><div class="sun">前の月より<b id="diff">/*DIFF*/</b>億ドル</div>
 <div class="when" id="asof">/*ASOF*/</div>
-<h1>外貨準備、あとどれくらい？<span>輸入の約<b id="big">/*BIG*/</b>か月分</span></h1>
+<h1>外貨準備、あとどれくらい？<span><b id="big">/*BIG*/</b>億ドル</span><em id="yen">/*YEN*/</em></h1>
 <p class="amt" id="amt">/*AMT*/</p></div><div class="piles" id="piles"></div><div class="ground"><div class="tags" id="tags"></div><p class="unit">札束・コイン・金の延べ棒は、どれも1つで約100億ドル。数字の単位は億ドル。</p></div></header>
 <section class="band white" style="padding-block:28px 40px"><div class="in"><p style="font-weight:700;font-size:17px">外貨準備は、円が急に安くなったときなどに使う、国の外貨の蓄え。</p>
 <p class="talk" id="talk" aria-live="polite"></p><p class="hint">お金の山をタップすると、その中身の増減が出ます。上に乗っている子は、数に入っていません。</p></div></section>
@@ -97,9 +98,9 @@ tower=n=>{const h=[0,0,0];for(let i=0;i<n;i++)h[[1,0,1,2,0,1,2,0,2][i%9]]++;cons
 const pile=k=>{const n=Math.max(1,Math.round(N[k]/1e4)),{P,w}=(k==='sec'?stacks:k==='gold'?heap:tower)(n),top=Math.max(...P.map(p=>p[1])),z=k==='sec'?1.05:.8,H=top+34+z*84,cx=P.filter(p=>p[1]===top).reduce((a,p,_,A)=>a+p[0]/A.length,0)+30;
 const one=k==='sec'?bill(C[k]):k==='gold'?bar(C[k]):coin(C[k]);
 return{w,h:`<button class="pile" data-k="${k}" style="--w:${w}" aria-label="${L[k]}の増減を見る"><svg viewBox="0 0 ${w} ${H}" aria-hidden="true">${P.map((p,i)=>`<g transform="translate(${p[0]} ${H-34-p[1]})"><g class="drop" style="animation-delay:${Math.round(i/P.length*900)}ms">${one}</g></g>`).join('')}${kid(k,N[k]-Y[k],cx-50*z,H-34-top-z*(k==='dep'||k==='imf'?80:76),z)}</svg></button>`}};
-$('big').textContent=Math.round(mon);$('asof').textContent=`${ym(N.m)}末の数字`;$('diff').innerHTML=`<i>${N.total<Y.total?'▼':'▲'}</i>${f(Math.abs(N.total-Y.total))}`;
+$('big').textContent=yo(N.total);$('asof').textContent=`${ym(N.m)}末の数字`;$('diff').innerHTML=`<i>${N.total<Y.total?'▼':'▲'}</i>${f(Math.abs(N.total-Y.total))}`;
 $('how').textContent=`輸入の月数は、外貨準備を${ym(N.m)}末の週に税関が公示したレート（1ドル${RATE}円）で円に直し、${ym(IMP[0][0])}から${ym(IMP.at(-1)[0])}までの輸入額の平均で割ったもの。最近の輸入額は、あとから訂正されることがあります。`;
-$('amt').textContent=`${yo(N.total)}億ドル（約${Math.round(yen/1e6)}兆円）`;
+$('yen').textContent=`（約${Math.round(yen/1e6)}兆円）`;$('amt').textContent=`輸入の約${Math.round(mon)}か月分`;
 const PL=K.map(k=>[k,pile(k)]);
 $('piles').innerHTML=PL.map(q=>q[1].h).join('');$('tags').innerHTML=PL.map(([k,q])=>`<div style="--w:${q.w}">${L[k]}<span class="num">${f(N[k])}</span></div>`).join('');
 const talk=k=>$('talk').textContent=`${L[k]}：前の月から${sp(N[k]-Y[k])}。1年前からは${sp(N[k]-F[k])}。`;talk('gold');
