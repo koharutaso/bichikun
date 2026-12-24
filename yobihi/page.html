@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>国の予備費、あとどれくらい？（試作）</title>
+<meta name="description" content="/*DESC*/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>/*BASE*/
+:root{--bg:#ffcfdc;--ink:#3b1238;--panel:#fff;--line:#f3dfe8;--sub:#75506f;--sun:#fff2a8;--wood:#f7b98b;--wood2:#ffd3ae;--butter:#fff0a6;--mint:#c9f2e2;--a:#ffcd42;--b:#ff85b8;--c3:#5fdcae;--al:#e09c00;--bl:#e8488b;--cl:#0a9a8c;--k:#3b1238}
+.hero{padding-bottom:0}
+.poster{margin:0 auto;padding-bottom:0}
+.when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
+h1{font-size:clamp(25px,3.7vw,46px)}h1 span{margin-top:.3em;font-size:clamp(28px,4.6vw,58px)}h1 b{font-size:clamp(76px,13vw,176px);margin:0 .06em 0 -.03em}
+.sun b small{font-size:.55em}
+.amt{font-weight:900;font-size:clamp(17px,2.3vw,27px);line-height:1.5;margin-top:14px;max-width:none}
+.days{display:inline-block;margin-top:12px;background:var(--panel);border-radius:24px;padding:8px 18px;font-weight:700;font-size:clamp(14px,1.5vw,17px);max-width:none}
+.jars{display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,3vw,40px);position:relative;z-index:1}
+.jar{border:0;background:none;padding:0;display:block;width:clamp(130px,19vw,232px)}.jar svg{display:block;width:100%;height:auto;overflow:visible}
+.drawer{position:relative;background:var(--wood);border-top:5px solid var(--ink);margin-top:-3px;z-index:2;padding:20px max(5vw,16px) 24px}
+.drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--wood2)}
+.labels{display:flex;justify-content:center;gap:clamp(18px,3vw,40px);max-width:1240px;margin:auto}
+.labels div{width:clamp(130px,19vw,232px);background:#fffdf4;border:3px solid var(--ink);border-radius:14px;text-align:center;font-weight:900;font-size:clamp(14px,1.4vw,17px);line-height:1.3;padding:8px 4px 9px}
+.labels .num{display:block;font-size:clamp(23px,2.7vw,34px);margin:.12em 0}.labels small{font-size:13px;font-weight:700;display:block}.labels .num small{display:inline;font-size:.55em}
+.lead{font-weight:900;font-size:clamp(16px,1.7vw,20px);line-height:1.6;text-wrap:pretty}
+.unit{font-weight:700;font-size:14px;margin:12px auto 0;text-align:center;max-width:none;text-wrap:balance}
+.drop{animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+.hop{animation:hop 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{0%,60%,100%{transform:none}70%{transform:scale(1.08,.9)}82%{transform:translateY(-9px) scale(.96,1.05)}92%{transform:scale(1.05,.94)}}
+.uses{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.uses details{border-radius:22px;background:var(--panel)}
+.uses summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 18px;border-radius:22px}
+.uses summary::-webkit-details-marker{display:none}
+.uses svg{width:54px;height:54px;grid-row:span 2}
+.uses b{font-weight:900;font-size:clamp(16px,2vw,19px);line-height:1.35}.uses .num{font-size:clamp(20px,3vw,32px);white-space:nowrap}.uses .num small{font-size:14px}
+.bar{grid-column:2/-1;height:14px;border-radius:7px;background:var(--bg)}.bar i{display:block;height:100%;min-width:5px;border-radius:7px;background:#ff8a63}
+.uses dl{margin:0;padding:2px 18px 16px 86px;font-size:15px;line-height:1.5}.uses dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:2px solid var(--line)}.uses dd{margin:0;font-weight:900;white-space:nowrap}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:24px}
+.years .card{border:3px solid var(--ink)}.years .num{font-size:36px}.stack{display:flex;gap:2px;height:26px;margin:14px 0 8px;border-radius:8px;overflow:hidden;background:var(--panel)}.stack i{background:var(--s)}.years p{font-size:15px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(32px,4vw,52px)}.links a{display:inline-flex;align-items:center;min-height:60px;padding:8px 28px;border-radius:40px;background:#dccfff;border:3px solid var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,20px);text-decoration:none}.links a[href$="com/"],.links a[href="/"]{background:#ffcfdc}.links a[href$="/world/"]{background:#8fd3f5}
+td:nth-child(2){font-weight:500;text-align:left}th:nth-child(2){text-align:left}td:nth-child(3){font-weight:900;white-space:nowrap}td:first-child{white-space:nowrap}
+#more{display:block}
+@media(min-width:900px){.stage{display:flex;align-items:flex-end;justify-content:space-between;max-width:1240px;width:100%;margin:auto;padding:0 max(3vw,16px)}.poster{padding:0 0 74px;margin:0;width:auto;flex:1;position:static}.jars{padding-top:120px}.drawer>*{flex:none}.drawer{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-inline:max(3vw,16px,(100vw - 1240px)/2 + 3vw)}.lead{flex:0 1 480px!important}.sun{right:-30px;top:-90px;width:330px;font-size:20px}.sun b{font-size:44px}}
+@media(max-width:899px){.jars{margin-top:18px}.drawer{display:flex;flex-direction:column-reverse;gap:16px;align-items:center}.sun{right:-20px}}
+@media(max-width:599px){h1{font-size:min(25px,6.5vw);margin-top:64px}h1 b{font-size:min(84px,21.5vw)}.sun{top:-84px;right:-34px;width:172px;font-size:13px;padding:72px 22px 0 0}.sun b{font-size:23px}.when{max-width:58%}.jar,.labels div{width:min(42vw,170px)}.uses summary{grid-template-columns:44px minmax(0,1fr) auto;padding:12px;gap:4px 10px}.uses svg{width:44px;height:44px}.uses dl{padding:2px 14px 14px}.range{width:100%}.range button{flex:1;padding:0 6px}th,td{font-size:14px;padding:9px 4px}}
+</style></head><body>
+<header class="hero"><div class="stage"><div class="poster"><div class="sun"><span id="sd"></span><b id="sv"></b>使うと決めた</div>
+<div class="when">/*ASOF*/</div>
+<h1>国の予備費、あとどれくらい？<span><b>/*BIG*/</b>億円</span></h1>
+<p class="amt">/*OF*/</p><p class="days" id="days"></p></div><div class="jars" id="jars"></div></div>
+<div class="drawer"><p class="lead">予備費は、急な出来事のために、国が使い道を決めずに取っておくお金。いわば「国のへそくり」です。</p><div class="tagbox"><div class="labels" id="labels"></div><p class="unit">コイン1枚で約100億円。いっぱいのときが、もとの金額。</p></div></div></header>
+<section class="band white" style="padding-block:28px 40px"><div class="in"><p class="talk" id="talk" aria-live="polite"></p><p class="hint">ビンをタップすると、その予備費の説明が出ます。ビンの中に立っている子は、数に入っていません。</p></div></section>
+<section class="band" style="background:var(--butter)"><div class="in"><div class="chartHead"><h2 id="uh"></h2><div class="range" id="ur"></div></div><ul class="uses" id="uses"></ul>
+<p class="hint" style="color:inherit">タップすると、国の書類にある使い道の名前と金額が出ます。大きな分け方と呼び名は、このページで付けたものです。</p></div></section>
+<section class="band white"><div class="in"><div class="chartHead"><h2 id="story"></h2><div class="range" id="cr"></div></div>
+<div class="leg" id="leg"></div><div class="plot"><svg id="chart" role="img" aria-label="予備費の残りの動き。数値は下の表にあります"></svg><div id="tip"></div></div><p class="hint" id="chint"></p></div></section>
+<section class="band" style="background:var(--mint)"><div class="in"><h2>年度ごとに、どれだけ残った？</h2><div class="years" id="years"></div></div></section>
+<section class="band white"><div class="in"><h2>ふつうのへそくりと、ここがちがう</h2><div class="facts">
+<div><h3>ひみつではない</h3><p>予備費の金額は国会が決める。使うのは内閣の責任で、使ったあとに国会の承諾を得る決まりがある（憲法87条）。</p></div>
+<div><h3>現金をためたものではない</h3><p>「ここまで使ってよい」という予算の枠。今年度の中東情勢などの2兆5,000億円は、全額が借金（国債）でまかなう予算になっている。</p></div>
+<div><h3>来年には持ち越さない</h3><p>予算は4月から翌年3月までの1年ごと。使わなかった予備費は「不用額」になり、たまっていかない。</p></div></div></div></section>
+<section class="band"><div class="in"><h2>使うと決めた日の一覧</h2><table><thead><tr><th>決めた日</th><th>おもな使い道</th><th>金額（億円）</th></tr></thead><tbody id="rows"></tbody></table><button id="more">前の年度も見る</button>
+<p class="hint" style="color:inherit">日付を押すと、財務省のPDFが開きます。</p>
+<div class="links"><a href="/">日本の石油備蓄は？ →</a><a href="/world/">世界の石油備蓄は？ →</a><a href="/gaika/">外貨準備は？ →</a></div></div></section>
+<footer class="band white"><div class="in"><p>数字の出典は財務省ウェブサイトの<a href="https://www.mof.go.jp/policy/budget/budger_workflow/budget/index.html">「毎年度の予算」</a>にある、一般会計の予備費使用の資料（<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約 第1.0版</a>）。これらを加工して作成しています。</p>
+<p>金額は「使うと決めた額」です。実際には使い切らなかったり、支払いが翌年度になったりすることがあります。特別会計の予備費は入っていません。1億円未満は四捨五入しているので、足し算が合わないことがあります。</p>
+<p>個人が作った非公式ページです。政府とは関係ありません。</p></div></footer>
+<script>{
+// 決定: 年度, 日付, 種類, 決め方, 金額（千円）, PDF
+const D=/*D*/;
+// 使い道: 年度, 日付, 種類, 役所, 名前, 金額（千円）, 分け方
+const I=/*I*/;
+// 予算額が決まった・変わった日: 年度, 日付, 種類, 予算額（千円）
+const B=/*B*/;
+const G=/*G*/;
+const $=i=>document.getElementById(i),KC={一般:['var(--a)','var(--al)'],中東:['var(--b)','var(--bl)'],物価:['var(--c3)','var(--cl)']},KN={一般:'使い道を決めない分',中東:'中東情勢など',物価:'物価高と賃上げ'};
+const sum=a=>a.reduce((p,q)=>p+q,0),O=v=>Math.round(v/1e5),n=v=>v.toLocaleString('ja-JP'),
+yo=v=>{const a=Math.floor(O(v)/1e4),b=O(v)%1e4;return(a?a+'兆':'')+(b||!a?n(b):'')},
+yk=v=>(yo(v)+'億円').replace('兆億','兆'),
+yen=v=>v<1e5?n(Math.round(v/10))+'万円':v<1e6?(v/1e5).toFixed(1)+'億円':yk(v),
+md=s=>`${+s.slice(5,7)}月${+s.slice(8)}日`,Y=Math.max(...B.map(b=>b[0])),YS=[...new Set(B.map(b=>b[0]))].sort((a,b)=>b-a),
+kinds=y=>[...new Set(B.filter(b=>b[0]===y).map(b=>b[2]))],
+bud=(y,k)=>B.filter(b=>b[0]===y&&b[2]===k).at(-1)[3],used=(y,k)=>sum(D.filter(d=>d[0]===y&&d[2]===k).map(d=>d[4])),left=(y,k)=>bud(y,k)-used(y,k);
+const L=D.at(-1);$('sd').textContent=md(L[1])+'に';$('sv').innerHTML=yen(L[4]).replace(/(億円|万円|円)$/,'<small>$1</small>');
+const now=new Date(),end=new Date(Y+1,2,31),days=Math.round((end-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+$('days').textContent=days>0?`使えるのは${Y+1}年3月31日まで。あと${days}日`:`${Y}年度は終わりました`;
+// ビン。コイン1枚＝100億円、横に10枚ずつ積む
+const eyes=r=>`<g fill="#3b1a44"><ellipse cx="33" cy="46" rx="5.5" ry="7.5"/><ellipse cx="67" cy="46" rx="5.500" ry="7.500"/></g><g fill="#fff"><circle cx="35" cy="43" r="2.4"/><circle cx="69" cy="43" r="2.4"/></g><g fill="#ff7fa8" opacity=".6"><ellipse cx="22" cy="58" rx="7" ry="4.500"/><ellipse cx="78" cy="58" rx="7" ry="4.500"/></g>${r>.4?'<path d="M42 56q8 12 16 0z" fill="#d8396f" stroke="#3b1a44" stroke-width="2.500" stroke-linejoin="round"/>':'<path d="M43 63q7-8 14 0M25 35l10-5M75 35l-10-5" stroke="#3b1a44" stroke-width="3.200" fill="none" stroke-linecap="round"/><path d="M80 44q6 9 0 11-6-2 0-11z" fill="#8fd0ff" stroke="#3b1a44" stroke-width="1.500"/>'}`;
+const jar=k=>{const cap=Math.round(bud(Y,k)/1e7),c=Math.round(left(Y,k)/1e7),R=cap/10*12,H=R+64,fl=H-8,r=left(Y,k)/bud(Y,k),P=Array.from({length:c},(_,i)=>[15+(i%10)*21,fl-12-Math.floor(i/10)*12]),top=c?P.at(-1)[1]:fl,full=c?fl-Math.ceil(c/10)*12:fl,ky=Math.max(full-64,-20);
+return`<button class="jar" data-k="${k}" aria-label="${KN[k]}の予備費の説明を見る"><svg viewBox="0 0 240 ${H}" aria-hidden="true"><path d="M30 34h180q22 8 22 34v${H-86}q0 16-16 16H24q-16 0-16-16V68q0-26 22-34z" fill="#eafaff" stroke="var(--k)" stroke-width="5"/>
+${P.map((p,i)=>`<g class="drop" style="animation-delay:${Math.round(i/c*700)}ms"><rect x="${p[0]}" y="${p[1]}" width="20" height="11" rx="3.500" fill="${KC[k][0]}" stroke="var(--k)" stroke-width="1.800"/><path d="M${p[0]+6} ${p[1]+3}v5M${p[0]+10} ${p[1]+3}v5M${p[0]+14} ${p[1]+3}v5" stroke="#fff" stroke-width="1.500"/></g>`).join('')}
+<g transform="translate(84 ${ky}) scale(.72)"><g class="hop"><circle cx="50" cy="50" r="38" fill="${KC[k][0]}" stroke="var(--k)" stroke-width="4.500"/><circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="2.500" opacity=".7"/>${eyes(r)}</g></g>
+<path d="M22 74v${Math.max(20,H-150)}" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/><rect x="22" y="22" width="196" height="16" rx="8" fill="#fff" stroke="var(--k)" stroke-width="5"/></svg></button>`};
+const KS=kinds(Y);$('jars').innerHTML=KS.map(jar).join('');
+$('labels').innerHTML=KS.map(k=>`<div>${KN[k]}<span class="num">${yk(left(Y,k))}<small>億円</small></span><small>${yo(bud(Y,k))}のうち</small></div>`).join('');
+const talk=k=>{const b=B.filter(q=>q[0]===Y&&q[2]===k),up=b.length>1?`${md(b.at(-1)[1])}の補正予算で${yk(b.at(-1)[3]-b.at(-2)[3])}を足した。`:'';
+$('talk').textContent=k==='一般'?`使い道を決めない分：災害や選挙など、前もって読めなかったことに使う。${up}これまでに${yk(used(Y,k))}を使うと決めた。`:k==='中東'?`中東情勢などの分：${md(b[0][1])}に成立した補正予算で作られた。国際情勢の変化による影響への対応にだけ使える。これまでに${yk(used(Y,k))}を使うと決めた。`:`${KN[k]}の分：これまでに${yk(used(Y,k))}を使うと決めた。`};talk(KS.at(-1));
+$('jars').onclick=e=>{const b=e.target.closest('.jar');if(b)talk(b.dataset.k)};
+// 使い道の絵
+const s='stroke="#3b1238" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',IC={
+gas:`<path d="M10 42V10q0-4 4-4h12q4 0 4 4v32z" fill="#ff8a63" ${s}/><rect x="15" y="12" width="10" height="9" rx="2" fill="#fff" ${s}/><path d="M30 24h4q3 0 3 3v7q0 3 3 3t3-3V18l-6-6M6 42h28" fill="none" ${s}/>`,
+elec:`<path d="M24 5a14 14 0 0 1 8 25q-2 2-2 5H18q0-3-2-5a14 14 0 0 1 8-25z" fill="#ffe25c" ${s}/><path d="M18 40h12M21 45h6M20 22l4 4 4-4" fill="none" ${s}/>`,
+quake:`<path d="M7 24 24 8l17 16v18H7z" fill="#fff" ${s}/><path d="M3 26 24 6l21 20" fill="none" ${s}/><path d="m27 14-6 9 7 5-6 14" fill="none" ${s}/>`,
+life:`<path d="M8 20h32l-3 22H11z" fill="#8fd3f5" ${s}/><path d="M15 20l6-13M33 20 27 7M19 27v8M24 27v8M29 27v8" fill="none" ${s}/>`,
+food:`<path d="M6 24h36q0 18-18 18T6 24z" fill="#ff85b8" ${s}/><path d="M10 24q0-12 14-12t14 12z" fill="#fff" ${s}/>`,
+vote:`<path d="M6 24h36v18H6z" fill="#dccfff" ${s}/><path d="M15 24V6h18v18" fill="#fff" ${s}/><path d="M20 12h8M12 24h24" ${s}/>`,
+snow:`<circle cx="24" cy="32" r="12" fill="#fff" ${s}/><circle cx="24" cy="14" r="8" fill="#fff" ${s}/><path d="M21 13v.1M27 13v.1M12 28 4 22M36 28l8-6" ${s}/>`,
+cyber:`<path d="M24 5 41 11v12q0 14-17 21Q7 37 7 23V11z" fill="#5fdcae" ${s}/><path d="m16 24 6 6 11-12" fill="none" ${s}/>`,
+cow:`<ellipse cx="24" cy="26" rx="14" ry="16" fill="#fff" ${s}/><path d="M10 18 3 14M38 18l7-4" ${s}/><ellipse cx="24" cy="34" rx="10" ry="7" fill="#ffb3cd" ${s}/><path d="M18 22v.1M30 22v.1M21 34v.1M27 34v.1" ${s}/>`,
+bug:`<ellipse cx="24" cy="29" rx="9" ry="14" fill="#6b4a70" ${s}/><circle cx="24" cy="13" r="6" fill="#ff6b5a" ${s}/><path d="M21 8Q16 2 6 5M27 8q5-6 15-3M15 24l-8-3M33 24l8-3M15 34l-8 4M33 34l8 4" fill="none" ${s}/>`,
+royal:`<circle cx="24" cy="24" r="7" fill="#ffcd42" ${s}/>${Array.from({length:8},(_,i)=>`<ellipse cx="24" cy="10" rx="5" ry="6.500" fill="#ffe89a" ${s} transform="rotate(${i*45} 24 24)"/>`).join('')}`,
+etc:`<path d="M6 14h14l4 5h18v23H6z" fill="#e8dccf" ${s}/><path d="M16 31v.1M24 31v.1M32 31v.1" ${s} stroke-width="5"/>`};
+const tabs=(id,f,name)=>{$(id).innerHTML=YS.map(y=>`<button data-y="${y}" aria-pressed="${y===Y}">${y}年度</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const o of $(id).children)o.setAttribute('aria-pressed',o===b);f(+b.dataset.y)}};
+const uses=y=>{const A=I.filter(i=>i[0]===y),T=sum(A.map(i=>i[5])),g=Object.keys(G).map(k=>[k,A.filter(i=>i[6]===k)]).filter(q=>q[1].length).map(([k,q])=>[k,q,sum(q.map(i=>i[5]))]).sort((a,b)=>(a[0]==='etc')-(b[0]==='etc')||b[2]-a[2]),mx=Math.max(...g.map(q=>q[2]));
+$('uh').textContent=`${y===Y?'これまでに':''}${yk(T)}、何に使った？`;
+$('uses').innerHTML=g.map(([k,q,v])=>{const m={};for(const i of q)m[i[4]]=(m[i[4]]||0)+i[5];
+return`<li><details><summary><svg viewBox="0 0 48 48" aria-hidden="true">${IC[k]}</svg><b>${G[k]}</b><span class="num">${yen(v).replace(/(億円|万円|円)$/,'<small>$1</small>')}</span><span class="bar"><i style="width:${v/mx*100}%"></i></span></summary><dl>${Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${yen(b)}</dd></div>`).join('')}</dl></details></li>`}).join('')};
+tabs('ur',uses);uses(Y);
+// へっていくグラフ。日付ごとの残りを階段でかく
+const dn=t=>Date.parse(t+'T00:00:00Z')/864e5,iso=d=>new Date(d*864e5).toISOString().slice(0,10);let S;
+const at=(y,k,d)=>{const b=B.filter(q=>q[0]===y&&q[2]===k&&dn(q[1])<=d).at(-1);return b?b[3]-sum(D.filter(q=>q[0]===y&&q[2]===k&&dn(q[1])<=d).map(q=>q[4])):0};
+let cy=Y;function draw(){const y=cy,K=kinds(y),sv=$('chart'),W=sv.clientWidth,H=360,l=46,r=10,t=22,b=30,a=dn(y+'-04-01'),z=dn(y+1+'-03-31'),td=dn([now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')),e=Math.min(z,td),x=d=>l+(d-a)*(W-l-r)/(z-a),yy=v=>H-b-v*(H-t-b)/4.2e9,
+E=[...new Set([a,...B.filter(q=>q[0]===y).map(q=>dn(q[1])),...D.filter(q=>q[0]===y).map(q=>dn(q[1])),e])].filter(d=>d<=e).sort((p,q)=>p-q);
+let h=[0,1,2,3,4].map(v=>`<line x1="${l}" x2="${W-r}" y1="${yy(v*1e9)}" y2="${yy(v*1e9)}" stroke="var(--line)"/><text x="0" y="${yy(v*1e9)+4}">${v?v+'兆円':'0円'}</text>`).join(''),base=E.map(()=>0);
+for(const k of K){const up=E.map((d,i)=>base[i]+at(y,k,d)),st=v=>v.map((q,i)=>(i?`H${x(E[i])}`:`M${x(E[0])} ${yy(q)}`)+(i?`V${yy(q)}`:'')).join('');
+const back=[];for(let i=E.length-1;i>0;i--)back.push(`V${yy(base[i-1])}H${x(E[i-1])}`);
+h+=`<path d="${st(up)}V${yy(base.at(-1))}${back.join('')}Z" fill="${KC[k][0]}" stroke="var(--panel)" stroke-width="2"/>`;base=up}
+if(e<z)h+=`<line x1="${x(e)}" x2="${x(e)}" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><text x="${Math.min(x(e)+6,W-34)}" y="${t+12}">今日</text>`;
+for(let m=0;m<12;m+=W<500?3:1){const M=(m+3)%12+1,d=dn(`${m<9?y:y+1}-${String(M).padStart(2,'0')}-01`);h+=`<text x="${x(d)}" y="${H-8}">${M}月</text>`}
+sv.innerHTML=h+`<line id="cur" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`;S={y,K,a,e,x,l,r,W,z};
+$('leg').innerHTML=K.map(k=>`<span style="--c:${KC[k][0]}"><i></i>${KN[k]}</span>`).join('');
+const R=sum(K.map(k=>left(y,k))),T=sum(K.map(k=>bud(y,k)));$('story').textContent=y===Y?`合わせて${yk(T)}が、いま${yk(R)}`:`${yk(T)}のうち、${yk(R)}が残った`;
+$('chint').textContent=`グラフをなぞると、その日の残りが出ます。${B.filter(q=>q[0]===y).some((q,i,A)=>A.findIndex(p=>p[2]===q[2])<i)?'途中でふえているのは、補正予算で足した日です。':''}`}
+const hover=ev=>{const d=Math.max(S.a,Math.min(S.e,Math.round(S.a+(ev.clientX-$('chart').getBoundingClientRect().left-S.l)*(S.z-S.a)/(S.W-S.l-S.r)))),X=S.x(d),T=$('tip'),c=$('cur'),i=iso(d),q=D.filter(p=>p[1]===i);c.setAttribute('x1',X);c.setAttribute('x2',X);c.setAttribute('visibility','visible');
+T.textContent=`${+i.slice(0,4)}年${md(i)}\n${S.K.map(k=>`${KN[k]} ${yen(at(S.y,k,d))}`).join('\n')}${q.length?`\nこの日に${yen(sum(q.map(p=>p[4])))}を使うと決めた`:''}`;T.style.visibility='visible';T.style.left=Math.max(0,X>S.W/2?X-T.offsetWidth-10:Math.min(S.W-T.offsetWidth,X+10))+'px'},hide=()=>{$('tip').style.visibility='hidden';$('cur')?.setAttribute('visibility','hidden')};
+for(const v of['pointermove','pointerdown'])$('chart').addEventListener(v,hover);$('chart').addEventListener('pointerleave',hide);
+tabs('cr',y=>{cy=y;hide();draw()});draw();const ro=new ResizeObserver(draw);ro.observe($('chart'));
+$('years').innerHTML=YS.map(y=>{const T=sum(kinds(y).map(k=>bud(y,k))),R=sum(kinds(y).map(k=>left(y,k))),p=R/T*100;return`<div class="card"><h3>${y}年度${y===Y?'（いま）':''}</h3><div class="num">${yk(R)}<small>億円 残${y===Y?'り':'った'}</small></div><div class="stack" role="img" aria-label="使った分${Math.round(100-p)}%、残り${Math.round(p)}%"><i style="width:${100-p}%;--s:#d9c3d6"></i><i style="flex:1;min-width:3px;--s:#0a9a8c"></i></div><p>${yo(T)}のうち${yk(T-R)}（${Math.round(100-p)}%）を使うと決めた。緑が残り。</p></div>`}).join('');
+let all=false;const rows=()=>{$('rows').innerHTML=D.filter(d=>all||d[0]===Y).reverse().map(d=>{const q=I.filter(i=>i[1]===d[1]&&i[2]===d[2]),g={};for(const i of q)g[i[6]]=(g[i[6]]||0)+i[5];const o=Object.entries(g).sort((a,b)=>b[1]-a[1]);return`<tr><td><a href="https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy${d[0]}/${d[5]}">${+d[1].slice(0,4)}年<br>${md(d[1])}</a></td><td>${o[0][0]==='etc'?q.slice().sort((a,b)=>b[5]-a[5])[0][4]:G[o[0][0]]}${o.length>1?'など':''}</td><td>${O(d[4])<10?(d[4]/1e5).toFixed(2):n(O(d[4]))}</td></tr>`}).join('')};rows();
+$('more').onclick=()=>{all=!all;$('more').textContent=all?'今年度だけにする':'前の年度も見る';rows()};
+}</script></body></html>
