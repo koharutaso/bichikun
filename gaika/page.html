@@ -27,9 +27,11 @@ h1 em{display:block;font-style:normal;font-size:clamp(28px,4.2vw,54px);line-heig
 .pile svg{display:block;width:100%;height:auto;overflow:visible}
 .ground{background:var(--lav);position:relative;margin-top:-16px;padding:30px max(2.5vw,12px) 20px}
 .ground::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:radial-gradient(circle at 18px 16px,var(--lav) 16px,#0000 16.6px) 0 0/36px 12px repeat-x}
-.tags{display:flex;gap:clamp(8px,1.6vw,22px);max-width:1320px;margin:auto;position:relative}
-.tags div{flex:var(--w) 0 0;text-align:center;font-weight:900;font-size:clamp(14px,1.6vw,20px);line-height:1.25;white-space:nowrap}
+.tags{display:flex;gap:clamp(8px,1.6vw,22px);max-width:calc(1320px - 2*max(2.5vw,12px));margin:auto;position:relative}
+.tags div{flex:var(--w) 0 0;min-width:0;text-align:center;font-weight:900;font-size:clamp(14px,1.6vw,20px);line-height:1.25;white-space:nowrap}
 .tags .num{display:block;font-size:clamp(22px,3vw,40px);margin-top:.1em}
+.tags small{font-size:clamp(13px,1.35vw,17px);font-weight:900}
+@media(min-width:900px){.tags .num,.tags small{display:inline}.tags .num::before{content:"\a";white-space:pre}.tags small{margin-left:.15em}}
 .unit{text-align:center;max-width:none;font-weight:700;font-size:14px;margin-top:8px}
 .drop{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes drop{from{opacity:0;transform:translateY(-70px)}}
@@ -49,7 +51,7 @@ h1 em{display:block;font-style:normal;font-size:clamp(28px,4.2vw,54px);line-heig
 <header class="hero"><div class="poster"><div class="sun">前の月より<b id="diff">/*DIFF*/</b>億ドル</div>
 <div class="when" id="asof">/*ASOF*/</div>
 <h1>外貨準備、あとどれくらい？<span><b id="big">/*BIG*/</b>億ドル</span><em id="yen">/*YEN*/</em></h1>
-<p class="amt" id="amt">/*AMT*/</p></div><div class="piles" id="piles"></div><div class="ground"><div class="tags" id="tags"></div><p class="unit">札束・コイン・金の延べ棒は、どれも1つで約100億ドル。数字の単位は億ドル。</p></div></header>
+<p class="amt" id="amt">/*AMT*/</p></div><div class="piles" id="piles"></div><div class="ground"><div class="tags" id="tags"></div><p class="unit">札束・コイン・金の延べ棒は、どれも1つで約100億ドル。</p></div></header>
 <section class="band white" style="padding-block:28px 40px"><div class="in"><p style="font-weight:700;font-size:17px">外貨準備は、円が急に安くなったときなどに使う、国の外貨の蓄え。</p>
 <p class="talk" id="talk" aria-live="polite"></p><p class="hint">お金の山をタップすると、その中身の増減が出ます。上に乗っている子は、数に入っていません。</p></div></section>
 <section class="band"><div class="in"><h2>「あとどれくらい」を2つのものさしで</h2><div class="ways" id="ways"></div>
@@ -102,7 +104,7 @@ $('big').textContent=yo(N.total);$('asof').textContent=`${ym(N.m)}末の数字`;
 $('how').textContent=`輸入の月数は、外貨準備を${ym(N.m)}末の週に税関が公示したレート（1ドル${RATE}円）で円に直し、${ym(IMP[0][0])}から${ym(IMP.at(-1)[0])}までの輸入額の平均で割ったもの。最近の輸入額は、あとから訂正されることがあります。`;
 $('yen').textContent=`（約${Math.round(yen/1e6)}兆円）`;$('amt').textContent=`輸入の約${Math.round(mon)}か月分`;
 const PL=K.map(k=>[k,pile(k)]);
-$('piles').innerHTML=PL.map(q=>q[1].h).join('');$('tags').innerHTML=PL.map(([k,q])=>`<div style="--w:${q.w}">${L[k]}<span class="num">${f(N[k])}</span></div>`).join('');
+$('piles').innerHTML=PL.map(q=>q[1].h).join('');$('tags').innerHTML=PL.map(([k,q])=>`<div style="--w:${q.w}">${L[k]}<span class="num">${f(N[k])}</span><small>億ドル</small></div>`).join('');
 const talk=k=>$('talk').textContent=`${L[k]}：前の月から${sp(N[k]-Y[k])}。1年前からは${sp(N[k]-F[k])}。`;talk('gold');
 document.addEventListener('click',e=>{const b=e.target.closest('.pile');if(b)talk(b.dataset.k)});
 const fy=FX.at(-1)[0].slice(0,4),FY=FX.filter(q=>q[0].startsWith(fy)),m1=+FY[0][0].slice(5),m2=+FY.at(-1)[0].slice(5),span=`${fy}年${m1}月${m2>m1?`から${m2}月`:''}`,sum=FY.reduce((a,q)=>a+q[1],0),cnt=yen/100/sum;
