@@ -1,6 +1,6 @@
 
-:root{color-scheme:light dark;--bg:light-dark(#ffcfdc,#2a1030);--ink:light-dark(#3b1238,#ffeaf1);--panel:light-dark(#fff,#3a1a42);--line:light-dark(#f0dbe4,#573263);--sub:light-dark(#75506f,#d3b1cc);--n:light-dark(#2f62ff,#5b86ff);--p:light-dark(#f0522f,#f0603f);--j:light-dark(#0a9a8c,#12a594);--sea:light-dark(#8fd3f5,#214a7c);--sun:light-dark(#fff2a8,#ffe9a0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:light-dark(#ffcfdc,#2a1030);--ink:light-dark(#3b1238,#ffeaf1);--panel:light-dark(#fff,#3a1a42);--line:light-dark(#f0dbe4,#573263);--sub:light-dark(#75506f,#d3b1cc);--n:light-dark(#2f62ff,#5b86ff);--p:light-dark(#f0522f,#f0603f);--j:light-dark(#0a9a8c,#12a594);--sea:light-dark(#8fd3f5,#214a7c);--sun:light-dark(#fff2a8,#ffe9a0)}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0}
