@@ -25,7 +25,7 @@ row = lambda s: f"<tr><td>{s['n']}</td><td>{s['t'][-1]:,}<small>隻</small></td>
 desc = f"ホルムズ海峡を通った船は1週間で{now}隻（{end.year}年{span}）。ホルムズ、マラッカ、スエズなど世界の12か所の通行量を、週ごとの棒グラフでならべて見られる非公式サイト。"
 out = R(HERE / "page.html")
 for k, (n, v) in {"/*BASE*/": (1, R(HERE / "base.css")), "/*DATA*/": (1, json.dumps(data, ensure_ascii=False, separators=(",", ":"))), "/*MAP*/": (1, R(HERE / "map.json")), "/*WEEKS*/": (1, json.dumps(W[-52:], separators=(",", ":"))),
-                  "/*DESC*/": (2, desc), "/*VER*/": (1, str(end)), "/*ASOF*/": (1, f"{end.year}年{span}<wbr>の1週間"), "/*BIG*/": (1, f"{now:,}"),
+                  "/*DESC*/": (2, desc), "/*VER*/": (1, str(end)), "/*ASOF*/": (1, f"{end.year}年{span}<wbr>の1週間"), "/*WHEN*/": (1, f"{end.year}年{span}"), "/*BIG*/": (1, f"{now:,}"),
                   "/*DIFF*/": (1, f"<i>{'▼' if pct < 0 else '▲'}</i>{abs(pct)}%"), "/*ROWS*/": (1, "".join(map(row, data))), "/*OIL*/": (1, oil[1])}.items():
     assert out.count(k) == n, (k, out.count(k))
     out = out.replace(k, v)
