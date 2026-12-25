@@ -1,9 +1,13 @@
 name: 海峡通行量の更新
-# 試作の間は、数字を取るところだけを動かす
+# IMF PortWatch（毎週火曜の深夜に更新）の新しい週を、週に1回だけ公式のAPIで少し取り、変わったときだけページを作り直す
+# 断られた・数字がおかしい・更新が止まったときは失敗し、GitHubからメールが届く。やり直しや回避はしない
 on:
+  schedule:
+    - cron: "17 0 * * 3"   # 日本時間 水曜 9:17
   push:
-    branches: [claude/project-thread-ejmpow]
-    paths: [kaikyo/update.py, .github/workflows/kaikyo.yml]
+    branches: [main]
+    paths: [kaikyo/**, .github/workflows/kaikyo.yml]
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency: kaikyo
@@ -13,12 +17,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - run: test -f kaikyo/weekly.csv || python3 kaikyo/update.py init
-      - run: python3 kaikyo/update.py
+      - if: github.event_name != 'push'      # ページを直しただけのときは、データを取りにいかない
+        run: python3 kaikyo/update.py
+      - run: python3 kaikyo/build.py
       - run: |
-          git add kaikyo/weekly.csv
+          git add -N public/kaikyo
+          git diff --quiet public/kaikyo/index.html && exit 0
+          pip install --quiet playwright
+          python3 kaikyo/og.py
+      - run: |
+          git add kaikyo/weekly.csv public/kaikyo
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "海峡通行量の数字を足す"
+          git commit -qm "海峡通行量の数字を更新"
+          git pull -q --rebase origin main
           git push

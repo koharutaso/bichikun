@@ -3,6 +3,7 @@ import csv, datetime as dt, json, sys
 from pathlib import Path
 HERE = Path(__file__).parent
 PUB = HERE.parent / "public"
+ABOUT = False      # 運営者情報とお問い合わせフォーム（/about/）。送信の設定がすむまでは、ページもリンクも出さない
 # PortWatchの番号、名前、どこにあるか。ならび順もこのまま
 S = [(6, "ホルムズ海峡", "ペルシャ湾の出口。<wbr>イランの<wbr>すぐ南"), (5, "マラッカ海峡", "マレー半島と<wbr>スマトラ島の<wbr>あいだ"), (4, "バブ・エル・マンデブ海峡", "紅海の南の入口。<wbr>イエメンの<wbr>となり"),
      (1, "スエズ運河", "エジプトで、<wbr>地中海と紅海を<wbr>つなぐ"), (7, "喜望峰", "アフリカの南を<wbr>まわる道"), (2, "パナマ運河", "太平洋と大西洋を<wbr>つなぐ"),
@@ -30,6 +31,10 @@ for k, (n, v) in {"/*BASE*/": (1, R(HERE / "base.css")), "/*DATA*/": (1, json.du
     assert out.count(k) == n, (k, out.count(k))
     out = out.replace(k, v)
 about = R(HERE / "about.html").replace("/*BASE*/", R(HERE / "base.css"))      # 運営者情報。このページの一番下からだけリンクする
+if not ABOUT:
+    link = '\n<p><a href="/about/">運営者情報</a></p>'
+    assert out.count(link) == 1
+    out = out.replace(link, "")
 if "--proto" in sys.argv:       # 試作の置き場所からも本番のページへ飛べるようにする
     out = out.replace('href="/', 'href="https://bichikun.com/')
     out = out.replace("</title>", '</title><meta name="claude:search" content="世界の海峡と運河12か所を1週間に通った船の数を、週ごとの棒グラフでならべて見せるページの試作。顔のついた大きなタンカーの絵、海峡の場所がわかる世界地図、いつもとの比べ、数字の一覧、日本の石油備蓄への案内がある。水色のポップな見た目。">', 1)
@@ -37,6 +42,6 @@ p = Path(sys.argv[-1]) if "--proto" in sys.argv else PUB / "kaikyo" / "index.htm
 p.parent.mkdir(parents=True, exist_ok=True)
 p.write_text(out + "\n")
 print(desc)
-if "--proto" not in sys.argv:
+if ABOUT and "--proto" not in sys.argv:
     (PUB / "about").mkdir(exist_ok=True)
     (PUB / "about" / "index.html").write_text(about + "\n")
