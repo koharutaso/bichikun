@@ -20,6 +20,8 @@
 - 世界の2ページの「国別ランキング」の表は、`world/build.py` と `gaika-sekai/build.py` がはじめからHTMLに書きこむ（検索エンジンが読めるように）。数字の書きかたは `page.html` の関数とそろえる
 - `gas/` … 姉妹ページ「天然ガス、あとどれくらい？」（bichikun.com/gas）の材料。資源エネルギー庁のPDFを週1回読み、`update.py` で確かめて足す。`build.py` がページを、`og.py` がシェア用画像を作る。発電用LNGの年間消費は `build.py` の `YEAR_USE`（手で直す）
 - `.github/workflows/gas.yml` … 天然ガスの数字が変わったらページを作り直す。毎日見張り、更新が止まったときだけ失敗する
+- `kaikyo/` … 姉妹ページ「世界の今の海峡通行量」（bichikun.com/kaikyo）の材料。`update.py` がIMF PortWatchの公式APIから最近4週間分だけを取り、`build.py` がページを、`og.py` がシェア用画像を作る。地図の `map.json` は `map.py` が `world/map.json` から作る（海峡を変えたときだけ）。`about.html` は運営者情報のページで、まだ出していない（`build.py` の `ABOUT`）
+- `.github/workflows/kaikyo.yml` … 海峡通行量のページを週1回（水曜の朝）更新する。おかしいときだけ失敗する。2027年1月から3月は、データ元の更新停止の予定があるので古くても失敗にしない
 - `.github/workflows/watch.yml` … 毎日の見張り。更新が止まったときだけ失敗する
 
 出典：資源エネルギー庁「石油備蓄の状況（推計値の速報）」をもとに加工

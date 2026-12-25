@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>運営者情報・お問い合わせ｜びちくん</title>
+<meta name="description" content="びちくん（bichikun.com）の運営者情報と、お問い合わせフォーム。">
+<link rel="canonical" href="https://bichikun.com/about/">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-96.png?v=2" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>/*BASE*/
+:root{--bg:#bfeaf5;--ink:#17324d;--panel:#fff;--line:#d9ebf2;--sub:#4d6678;--deep:#1d7fb8;--hull:#ff6f59;--n:#1679b8}
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}.in{max-width:640px}
+h1{font-size:clamp(28px,5vw,42px);text-align:center;margin:0}
+.ship{display:block;width:150px;margin:0 auto 12px;overflow:visible}
+dl{margin:28px 0 0;font-weight:700}dl div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:12px 0;border-bottom:2px solid var(--line)}dt{font-weight:900}dd{margin:0}
+.box{background:var(--panel);border:3px solid var(--ink);border-radius:26px;padding:clamp(20px,5vw,36px);margin-top:28px}
+.box h2{font-size:clamp(21px,3.600vw,28px)}
+form{display:grid;gap:18px;margin-top:20px}label{display:grid;gap:6px;font-weight:900}label small{font-weight:700;color:var(--sub)}
+input,textarea{width:100%;font:500 16px/1.6 "Zen Maru Gothic",sans-serif;color:inherit;background:#f3fbfe;border:2px solid var(--ink);border-radius:14px;padding:11px 14px}textarea{min-height:170px;resize:vertical}
+form button{min-height:54px;border:0;border-radius:27px;background:var(--ink);color:#fff;font-weight:900;font-size:18px}form button:disabled{opacity:.5;cursor:default}
+.trap{position:absolute;left:-9999px}#msg{font-weight:900;text-align:center;min-height:1.700em;max-width:none}
+.back{text-align:center;margin:26px auto 0;font-weight:900}
+</style></head><body><main class="band"><div class="in">
+<svg class="ship" viewBox="0 0 80 48" aria-hidden="true"><g stroke="#17324d" stroke-width="3" stroke-linejoin="round"><path d="M10 26V8h14v18z" fill="#fff"/><path d="M14 8V1h7v7z" fill="#ffcd42"/><path d="M30 20h32v7H30z" fill="#ffcd42"/><path d="M3 26h74q-3 14-11 20H12Q4 38 3 26z" fill="#ff6f59"/></g><g fill="#3b1238"><circle cx="48" cy="34" r="2.600"/><circle cx="62" cy="34" r="2.600"/></g><path d="M52 37q3 4 6 0" fill="none" stroke="#3b1238" stroke-width="2.200" stroke-linecap="round"/></svg>
+<h1>運営者情報</h1>
+<div class="box"><dl style="margin:0"><div><dt>サイト</dt><dd>びちくん（bichikun.com）</dd></div><div><dt>運営</dt><dd>個人</dd></div><div style="border:0"><dt>内容</dt><dd>石油の備蓄など、国や世界の数字を見やすくした非公式のサイトです。</dd></div></dl></div>
+<div class="box" id="contact"><h2>お問い合わせ</h2>
+<form id="form" action="/api/contact" method="post">
+<label>お名前<small>なくても大丈夫です</small><input id="name" name="name" maxlength="60" autocomplete="name"></label>
+<label>メールアドレス<small>返事がほしいときだけ</small><input id="email" name="email" type="email" maxlength="200" autocomplete="email"></label>
+<label>内容<textarea id="body" name="body" maxlength="3000" required></textarea></label>
+<label class="trap" aria-hidden="true">ここは空のままにしてください<input name="site" tabindex="-1" autocomplete="off"></label>
+<button>送る</button><p id="msg" role="status"></p></form>
+<p class="hint">いただいた内容は、返事と確認のためだけに使います。</p></div>
+<p class="back"><a href="/kaikyo/">海峡通行量のページにもどる</a></p></div></main>
+<script>{
+const f=document.getElementById('form'),m=document.getElementById('msg'),b=f.querySelector('button'),t0=Date.now();
+f.onsubmit=async e=>{e.preventDefault();b.disabled=true;m.textContent='送っています…';
+try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),ms:Date.now()-t0})});if(!r.ok)throw 0;f.reset();m.textContent='送りました。ありがとうございます！'}
+catch{m.textContent='送れませんでした。時間をおいて、もう一度ためしてください。'}b.disabled=false}
+}</script>
+<script>{
+// アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
+if(/^(www\.)?bichikun\.com$/.test(location.hostname)){
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z68N56NHBJ';document.head.append(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-Z68N56NHBJ',{allow_google_signals:false,allow_ad_personalization_signals:false});
+}}</script></body></html>
+
