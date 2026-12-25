@@ -20,7 +20,7 @@ def amt(v):
         s = f"{v / 100:.{1 if v >= 1000 else 2}f}"
         return (s[:-1] if v < 1000 and s[-1] == "0" else s) + "億バレル"
     return f"{half(v) * 100 if v >= 10 else half(v * 10) * 10:,}万バレル"
-TAG = {"gov": "国の分だけ", "land": "推計", "cn": "推計"}
+TAG = {"gov": "国の分だけ", "land": "見積もり", "cn": "見積もり"}
 order = sorted(rows, key=lambda r: -r[2])
 table = "".join(f'<tr{" class=jp" if c == "JPN" else ""}><td>{i}</td><td>{n}{f"<small>{TAG[k]}</small>" if k in TAG else ""}</td><td>{amt(v)}</td><td>{f"{half(d)}日分" if d else "数字なし"}</td></tr>'
                 for i, (c, n, v, d, _, k) in enumerate(order, 1))

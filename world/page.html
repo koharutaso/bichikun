@@ -68,7 +68,7 @@ select{font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:va
 .rank button:hover{background:var(--line)}.rank span{line-height:1.25}
 .rank em{display:flex;align-items:center;gap:8px;font-style:normal;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rank i{height:22px;min-width:3px;border-radius:0 11px 11px 0;background:var(--c3);flex:none}.rank .g i{background:repeating-linear-gradient(115deg,var(--c3) 0 7px,var(--c2) 7px 14px)}
-.ninety{font-weight:700;margin-top:10px;max-width:none}
+.ninety span{display:inline-block}.ninety{font-weight:700;margin-top:10px;max-width:none}
 .facts p{font-size:16px}
 .cmp{position:relative}.cmp .rank{position:relative;z-index:1}.depot{display:block;pointer-events:none}.pet{animation:hop 2.8s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-7px)}}
 :root{--grass:light-dark(#a9e2c4,#24665f)}
@@ -105,7 +105,7 @@ select{font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);background:va
 <g class="pet"><path d="M334 214c4 13 21 22 21 36a21 19 0 0 1-42 0c0-14 17-23 21-36z" fill="#5b86ff" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><g fill="#2a0d28"><ellipse cx="327" cy="249" rx="2.8" ry="4"/><ellipse cx="341" cy="249" rx="2.8" ry="4"/></g><path d="M330 256q4 4 8 0" stroke="#2a0d28" stroke-width="2.6" stroke-linecap="round" fill="none"/></g></svg><div class="rank" id="rank"></div></div></section>
 <section class="band" style="background:#ffe3ec"><div class="in"><h2>石油備蓄の<wbr>国別<wbr>ランキング</h2><p class="top">/*TOP*/</p><table id="list" class="fold"><thead><tr><th>順番</th><th>国</th><th>量</th><th>輸入の<wbr>何日分</th></tr></thead><tbody>/*ROWS*/</tbody></table><button id="all" aria-expanded="false" aria-controls="list" data-t="/*COUNT*/か国をぜんぶ見る">/*COUNT*/か国をぜんぶ見る</button></div></section>
 <section class="band"><div class="in"><h2>数字の<wbr>見かた</h2><div class="facts">
-<div><h3>国によって数えかたが違う</h3><p>日本とヨーロッパの国は、国の分に、法律で決められた会社などの分を足した量。アメリカ、韓国、インドは国の分だけ。サウジアラビア、イラン、UAEは、国などが陸上に置いている分の推計。中国は会社の在庫も入った推計。きっちりした順位ではなく、だいたいの大きさとして見てください。</p></div>
+<div><h3>国によって数えかたが違う</h3><p>日本とヨーロッパの国は、国の分に、法律で決められた会社などの分を足した量。アメリカ、韓国、インドは国の分だけ。サウジアラビア、イラン、UAEは、国などが陸上に置いている分の見積もり。中国は会社の在庫も入った見積もり。きっちりした順位ではなく、だいたいの大きさとして見てください。</p></div>
 <div><h3>「90日分」が目安</h3><p>国際エネルギー機関（IEA）に入っている国は、輸入量の90日分以上をためておく約束。EUにもほぼ同じ決まりがある。2026年は各国が協力して備蓄を放出したこともあり、下回っている国が多い。</p></div>
 <div><h3>「数字なし」は、ゼロではない</h3><p>自由に使える公的な統計に、数字が見つからなかった国。備蓄を持っていても、ここには出ていません。</p></div>
 <div><h3>日本の日数は、なぜ2つある？</h3><p>輸入量で割る国際的な数えかただと<span id="jd"></span>日分。<a href="https://bichikun.com/">せきゆ びちくん</a>の日数は国内で使う量で割るので、もっと大きくなります。</p></div></div></section>
@@ -135,7 +135,7 @@ const D=/*DATA*/.map(([c,n,v,d,t,k])=>({c,n,v,d,t,k}));
 // [国コード, 名前, パス, 中心x, 中心y, 幅]
 const M=/*MAP*/;
 const $=i=>document.getElementById(i),by=Object.fromEntries(D.map(q=>[q.c,q])),nm=Object.fromEntries(M.c.map(q=>[q[0],q[1]]));
-const KIND={jp:'国の分（約/*GOV*/億バレル）に、会社が法律でためている分と、産油国と共同の分を足した量。',cn:'国の分と会社の在庫を合わせた推計。中国政府は量を公表していません。',gov:'国が持っている分だけ。会社の在庫は入っていません。',land:'国や国営会社が陸上に置いている分の推計。',eu:'EUのルールで数えた、緊急用の備蓄。'};
+const KIND={jp:'国の分（約/*GOV*/億バレル）に、会社が法律でためている分と、産油国と共同の分を足した量。',cn:'国の分と会社の在庫を合わせた見積もり。中国政府は量を公表していません。',gov:'国が持っている分だけ。会社の在庫は入っていません。',land:'国や国営会社が陸上に置いている分の見積もり。',eu:'EUのルールで数えた、緊急用の備蓄。'};
 const V={v:{max:1500,cut:[10,50,150],leg:['1000万バレルまで','5000万まで','1.5億まで','それ以上']},d:{max:200,cut:[70,90,120],leg:['70日分まで','90日分まで','120日分まで','それ以上']}};
 // 国旗は1枚の画像に横14個ずつ並んでいる
 const FL=/*FLAGS*/,flag=c=>{const i=FL.indexOf(c),f=$('flag');f.hidden=i<0;f.style.backgroundPosition=`${i%14/13*100}% ${Math.floor(i/14)/(Math.ceil(FL.length/14)-1)*100}%`};
@@ -162,7 +162,7 @@ if(mode==='d'){const y=Y0-(Y0-Y1)*.45;h+=`<path d="M${l+2} ${y}H${r+4}" stroke="
 $('ticks').innerHTML=h;const ty=v==null?Y0+60:Y0-(Y0-Y1)*v/max;$('liq').style.transform=$('liq2').style.transform=`translateY(${ty}px)`;$('liq2').style.visibility=v==null?'hidden':''};
 const jp=q=>{if(q.c==='JPN')return'';const x=q.v/by.JPN.v;return x>=.95?`日本の約${x.toFixed(1)}倍`:x>=.1?`日本の約${Math.round(x*10)}割`:`日本の約${+(1/x).toPrecision(2)}分の1`};
 // えらんだ国の文章でシェアする。そのリンクを開くと、同じ国が出る
-const share=q=>{$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`${q.n}の石油備蓄は、約${amt(q.v).join('')}🛢️\n${q.d?`輸入の約${Math.round(q.d)}日分だよ`:q.k==='gov'?'国が持っている分だけの数字だよ':'推計の数字だよ'}（${+q.t.slice(0,4)}年${+q.t.slice(5)}月末）\n#石油備蓄\n`,url:`https://bichikun.com/world/?c=${q.c}`})};
+const share=q=>{$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`${q.n}の石油備蓄は、約${amt(q.v).join('')}🛢️\n${q.d?`輸入の約${Math.round(q.d)}日分だよ`:q.k==='gov'?'国が持っている分だけの数字だよ':'見積もりの数字だよ'}（${+q.t.slice(0,4)}年${+q.t.slice(5)}月末）\n#石油備蓄\n`,url:`https://bichikun.com/world/?c=${q.c}`})};
 const sel=c=>{cur=c;flag(c);const q=by[c],v=val(q);$('name').textContent=q?q.n:nm[c];const N=$('val');N.className='num'+(v==null?' none':'');
 if(v==null){N.textContent='数字なし';$('also').textContent=q?`量は約${amt(q.v).join('')}`:'';$('note').textContent=q?'輸入の何日分かは、使える公的な統計に出ていません。':'使える公的な統計に数字が見つかりませんでした。備蓄がゼロという意味ではありません。'}
 else{const[a,u]=show(q);N.innerHTML=`<small>約</small>${a}<small>${u}</small>`;$('also').textContent=mode==='v'?[q.d&&`輸入の約${Math.round(q.d)}日分`,jp(q)].filter(Boolean).join('、'):`量は約${amt(q.v).join('')}`;$('note').textContent=`${+q.t.slice(0,4)}年${+q.t.slice(5)}月末。${KIND[q.k]}`}
@@ -175,7 +175,7 @@ map.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cur!==pin)se
 // 指で押したときは、海や小さい国の近くでも、いちばん近い「数字のある国」を選ぶ
 map.addEventListener('click',e=>{let c=at(e);if(!by[c]){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse()),n=M.c.filter(q=>by[q[0]]&&q[5]<90).map(q=>[Math.hypot(q[3]-p.x,q[4]-p.y),q[0]]).sort((a,b)=>a[0]-b[0])[0];if(n&&n[0]<vb[2]/(map.getBoundingClientRect().width||800)*18)c=n[1]}if(c)sel(pin=c)});
 const rank=()=>{const L=D.filter(q=>val(q)!=null).sort((a,b)=>val(b)-val(a)),mx=val(L[0]);$('rh').innerHTML=mode==='v'?'同じ目盛りで<wbr>見くらべる':'輸入の<wbr>何日分かで<wbr>見くらべる';
-const lo=L.filter(q=>q.d<90).length;$('rp').textContent=mode==='v'?'しま模様は、国の分だけ、または推計の国。':`目安の90日分に届いていないのは、${L.length}か国のうち${lo}か国。別の基準が使われる国もあります。`;
+const lo=L.filter(q=>q.d<90).length;$('rp').innerHTML=mode==='v'?'<span>しま模様の国は、</span><span>数えかたがちがうよ。</span><span>会社の分が入っていない</span><span>国と、</span><span>見積もりの</span><span>数字の国があるよ。</span>':`目安の90日分に届いていないのは、${L.length}か国のうち${lo}か国。別の基準が使われる国もあります。`;
 $('rank').innerHTML=L.map(q=>`<button data-c="${q.c}" class="${mode==='v'&&!/eu|jp/.test(q.k)?'g':''}"><span>${q.n}</span><em><i style="width:calc((100% - 8em)*${val(q)/mx})"></i>${show(q).join('')}</em></button>`).join('')};
 $('rank').onclick=e=>{const b=e.target.closest('button');if(b){sel(pin=b.dataset.c);$('side').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const o of $('mode').children)o.setAttribute('aria-pressed',o===b);paint();rank();sel(cur)};
