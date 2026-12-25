@@ -1,0 +1,24 @@
+name: 海峡通行量の更新
+# 試作の間は、数字を取るところだけを動かす
+on:
+  push:
+    branches: [claude/project-thread-ejmpow]
+    paths: [kaikyo/update.py, .github/workflows/kaikyo.yml]
+permissions:
+  contents: write
+concurrency: kaikyo
+jobs:
+  kaikyo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: test -f kaikyo/weekly.csv || python3 kaikyo/update.py init
+      - run: python3 kaikyo/update.py
+      - run: |
+          git add kaikyo/weekly.csv
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "海峡通行量の数字を足す"
+          git push
