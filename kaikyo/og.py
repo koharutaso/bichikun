@@ -6,7 +6,7 @@ PUB = Path(__file__).parent.parent / "public" / "kaikyo"
 CSS = """body{overflow:hidden}.hero{height:630px;padding-top:30px!important}
 .when{font-size:24px!important}h1{font-size:54px!important;margin-top:12px!important}h1 span{font-size:62px!important;margin-top:.05em!important}h1 b{font-size:190px!important}
 .sun{width:350px!important;right:-40px!important;top:-70px!important;font-size:23px!important}.sun b{font-size:60px!important}
-.poster{margin:0!important;max-width:none!important;padding:0 52px!important}.scene{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;height:300px!important}.scene svg{overflow:visible}"""
+.poster{margin:0!important;max-width:none!important;padding:0 52px!important}.scene{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;height:280px!important}.scene svg{overflow:visible}.puff{display:none}"""
 with sync_playwright() as p:
     exe = os.environ.get("CHROME")      # 手元で動かすときだけ、ブラウザの場所を指定できる
     b = p.chromium.launch(executable_path=exe, channel=None if exe else "chrome", args=["--no-sandbox"])
