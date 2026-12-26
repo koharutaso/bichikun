@@ -3,7 +3,7 @@ import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 PUB = Path(__file__).parent.parent / "public" / "gaika-sekai"
-CSS = """.ans{display:none}body{overflow:hidden}.tools,#leg,#pick,#note,#unit{display:none!important}.stage{max-width:none!important;height:630px;padding:22px 40px!important;grid-template-columns:minmax(0,1fr) 390px!important;gap:26px!important}
+CSS = """.ans,.freq{display:none}body{overflow:hidden}.tools,#leg,#pick,#note,#unit{display:none!important}.stage{max-width:none!important;height:630px;padding:22px 40px!important;grid-template-columns:minmax(0,1fr) 390px!important;gap:26px!important}
 .hd{margin-bottom:12px!important}.hd svg{width:84px!important}h1{font-size:41px!important;white-space:nowrap}.hd h1 span{display:inline!important}#map{aspect-ratio:auto!important;height:470px}
 .side{padding-top:20px!important}.side .num{font-size:44px!important}.yen{font-size:24px!important}.also{font-size:23px;margin-top:8px}#pile{max-width:none!important}"""
 with sync_playwright() as p:
