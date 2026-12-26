@@ -119,7 +119,7 @@ h1{font-size:clamp(25px,3.9vw,48px);line-height:1.25;word-break:keep-all;margin:
 .a:active{transform:scale(.96)}.a svg{width:clamp(44px,4.4vw,56px);display:block;margin-bottom:1px}
 .a .num{font-size:clamp(17px,1.8vw,23px);margin-top:1px}.a .num small{font-size:.62em}
 .a[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-1px;z-index:1}
-.few{--c:var(--low)}.bad{--c:var(--bad)}
+.few{--c:var(--low)}.bad{--c:var(--bad)}.wait{--c:#fff}
 .isl{border-style:dashed}
 .me{grid-area:1/1/3/4;display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,14px);min-width:0;padding-right:4px}
 .me svg{width:clamp(96px,12.5vw,158px);flex:none}
@@ -133,7 +133,7 @@ h1{font-size:clamp(25px,3.9vw,48px);line-height:1.25;word-break:keep-all;margin:
 .day .sub{font-weight:700;font-size:15px;line-height:1.5;margin:4px auto 0;text-align:center}
 .bars{position:relative;flex:1;min-height:190px;margin-top:34px;display:flex;align-items:flex-end;gap:1px;touch-action:pan-y;border-bottom:3px solid var(--ink)}
 .bars i{flex:1;height:var(--h);background:var(--c,var(--ok));border-radius:4px 4px 0 0}.bars i.past{opacity:.38}.bars i.on{opacity:1;box-shadow:0 0 0 2.5px var(--ink);z-index:1}
-.bars .ln{position:absolute;left:0;right:0;bottom:var(--y);border-top:2px dashed #2b235088;pointer-events:none}.bars .ln span{position:absolute;left:0;bottom:1px;font-weight:700;font-size:12px;line-height:1.2;background:#ffffffd9;border-radius:5px;padding:0 4px}
+.bars .ln{position:absolute;left:0;right:0;bottom:var(--y);border-top:2px dashed #2b235088;pointer-events:none;z-index:2}.bars .ln span{position:absolute;left:0;bottom:1px;font-weight:700;font-size:12px;line-height:1.2;background:#ffffffd9;border-radius:5px;padding:0 4px}
 .bars b{position:absolute;top:-30px;left:var(--x);transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:2px 11px;font-size:14px;line-height:1.6;white-space:nowrap;pointer-events:none}
 .hrs{display:flex;justify-content:space-between;font-weight:700;font-size:12px;color:var(--sub);padding-top:3px}
 .key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:14px;font-weight:700;font-size:14px}.key i{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);background:var(--c);margin-right:5px;vertical-align:-2px}
@@ -166,7 +166,7 @@ h1{font-size:clamp(25px,3.9vw,48px);line-height:1.25;word-break:keep-all;margin:
 <script>{
 const A=['北海道','東北','東京','中部','北陸','関西','中国','四国','九州','沖縄'],
 G=['1/4','2/4','3/4','4/3','3/3','3/2','3/1','4/2','4/1','4/4'],$=i=>document.getElementById(i),
-st=v=>v<3?2:v<8?1:0,cls=['','few','bad'],col=['var(--ok)','var(--low)','var(--bad)'],f=v=>v.toFixed(1),
+st=v=>v<3?2:v<8?1:0,cls=['','few','bad','wait'],col=['var(--ok)','var(--low)','var(--bad)'],f=v=>v.toFixed(1),
 // 1こまは30分。i番目は「i×30分」から始まる
 tm=i=>`${i>>1}時${i%2?'半':''}`;
 const S='stroke="#2b2350" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
@@ -174,10 +174,10 @@ const bulb=s=>`<svg viewBox="0 0 110 122" aria-hidden="true">${s?'':`<path d="M8
 let J=null,me=2,pick=null,T=0;
 try{const m=localStorage.getItem('denki');if(m!==null&&A[m])me=+m}catch{}
 const J9=()=>new Date(Date.now()+9*36e5),lab=q=>q.length>2?`${q.length}つの地域`:q.join('と'),
-tile=(i,s,v)=>`<button class="a ${cls[s]}${i==9?' isl':''}" style="--g:${G[i]}" data-a="${i}" aria-pressed="${i==me}">${bulb(s)}${A[i]}<span class="num">${v}<small>%</small></span></button>`,
+tile=(i,s,v)=>`<button class="a ${cls[s]}${i==9?' isl':''}" style="--g:${G[i]}" data-a="${i}" aria-pressed="${i==me}">${bulb(s%3)}${A[i]}<span class="num">${v}<small>%</small></span></button>`,
 big=(s,v)=>`<div class="me"><span class="bob">${bulb(s)}</span><div>${A[me]}の電気<br>よゆうは<span class="num">${v}<small>%</small></span></div></div>`;
 // 数字が来るまで（来なかったとき）の絵
-function blank(){$('map').innerHTML=big(0,'…')+A.map((_,i)=>tile(i,0,'…')).join('')}
+function blank(){$('map').innerHTML=big(0,'…')+A.map((_,i)=>tile(i,3,'…')).join('')}
 function draw(){
 const j=J9(),day=j.toISOString().slice(0,10),D=J&&J.days.find(d=>d.date==day);if(!D)return blank();
 const now=j.getUTCHours()*2+(j.getUTCMinutes()>29),V=D.v.map(a=>a[now]),s=st(V[me]),[,M,d]=day.split('-').map(Number),up=new Date(new Date(J.up).getTime()+9*36e5).toISOString();
