@@ -1,0 +1,31 @@
+name: 電気の数字の見張り
+# bichikun.com/denki/now が今日の数字を返しているかを1日1回見て、止まっているときだけ失敗し、GitHubからメールが届く
+on:
+  schedule:
+    - cron: "23 4 * * *"   # 日本時間 13:23
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          for i in 1 2 3; do
+            if curl -sS -m 30 https://bichikun.com/denki/now -o now.json && python3 - <<'PY'
+          import datetime as dt, json, sys
+          d = json.load(open("now.json"))
+          now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+          if "days" not in d:
+              sys.exit(f"取れていない: {d}")
+          if d["days"][0]["date"] != now.date().isoformat():
+              sys.exit(f"今日の数字がない: {d['days'][0]['date']}")
+          if now - dt.datetime.fromisoformat(d["up"]) > dt.timedelta(hours=6):
+              sys.exit(f"更新が止まっている: {d['up']}")
+          print("動いている", d["up"])
+          PY
+            then exit 0; fi
+            sleep 180
+          done
+          echo "::error::電気の数字が止まっている。functions/denki/now.js と、広域予備率Web公表システムのお知らせを見る"
+          exit 1
