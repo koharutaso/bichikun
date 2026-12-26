@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>日本の石油備蓄は今何日分？毎日の推移グラフ｜せきゆ びちくん</title>
+<title>【速報】日本の石油備蓄は今何日分？推移グラフ｜せきゆ びちくん</title>
 <meta name="description" content="日本の石油備蓄は210日分（2026年12月22日時点の速報、前の日から変わらず）。国家102日・民間99日・産油国共同9日の内訳と推移を、毎日の速報からグラフで見られる非公式サイト。">
 <link rel="canonical" href="https://bichikun.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="せきゆ びちくん">
-<meta property="og:title" content="日本の石油備蓄は今何日分？毎日の推移グラフ｜せきゆ びちくん">
+<meta property="og:title" content="【速報】日本の石油備蓄は今何日分？推移グラフ｜せきゆ びちくん">
 <meta property="og:description" content="日本の石油備蓄は210日分（2026年12月22日時点の速報、前の日から変わらず）。国家102日・民間99日・産油国共同9日の内訳と推移を、毎日の速報からグラフで見られる非公式サイト。">
 <meta property="og:url" content="https://bichikun.com/">
 <meta property="og:image" content="https://bichikun.com/og.png?v=2026-12-22">
@@ -40,6 +40,7 @@ button{font:700 16px "Zen Maru Gothic",sans-serif;color:inherit;cursor:pointer}
 .poster{width:100%;max-width:1240px;margin:auto;padding:0 max(5vw,16px);position:relative}
 .brand{font:900 clamp(19px,2.4vw,28px)/1.2 "Zen Maru Gothic",sans-serif}
 .brand small{font-weight:700;font-size:clamp(14px,1.6vw,18px);margin-left:14px}
+.soku{display:inline-block;background:var(--p);color:#fff;font-weight:900;line-height:1;padding:.35em .7em;border-radius:99px;margin-right:.5em}
 h1{font-size:clamp(28px,4.4vw,50px);margin-top:clamp(18px,2.6vw,30px)}
 h1 b{font-weight:400;font-size:clamp(104px,25vw,300px);line-height:1;letter-spacing:-.04em;margin:0 .09em 0 -.03em}
 h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-height:1}
@@ -67,7 +68,7 @@ h1 i{font-style:normal}
 </style>
 <header class="hero"><div class="poster">
 <div class="sun">前の日より<b id="diff"><!--diff-->±0日<!--/diff--></b></div>
-<div class="brand">せきゆ びちくん<small id="asof"><!--asof-->2026年12月22日時点の速報<!--/asof--></small></div>
+<div class="brand">せきゆ びちくん<small id="asof"><!--asof--><b class="soku">速報</b>2026年12月22日時点<!--/asof--></small></div>
 <h1>日本の石油備蓄、<wbr><i>いま…</i><span><b id="big"><!--big-->210<!--/big--></b>日分</span></h1><p class="ans" id="ans"><!--ans-->計算上は、<wbr>2027年7月ごろまで。<!--/ans--></p>
 <div class="low"><div class="joint" id="joint"><!--joint--><span>産油国共同<span class="num">9日</span></span><button class="kid" data-k="joint" aria-label="産油国共同備蓄の増減を見る"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M50 4C58 28 92 48 92 76a42 38 0 0 1-84 0C8 48 42 28 50 4z" fill="var(--j)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"></path><path d="M24 62c3-10 9-17 16-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"></path><g fill="#2a0d28"><ellipse cx="35" cy="74" rx="5" ry="7"></ellipse><ellipse cx="65" cy="74" rx="5" ry="7"></ellipse></g><circle cx="37" cy="71" r="2" fill="#fff"></circle><circle cx="67" cy="71" r="2" fill="#fff"></circle><g fill="#ffd0dc"><ellipse cx="24" cy="86" rx="7" ry="4.5"></ellipse><ellipse cx="76" cy="86" rx="7" ry="4.5"></ellipse></g><path d="M41 84q9 15 18 0z" fill="#2a0d28"></path></svg></button><!--/joint--></div></div>
 </div><div class="oil" id="oil"><!--oil--><div class="seg" style="--c:var(--n);flex:102 0 0"><button class="kid" data-k="national" aria-label="国家備蓄の増減を見る"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M50 4C58 28 92 48 92 76a42 38 0 0 1-84 0C8 48 42 28 50 4z" fill="var(--n)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"></path><path d="M24 62c3-10 9-17 16-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"></path><g fill="#2a0d28"><ellipse cx="35" cy="74" rx="5" ry="7"></ellipse><ellipse cx="65" cy="74" rx="5" ry="7"></ellipse></g><circle cx="37" cy="71" r="2" fill="#fff"></circle><circle cx="67" cy="71" r="2" fill="#fff"></circle><g fill="#ffd0dc"><ellipse cx="24" cy="86" rx="7" ry="4.5"></ellipse><ellipse cx="76" cy="86" rx="7" ry="4.5"></ellipse></g><path d="M42 86q8 7 16 0" stroke="#2a0d28" stroke-width="4" fill="none" stroke-linecap="round"></path></svg></button><div>国家備蓄<span class="num">102日</span></div></div><div class="seg" style="--c:var(--p);flex:99 0 0"><button class="kid" data-k="private" aria-label="民間備蓄の増減を見る"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M50 4C58 28 92 48 92 76a42 38 0 0 1-84 0C8 48 42 28 50 4z" fill="var(--p)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"></path><path d="M24 62c3-10 9-17 16-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"></path><g fill="#2a0d28"><ellipse cx="35" cy="74" rx="5" ry="7"></ellipse><ellipse cx="65" cy="74" rx="5" ry="7"></ellipse></g><circle cx="37" cy="71" r="2" fill="#fff"></circle><circle cx="67" cy="71" r="2" fill="#fff"></circle><g fill="#ffd0dc"><ellipse cx="24" cy="86" rx="7" ry="4.5"></ellipse><ellipse cx="76" cy="86" rx="7" ry="4.5"></ellipse></g><path d="M42 93q8-9 16 0M28 62l10-4M72 62l-10-4" stroke="#2a0d28" stroke-width="4" fill="none" stroke-linecap="round"></path></svg></button><div>民間備蓄<span class="num">99日</span></div></div><div class="seg" style="--c:var(--j);flex:9 0 0"></div><!--/oil--></div></header>
@@ -204,7 +205,7 @@ $('range').addEventListener('click',e=>{const q=e.target.closest('button');if(!q
 $('more').addEventListener('click',()=>{all=!all;$('more').textContent=all?'たたむ':'全部の日を見る';rows()});
 function show(){const N=D.at(-1),Y=D.at(-2),F=D[0],ago=n=>D[Math.max(0,D.length-1-n)],df=(k,q)=>N[k]-q[k];
 $('big').textContent=N.total;const age=Math.floor((Date.now()-N.d)/864e5);
-$('asof').textContent=`${N.d.getFullYear()}年${md(N.d)}時点の速報${age>6?'（更新が遅れています）':''}`;
+$('asof').innerHTML=`${age>6?'':'<b class="soku">速報</b>'}${N.d.getFullYear()}年${md(N.d)}時点${age>6?'の速報（更新が遅れています）':''}`;
 {const c=df('total',Y);$('diff').innerHTML=c?`<i>${c>0?'▲':'▼'}</i>${Math.abs(c)}日`:'±0日'}
 const ch=df('total',Y),key=`${N.d.getFullYear()}${String(N.d.getMonth()+1).padStart(2,'0')}${String(N.d.getDate()).padStart(2,'0')}`;
 $('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`日本の石油備蓄、いま${N.total}日分（${md(N.d)}時点の速報）\n前の日より${ch>0?`${ch}日ふえた`:ch<0?`${-ch}日へった`:'変わらず'}\n#せきゆびちくん\n`,url:`https://bichikun.com/?d=${key}`});
