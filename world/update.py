@@ -4,7 +4,7 @@
                         米EIAの表(3か月ごと)を人かClaudeが読んで足す。EIAは自動プログラムを受けつけないため
   update.py check       EIAの分が古くなっていないかを見る
 列: mbbl=百万バレル, ktonnes=千トン, days=輸入の何日分, asof=時点, gov=うち国の分(百万バレル、日本だけ)"""
-import csv, datetime as dt, json, re, subprocess, sys, tempfile, unicodedata, urllib.request
+import csv, datetime as dt, json, re, subprocess, sys, tempfile, time, unicodedata, urllib.request
 from pathlib import Path
 
 CSV = Path(__file__).parent / "stocks.csv"
@@ -25,12 +25,15 @@ class Problem(Exception):
     pass
 
 def fetch(url):
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "stock-updater"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return r.read()
-    except OSError as e:
-        raise Problem(f"{url} を読めない: {e}")
+    for i in range(3):      # 一時的な不調なら、少し待ってやり直す
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "stock-updater"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except OSError as e:
+            if i == 2:
+                raise Problem(f"{url} を読めない: {e}")
+            time.sleep(30)
 
 def series(d):
     """Eurostatの応答を {国: {月: 値}} にする"""
