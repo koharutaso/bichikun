@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>電気、いま足りてる？今日の電力のよゆうを地域ごとに</title>
+<meta name="description" content="いま、あなたの地域の電気にどれくらいよゆうがあるかを、電球の顔でひと目で見られる非公式サイト。北海道から沖縄まで10の地域の予備率と、今日いちばん電気が少なくなる時間がわかる。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>/*BASE*//*ANS*/
+:root{--bg:#cfe0ff;--ink:#2b2350;--panel:#fff;--line:#dfe6f7;--sub:#5c5a80;--ok:#7fe3b5;--low:#ffd34d;--bad:#ff8f8a}
+.top{padding:clamp(14px,2vw,26px) max(3vw,12px) clamp(22px,2.6vw,36px)}.top>*{max-width:1120px;margin-inline:auto}
+h1{font-size:clamp(25px,3.9vw,48px);line-height:1.25;word-break:keep-all;margin:0;text-align:center}
+.when{text-align:center;font-weight:900;font-size:clamp(14px,1.5vw,18px);line-height:1.4;max-width:none}
+.top .ans{font-size:clamp(16px,2vw,24px);margin-top:14px}.top .ans::before{left:50%;margin-left:-7px}
+.duo{display:grid;gap:clamp(12px,2vw,28px);margin-top:clamp(12px,1.8vw,22px)}
+@media(min-width:900px){.duo{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch}}
+/* 日本の形にならべた10枚。左上のあいた所に、えらんだ地域の子 */
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:clamp(6px,.9vw,12px)}
+.a{--c:var(--ok);grid-area:var(--g);display:flex;flex-direction:column;align-items:center;min-height:clamp(96px,10.4vw,122px);padding:6px 2px 7px;border:3px solid var(--ink);border-radius:22px;background:var(--c);line-height:1.15;font-weight:900;font-size:clamp(14px,1.4vw,17px);transition:transform .15s}
+.a:active{transform:scale(.96)}.a svg{width:clamp(44px,4.4vw,56px);display:block;margin-bottom:1px}
+.a .num{font-size:clamp(17px,1.8vw,23px);margin-top:1px}.a .num small{font-size:.62em}
+.a[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-1px;z-index:1}
+.few{--c:var(--low)}.bad{--c:var(--bad)}
+.isl{border-style:dashed}
+.me{grid-area:1/1/3/4;display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,14px);min-width:0;padding-right:4px}
+.me svg{width:clamp(96px,12.5vw,158px);flex:none}
+.me div{font-weight:900;font-size:clamp(15px,1.7vw,21px);line-height:1.3;white-space:nowrap}
+.me .num{display:block;font-size:clamp(42px,5.6vw,74px);line-height:1.05;letter-spacing:-.03em}.me .num small{font-size:.5em;letter-spacing:0}
+.me.w{grid-area:1/1/2/4}.map .me p{font-size:14px;line-height:1.45;font-weight:700}
+.bob{animation:bob 3s ease-in-out infinite;transform-origin:50% 100%}
+/* 1日のグラフ */
+.day{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:16px clamp(12px,1.6vw,22px) 14px;display:flex;flex-direction:column}
+.day h2{font-size:clamp(19px,2vw,25px)}.day .sub{font-weight:700;font-size:15px;line-height:1.5;margin:4px auto 0;text-align:center}
+.bars{position:relative;flex:1;min-height:190px;margin-top:34px;display:flex;align-items:flex-end;gap:1px;touch-action:pan-y;border-bottom:3px solid var(--ink)}
+.bars i{flex:1;height:var(--h);background:var(--c,var(--ok));border-radius:4px 4px 0 0}.bars i.past{opacity:.38}.bars i.on{opacity:1;box-shadow:0 0 0 2.5px var(--ink);z-index:1}
+.bars .ln{position:absolute;left:0;right:0;bottom:var(--y);border-top:2px dashed #2b235088;pointer-events:none}.bars .ln span{position:absolute;left:0;bottom:1px;font-weight:700;font-size:12px;line-height:1.2;background:#ffffffd9;border-radius:5px;padding:0 4px}
+.bars b{position:absolute;top:-30px;left:var(--x);transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:2px 11px;font-size:14px;line-height:1.6;white-space:nowrap;pointer-events:none}
+.hrs{display:flex;justify-content:space-between;font-weight:700;font-size:12px;color:var(--sub);padding-top:3px}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:14px;font-weight:700;font-size:14px}.key i{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);background:var(--c);margin-right:5px;vertical-align:-2px}
+.share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:#fff;font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}
+.under p{flex:1 1 300px;font-weight:700;font-size:17px}
+.soft{background:#fff4c9}.tbl{max-width:720px;margin:auto}td{line-height:1.45}th{word-break:keep-all;line-height:1.4;vertical-align:bottom}.day .sub,.step p{word-break:keep-all;overflow-wrap:anywhere}td:nth-child(2) i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:var(--c);margin-right:7px;vertical-align:-1px}td small{font-size:.8em;font-weight:500}
+.why{display:grid;gap:28px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-top:24px}
+.why svg{display:block;height:128px;width:auto;margin:0 auto 12px}.why h3{margin:0 0 2px;font-size:20px;font-weight:900}
+.step{display:grid;gap:12px;max-width:720px;margin:24px auto 16px}.step div{display:flex;align-items:center;gap:14px;border:3px solid var(--ink);border-radius:22px;padding:10px 18px 10px 12px;background:var(--c)}.step svg{width:56px;flex:none}.step h3{margin:0;font-size:19px;font-weight:900;line-height:1.35}.step p{font-weight:700;font-size:15px;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.links a{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:8px 28px 8px 16px;border-radius:40px;background:#8fd3f5;border:3px solid var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,21px);line-height:1.3;text-decoration:none}.links svg{width:38px;flex:none}.links i{font-style:normal}.links a[href="/"]{background:#ffcfdc}.links a[href="/gaika/"]{background:#dccfff}
+@media(max-width:599px){.share{width:100%;justify-content:center}th,td{font-size:15px;padding:9px 3px}h1{font-size:min(27px,7vw)}}
+</style></head><body>/*PROTO*/
+<header class="top"><p class="when" id="when"></p><h1>電気、<wbr>いま足りてる？</h1><p class="ans" id="ans" aria-live="polite"></p>
+<div class="duo"><div class="map" id="map"></div>
+<div class="day"><h2 id="dh"></h2><p class="sub" id="ds"></p><div class="bars" id="bars" role="img"></div><div class="hrs"><span>0時</span><span>6時</span><span>12時</span><span>18時</span><span>24時</span></div>
+<div class="key"><span><i style="--c:var(--ok)"></i>よゆうあり</span><span><i style="--c:var(--low)"></i>少なめ</span><span><i style="--c:var(--bad)"></i>ピンチ</span></div></div></div></header>
+<section class="band white" style="padding-block:28px 36px"><div class="in"><div class="under"><p>自分の地域をタップしてね。<wbr>数字は、使う電気を100としたとき、あといくつ出せるか。</p><a class="share" id="share" href="https://x.com/intent/post" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div></div></section>
+<section class="band soft"><div class="in tbl"><h2>数字の<wbr>一覧</h2><table><thead><tr><th>地域</th><th>いま</th><th>このあと<wbr>いちばん<wbr>少ない</th><th>時間</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="band white"><div class="in"><h2>どうして、<wbr>よゆうが<wbr>いるの？</h2><div class="why">
+<div><svg viewBox="0 0 170 130" aria-hidden="true"><g stroke="#2b2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M85 44v66M58 116h54" fill="none"/><path d="M22 44h126" fill="none"/><path d="M4 74h40a20 16 0 0 1-40 0z" fill="#ffd34d"/><path d="M126 74h40a20 16 0 0 1-40 0z" fill="#7fe3b5"/><path d="M24 44L8 74M24 44l16 30M146 44l-16 30M146 44l16 30" fill="none" stroke-width="3"/><circle cx="85" cy="34" r="22" fill="#fff"/></g><g fill="#2b2350"><circle cx="77" cy="32" r="3.200"/><circle cx="93" cy="32" r="3.200"/></g><path d="M80 39q5 5 10 0" fill="none" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/><g fill="#ff7fa8" opacity=".7"><circle cx="70" cy="39" r="3.500"/><circle cx="100" cy="39" r="3.500"/></g></svg><h3>電気は、つりあいが大事だから</h3><p>使う量とつくる量は、いつも同じにしておく必要がある。くずれると、停電することもある。</p></div>
+<div><svg viewBox="0 0 170 130" aria-hidden="true"><g stroke="#2b2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="42" cy="40" r="25" fill="#ffd34d"/><path d="M42 3v5M12 20l-4-3M72 20l4-3M5 44H0M42 72v5M14 64l-4 4" fill="none"/><path d="M114 66a18 18 0 1 1 6-35 21 21 0 0 1 38 11 13 13 0 0 1-2 24z" fill="#fff"/><path d="M118 80l-6 16M136 80l-6 16M154 80l-6 16" fill="none" stroke="#5a8bea"/></g><g fill="#2b2350"><circle cx="34" cy="38" r="3"/><circle cx="50" cy="38" r="3"/><circle cx="126" cy="46" r="3"/><circle cx="142" cy="46" r="3"/></g><path d="M37 46q5 5 10 0M130 54q4-4 8 0" fill="none" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/></svg><h3>天気は、急に変わるから</h3><p>急に暑くなったり、くもって太陽の電気がへったり。そのときのために、少し多めに用意しておく。</p></div>
+<div><svg viewBox="0 0 170 130" aria-hidden="true"><path d="M44 66q41 34 82 0" fill="none" stroke="#2b2350" stroke-width="5" stroke-linecap="round"/><path d="M88 62l-13 20h11l-5 16 17-23H87z" fill="#ffd34d" stroke="#2b2350" stroke-width="3.500" stroke-linejoin="round"/><g stroke="#2b2350" stroke-width="4" stroke-linejoin="round"><rect x="4" y="22" width="52" height="58" rx="16" fill="#7fe3b5"/><rect x="114" y="22" width="52" height="58" rx="16" fill="#ff8f8a"/></g><g fill="#2b2350"><circle cx="21" cy="46" r="3.300"/><circle cx="39" cy="46" r="3.300"/><circle cx="131" cy="46" r="3.300"/><circle cx="149" cy="46" r="3.300"/></g><path d="M25 55q5 6 10 0M135 60q5-6 10 0" fill="none" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/></svg><h3>となりの地域と、助けあう</h3><p>足りない地域には、線でつながった地域から電気を送る。だから、となりどうしは同じ数字になることが多い。</p></div></div></div></section>
+<section class="band soft"><div class="in"><h2>ピンチの日は、<wbr>どうなる？</h2><div class="step" id="step"></div><p class="hint" style="text-align:center;margin-inline:auto">このページの「少なめ」や「ピンチ」は、国のお知らせではありません。<wbr>節電のお願いが出ているかは、国や電力会社の発表を見てください。</p></div></section>
+<section class="band white"><div class="in">/*LINKS*/</div></section>
+<footer class="band"><div class="in"><p>数字の出典：電力広域的運営推進機関<a href="https://web-kohyo.occto.or.jp/kks-web-public/">「広域予備率Web公表システム」</a>。広域予備率を、地域と時間ごとにならべて加工しています。これからの時間は予想なので、あとで変わります。数字がまちがっていたり、おくれたりすることもあります。</p>
+<p>色の分け方は、同じシステムの3つの区切り（3%未満、3%以上8%未満、8%以上）に合わせました。国のお知らせの基準は、経済産業省の<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/denryoku_gas/pdf/052_04_02.pdf">審議会の資料</a>から。安定して電気を届けるのに最低限必要なのは<a href="https://www.meti.go.jp/press/2026/05/20260520001/20260520001.html">3%</a>とされています。</p>
+<p>広域予備率は、地域どうしで電気を送りあったあとの数字です。1つの地域だけで見た「エリア予備率」とはちがいます。国がピンチかどうかを決めるときも、広域予備率を使います。</p>
+<p>個人が作った非公式ページです。政府や電力広域的運営推進機関、電力会社とは関係ありません。</p></div></footer>
+<script>{
+const DATA=/*DATA*/,A=['北海道','東北','東京','中部','北陸','関西','中国','四国','九州','沖縄'],
+G=['1/4','2/4','3/4','4/3','3/3','3/2','3/1','4/2','4/1','4/4'],$=i=>document.getElementById(i),
+st=v=>v<3?2:v<8?1:0,cls=['','few','bad'],col=['var(--ok)','var(--low)','var(--bad)'],f=v=>v.toFixed(1),
+// 1こまは30分。i番目は「i×30分」から始まる
+tm=i=>`${i>>1}時${i%2?'半':''}`;
+const S='stroke="#2b2350" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const bulb=s=>`<svg viewBox="0 0 110 122" aria-hidden="true">${s?'':`<path d="M8 20l7 5M102 20l-7 5M3 50h6M107 50h-6" fill="none" ${S}/>`}<path d="M39 92h32v14q0 10-10 10H49q-10 0-10-10z" fill="#c3cbe0" ${S}/><path d="M39 102h32" ${S} stroke-width="4"/><path d="M55 7C31 7 17 24 17 45c0 17 10 25 18 34q4 5 4 13h32q0-8 4-13c8-9 18-17 18-34C93 24 79 7 55 7z" fill="${['#ffe45c','#fff1b0','#e8ecf7'][s]}" ${S}/><g fill="#2b2350"><ellipse cx="41" cy="48" rx="5" ry="${s==2?5:7}"/><ellipse cx="69" cy="48" rx="5" ry="${s==2?5:7}"/></g><g fill="#fff"><circle cx="43" cy="45" r="2.200"/><circle cx="71" cy="45" r="2.200"/></g><g fill="#ff7fa8" opacity=".7"><ellipse cx="30" cy="59" rx="6" ry="4"/><ellipse cx="80" cy="59" rx="6" ry="4"/></g>${[`<path d="M47 57q8 12 16 0z" fill="#d8396f" stroke="#2b2350" stroke-width="2.500" stroke-linejoin="round"/>`,`<path d="M49 62h12" fill="none" ${S} stroke-width="3.500"/><path d="M84 18q9 12 0 16-9-4 0-16z" fill="#7cc4ff" stroke="#2b2350" stroke-width="3"/>`,`<path d="M47 66q8-9 16 0M33 38l10-4M77 38l-10-4" fill="none" ${S} stroke-width="3.500"/><path d="M36 58q-7 13 0 16 7-3 0-16zM74 58q-7 13 0 16 7-3 0-16z" fill="#7cc4ff" stroke="#2b2350" stroke-width="2.500"/>`][s]}</svg>`;
+let D=DATA[0],me=2,now=0,pick=null;
+try{const m=localStorage.getItem('denki');if(m!==null&&A[m])me=+m}catch{}
+function draw(){const V=D.v.map(a=>a[now]),s=st(V[me]),row=D.v[me],rest=row.slice(now),mn=Math.min(...rest),mi=now+rest.indexOf(mn),[,M,d]=D.date.split('-').map(Number);
+$('when').textContent=`${M}月${d}日 ${tm(now)}ごろ${D.up?`（${D.up} 更新）`:''}`;
+const L=A.filter((_,i)=>st(V[i])==1),B=A.filter((_,i)=>st(V[i])==2),nm=q=>q.length>2?`${q.length}つの地域`:q.join('と');
+$('ans').innerHTML=B.length?`${nm(B)}が、<wbr>ピンチ！`:L.length?`${nm(L)}で、<wbr>ちょっと少なめ。`:'どの地域も、<wbr>よゆうあり。';
+$('map').innerHTML=`<div class="me"><span class="bob">${bulb(s)}</span><div>${A[me]}の電気<br>よゆうは<span class="num">${f(V[me])}<small>%</small></span></div></div>`+A.map((n,i)=>`<button class="a ${cls[st(V[i])]}${i==9?' isl':''}" style="--g:${G[i]}" data-a="${i}" aria-pressed="${i==me}">${bulb(st(V[i]))}${n}<span class="num">${f(V[i])}<small>%</small></span></button>`).join('');
+$('dh').innerHTML=`${A[me]}の、<wbr>今日の<wbr>よゆう`;
+$('ds').innerHTML=mi==now?'このあとは、いまより<wbr>ふえていきそう。':`このあと、いちばん少ないのは<wbr>${tm(mi)}ごろの${f(mn)}%`;
+const top=Math.max(16,...row)*1.04,k=pick??now;
+$('bars').innerHTML=row.map((v,i)=>`<i class="${i<now?'past ':''}${i==k?'on':''}" style="--h:${Math.max(v,0)/top*100}%;--c:${col[st(v)]}"></i>`).join('')+[[8,'8%'],[3,'3%']].map(([y,t])=>`<div class="ln" style="--y:${y/top*100}%"><span>${t}</span></div>`).join('')+`<b style="--x:${Math.min(86,Math.max(14,(k+.5)/48*100))}%">${pick==null?'いま':tm(k)+'ごろ'} ${f(row[k])}%</b>`;
+$('bars').setAttribute('aria-label',`${A[me]}の30分ごとの予備率。このあといちばん少ないのは${tm(mi)}ごろの${f(mn)}%`);
+$('rows').innerHTML=A.map((n,i)=>{const r=D.v[i].slice(now),m=Math.min(...r);return`<tr><td>${n}</td><td style="--c:${col[st(V[i])]}"><i></i>${f(V[i])}<small>%</small></td><td>${f(m)}<small>%</small></td><td>${r[0]==m?'いま':tm(now+r.indexOf(m))+'ごろ'}</td></tr>`}).join('');
+$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`${A[me]}の電気、いまのよゆうは${f(V[me])}%${['💡','💦','🚨'][s]}\n${['よゆうありだよ','ちょっと少なめだよ','ピンチだよ'][s]}（${M}月${d}日 ${tm(now)}ごろ）\n#電気いま足りてる\n`,url:'https://bichikun.com/denki/'})}
+function use(i){D=DATA[i];now=D.now;pick=null;draw()}
+$('map').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;me=+b.dataset.a;pick=null;try{localStorage.setItem('denki',me)}catch{}draw();$('map').querySelector(`[data-a="${me}"]`).focus({preventScroll:true})});
+const mv=e=>{const r=$('bars').getBoundingClientRect(),i=Math.min(47,Math.max(0,Math.floor((e.clientX-r.left)/r.width*48)));if(i!==pick){pick=i;draw()}};
+$('bars').addEventListener('pointerdown',mv);$('bars').addEventListener('pointermove',mv);$('bars').addEventListener('pointerleave',()=>{pick=null;draw()});
+$('step').innerHTML=[[1,'2日前に「準備情報」','5%を下回りそうなとき。電力会社が知らせる。'],[1,'前の日に「注意報」','3%から5%になりそうなとき。国が知らせる。'],[2,'前の日に「警報」','3%を下回りそうなとき。国が知らせる。急に出ることもある。']].map(([s,h,p])=>`<div style="--c:${col[s]}">${bulb(s)}<span><h3>${h}</h3><p>${p}</p></span></div>`).join('');
+use(0);
+document.querySelectorAll('.proto button').forEach((b,i)=>b.onclick=()=>{use(i);document.querySelectorAll('.proto button').forEach(q=>q.setAttribute('aria-pressed',q==b))});
+}</script></body></html>
