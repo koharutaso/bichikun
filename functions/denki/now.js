@@ -40,6 +40,6 @@ export async function onRequestGet({ request, waitUntil }) {
     waitUntil(cache.put(key, new Response(fresh, { headers: { "cache-control": `public, max-age=${KEEP}`, "x-got": String(now) } })));
     return reply(fresh, 120);
   } catch (e) {
-    return body ? reply(body, 120) : reply(JSON.stringify({ error: String(e.message) }), 0, 502);
+    return body ? reply(body, 120) : reply(JSON.stringify({ error: String(e.message), name: e.name, cause: String(e.cause ?? "") }), 0, 200);
   }
 }
