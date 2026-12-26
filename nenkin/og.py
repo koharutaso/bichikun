@@ -3,10 +3,10 @@ import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 PUB = Path(__file__).parent.parent / "public" / "nenkin-tsumitate"
-CSS = """body{overflow:hidden}.hero{height:630px;padding-top:30px!important}.unit{display:none}
+CSS = """.ans{display:none}body{overflow:hidden}.hero{height:630px;padding-top:30px!important}.unit{display:none}
 .poster{margin:0!important;max-width:none!important;padding:0 52px!important}.when{font-size:24px!important}
 h1{font-size:56px!important;margin-top:12px!important}h1 span{font-size:68px!important;margin-top:.02em!important}h1 b{font-size:142px!important}
-.amt{font-size:30px!important;margin-top:2px!important}.sun{width:340px!important;right:-40px!important;top:-70px!important;font-size:24px!important}.sun b{font-size:48px!important}
+.sun{width:340px!important;right:-40px!important;top:-70px!important;font-size:24px!important}.sun b{font-size:48px!important}
 .jars{position:absolute!important;left:0;right:0;bottom:14px;margin:0 auto!important;max-width:1000px!important;gap:56px!important;padding:0!important}
 .jar{font-size:20px!important}.jar .num{display:inline!important;font-size:32px!important;margin-left:.25em}.jar svg{width:180px!important;margin:auto}
 .ground{position:absolute!important;left:0;right:0;bottom:0;height:92px;margin:0!important;padding:0!important}"""

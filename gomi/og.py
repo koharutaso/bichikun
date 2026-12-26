@@ -3,9 +3,9 @@ import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 PUB = Path(__file__).parent.parent / "public" / "gomi"
-CSS = """body{overflow:hidden}.hero{height:630px;padding-top:30px!important}.unit{display:none}
+CSS = """.ans{display:none}body{overflow:hidden}.hero{height:630px;padding-top:30px!important}.unit{display:none}
 .when{font-size:24px!important}h1{font-size:56px!important;margin-top:14px!important}h1 span{font-size:64px!important;margin:0!important}h1 b{font-size:210px!important}
-.lead{font-size:28px!important;margin-top:0!important}.sun{width:330px!important;right:-40px!important;top:-70px!important;font-size:24px!important}.sun b{font-size:60px!important}
+.sun{width:330px!important;right:-40px!important;top:-70px!important;font-size:24px!important}.sun b{font-size:60px!important}
 .poster{margin:0!important;max-width:none!important;padding:0 52px!important}.top{position:absolute!important;right:0;bottom:204px;height:112px!important}
 .ground{position:absolute!important;left:0;right:0;bottom:0;height:204px;padding:0 40px!important}.pit{height:330px;padding-top:6px!important}.tag{display:none}"""
 with sync_playwright() as p:

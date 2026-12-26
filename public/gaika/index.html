@@ -101,9 +101,11 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 .proto{font-size:14px;font-weight:700;background:var(--ink);color:var(--panel);padding:8px max(5vw,16px);text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.ans{position:relative;width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto 0 0;padding:6px 16px;border-radius:20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:900;font-size:clamp(17px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;z-index:2}
+.ans::before{content:"";position:absolute;left:26px;top:-10px;width:14px;height:14px;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px;transform:rotate(45deg)}
+.hd .ans{font-size:clamp(15px,1.7vw,22px);margin-top:10px;padding:4px 14px}.hd .ans::before{left:-9px;top:50%;margin-top:-7px;border-width:0 0 3px 3px}
 :root{--bg:#ffcfdc;--ink:#3b1238;--panel:#fff;--line:#f3dfe8;--sub:#75506f;--sun:#fff2a8;--lav:#dccfff;--butter:#fff0a6;--n:#5fdcae;--p:#74bcff;--g:#ffcd42;--j:#ff85b8;--nl:#12a578;--pl:#2f86ee;--gl:#dd9a00;--jl:#e8488b;--k:#3b1238}
 h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(60px,10.8vw,140px);margin:0 .06em 0 -.12em}
-.amt{font-weight:900;font-size:clamp(16px,2.2vw,24px);line-height:1.5;margin-top:12px;max-width:none}
 h1 em{display:block;font-style:normal;font-size:clamp(28px,4.2vw,54px);line-height:1.2;margin:.1em 0 0 -.4em}
 .when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
 .poster{padding-bottom:0}
@@ -137,8 +139,7 @@ h1 em{display:block;font-style:normal;font-size:clamp(28px,4.2vw,54px);line-heig
 </head><body>
 <header class="hero"><div class="poster"><div class="sun">前の月より<b id="diff"><i>▼</i>107</b>億ドル</div>
 <div class="when" id="asof">2026年11月末の数字</div>
-<h1>外貨準備、あとどれくらい？<span><b id="big">1兆1,685</b>億ドル</span><em id="yen">（約186兆円）</em></h1>
-<p class="amt" id="amt">輸入の約17か月分</p></div><div class="piles" id="piles"></div><div class="ground"><div class="tags" id="tags"></div><p class="unit">札束・コイン・金の延べ棒は、どれも1つで約100億ドル。</p></div></header>
+<h1>外貨準備、あとどれくらい？<span><b id="big">1兆1,685</b>億ドル</span><em id="yen">（約186兆円）</em></h1><p class="ans">2026年の円買い、<wbr>約7回分。</p></div><div class="piles" id="piles"></div><div class="ground"><div class="tags" id="tags"></div><p class="unit">札束・コイン・金の延べ棒は、どれも1つで約100億ドル。</p></div></header>
 <section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p style="font-weight:700;font-size:17px">外貨準備は、円が急に安くなったときなどに使う、国の外貨の蓄え。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fgaika%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div>
 <p class="talk" id="talk" aria-live="polite"></p><p class="hint">お金の山をタップすると、その中身の増減が出ます。上に乗っている子は、数に入っていません。</p></div></section>
 <section class="band"><div class="in"><h2>「あとどれくらい」を<wbr>2つの<wbr>ものさしで</h2><div class="ways" id="ways"></div>
@@ -521,7 +522,7 @@ const one=k==='sec'?bill(C[k]):k==='gold'?bar(C[k]):coin(C[k]);
 return{w,h:`<button class="pile" data-k="${k}" style="--w:${w}" aria-label="${L[k]}の増減を見る"><svg viewBox="0 0 ${w} ${H}" aria-hidden="true">${P.map((p,i)=>`<g transform="translate(${p[0]} ${H-34-p[1]})"><g class="drop" style="animation-delay:${Math.round(i/P.length*900)}ms">${one}</g></g>`).join('')}${kid(k,N[k]-Y[k],cx-50*z,H-34-top-z*(k==='dep'||k==='imf'?80:76),z)}</svg></button>`}};
 $('big').textContent=yo(N.total);$('asof').textContent=`${ym(N.m)}末の数字`;$('diff').innerHTML=`<i>${N.total<Y.total?'▼':'▲'}</i>${f(Math.abs(N.total-Y.total))}`;
 $('how').textContent=`輸入の月数は、外貨準備を${ym(N.m)}末の週に税関が公示したレート（1ドル${RATE}円）で円に直し、${ym(IMP[0][0])}から${ym(IMP.at(-1)[0])}までの輸入額の平均で割ったもの。最近の輸入額は、あとから訂正されることがあります。`;
-$('yen').textContent=`（約${Math.round(yen/1e6)}兆円）`;$('amt').textContent=`輸入の約${Math.round(mon)}か月分`;
+$('yen').textContent=`（約${Math.round(yen/1e6)}兆円）`;
 // 月ごとにURLを変えて、Xに古い月の画像が残らないようにする
 {const c=N.total-Y.total;$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`日本の外貨準備は${yo(N.total)}億ドル（約${Math.round(yen/1e6)}兆円）💰\n前の月${O(c)?`より${sp(c)}よ`:'とほとんど同じだよ'}（${ym(N.m)}末）\n#外貨準備\n`,url:`https://bichikun.com/gaika/?m=${N.m.slice(0,4)}${N.m.slice(5).padStart(2,'0')}`})}
 

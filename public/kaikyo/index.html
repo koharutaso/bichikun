@@ -101,6 +101,9 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 .proto{font-size:14px;font-weight:700;background:var(--ink);color:var(--panel);padding:8px max(5vw,16px);text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.ans{position:relative;width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto 0 0;padding:6px 16px;border-radius:20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:900;font-size:clamp(17px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;z-index:2}
+.ans::before{content:"";position:absolute;left:26px;top:-10px;width:14px;height:14px;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px;transform:rotate(45deg)}
+.hd .ans{font-size:clamp(15px,1.7vw,22px);margin-top:10px;padding:4px 14px}.hd .ans::before{left:-9px;top:50%;margin-top:-7px;border-width:0 0 3px 3px}
 .share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}.under p{flex:1 1 300px}
 :root{--bg:#bfeaf5;--ink:#17324d;--panel:#fff;--line:#d9ebf2;--sub:#4d6678;--sun:#fff2a8;--sea:#3fa9dc;--deep:#1d7fb8;--hull:#ff6f59;--bar:#79bfe3;--n:#1679b8;--k:#17324d}
 h1{font-size:clamp(26px,4.4vw,52px)}h1 span{margin-top:.3em;font-size:clamp(24px,4.6vw,56px)}h1 b{font-size:clamp(96px,17vw,210px);margin:0 .06em}
@@ -147,7 +150,7 @@ h1{font-size:clamp(26px,4.4vw,52px)}h1 span{margin-top:.3em;font-size:clamp(24px
 </style></head><body>
 <header class="hero"><div class="poster"><div class="sun">2025年の平均より<b><i>▼</i>96%</b></div>
 <div class="when">2026年12月14日〜20日<wbr>の1週間</div>
-<h1>世界の今の海峡通行量<span>ホルムズは<b>26</b>隻</span></h1></div>
+<h1>世界の今の海峡通行量<span>ホルムズは<b>26</b>隻</span></h1><p class="ans">いつもは、<wbr>1週間に<wbr>598隻。</p></div>
 <div class="scene"><svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="海峡を通る、顔のついた大きなタンカー">
 <defs><g id="tanker" stroke="#17324d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <path d="M58 118V36h92v82z" fill="#fff"/><path d="M44 36h120V16H44z" fill="#ffcd42"/><path d="M76 16V-22h40V16z" fill="#ff6f59"/><path d="M76-8h40" stroke-width="10"/>
@@ -163,7 +166,7 @@ h1{font-size:clamp(26px,4.4vw,52px)}h1 span{margin-top:.3em;font-size:clamp(24px
 <path class="wave" d="M-120 300q30-22 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V400H-120z" fill="#7ccbee"/>
 <g class="sail"><use href="#tanker" x="275" y="98"/></g>
 <path class="wave" style="animation-duration:4s" d="M-120 330q30-26 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V400H-120z" fill="#1d7fb8"/></svg></div></header>
-<section class="band seaBand" style="padding-top:20px"><div class="in"><h2 id="fh"></h2><div class="fleet" id="fleet" role="img"></div><p>船の絵1つで10隻くらい。うすい絵は、2025年の平均からへった分。</p></div></section>
+<section class="band seaBand" style="padding-top:20px"><div class="in"><div class="fleet" id="fleet" role="img"></div><p>船の絵1つで10隻くらい。うすい絵は、2025年の平均からへった分。</p></div></section>
 <section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p style="font-weight:700;font-size:17px" id="say"></p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fkaikyo%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div>
 <p class="hint">位置の信号を切って通った船は、数に入っていません。</p></div></section>
 <section class="band white mapBand" style="padding-top:8px"><h2>海峡は、<wbr>どこに<wbr>ある？</h2><div class="map" id="map"></div><div class="spot" id="spot" aria-live="polite"></div><p class="hint">番号を押すと、くわしい場所が出ます。赤い点線は、中東から日本へ石油を運ぶ船の道のめやすです。</p></section>
@@ -185,7 +188,7 @@ const S=[{"i":6,"n":"ホルムズ海峡","p":"ペルシャ湾の出口。<wbr>�
 day=(s,n=0)=>new Date(Date.parse(s)+n*864e5),md=d=>`${d.getUTCMonth()+1}/${d.getUTCDate()}`,wk=s=>{const a=day(s),b=day(s,6);return`${a.getUTCFullYear()}年${a.getUTCMonth()+1}月${a.getUTCDate()}日〜${b.getUTCMonth()===a.getUTCMonth()?'':b.getUTCMonth()+1+'月'}${b.getUTCDate()}日`},
 pct=(v,a)=>{const p=Math.round((v/a-1)*100);return p?`${p<0?'▼':'▲'} ${Math.abs(p)}%`:'ほぼ同じ'};
 const H=S[0],now=H.t.at(-1),us=H.a[0],a=Math.round(now/10)||(now?1:0),b=Math.max(a,Math.round(us/10));
-$('fh').innerHTML=`ホルムズ海峡、<wbr>いつもは<wbr>1週間に<wbr>${f(us)}隻`;
+
 $('fleet').innerHTML=Array.from({length:b},(_,i)=>`<svg viewBox="0 0 80 48"${i<a?'':' class="no"'}><use href="#mini"/></svg>`).join('');$('fleet').setAttribute('aria-label',`2025年の平均は${f(us)}隻、いまは${now}隻`);
 {const d=now-H.t.at(-2);$('say').textContent=`ホルムズ海峡を通ったのは${f(now)}隻で、うちタンカーは${f(H.k.at(-1))}隻。前の週${d?`より${Math.abs(d)}隻${d>0?'ふえた':'へった'}`:'と同じ'}。`}
 // データ元の更新が止まっているとき。17日は、日曜で終わる週が2日後に出る、いつもの間隔より長い

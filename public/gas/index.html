@@ -101,12 +101,14 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 .proto{font-size:14px;font-weight:700;background:var(--ink);color:var(--panel);padding:8px max(5vw,16px);text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.ans{position:relative;width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto 0 0;padding:6px 16px;border-radius:20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:900;font-size:clamp(17px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;z-index:2}
+.ans::before{content:"";position:absolute;left:26px;top:-10px;width:14px;height:14px;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px;transform:rotate(45deg)}
+.hd .ans{font-size:clamp(15px,1.7vw,22px);margin-top:10px;padding:4px 14px}.hd .ans::before{left:-9px;top:50%;margin-top:-7px;border-width:0 0 3px 3px}
 .share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}.under p{flex:1 1 300px}
 :root{--bg:#dfe1e6;--ink:#2e2b38;--panel:#fff;--line:#e4e6ea;--sub:#5f6270;--sun:#fff2a8;--ice:#c5cad3;--gas:#9ba7b7;--gasl:#5c6b80;--oil:#ff7a4d;--butter:#eef0f3;--n:#1679b8;--sea:#8fd3f5;--k:#2e2b38}
 h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.2em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(96px,17vw,210px);margin:0 .05em}
 h1 em{font-style:normal;font-size:clamp(20px,3.2vw,42px);white-space:nowrap}
 .when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
-.amt{font-weight:700;font-size:clamp(14px,1.5vw,17px);line-height:1.6;margin-top:10px;max-width:none}
 .poster{padding-bottom:0}
 .scene{max-width:1240px;width:100%;margin:clamp(4px,1vw,14px) auto 0;padding:0 max(2vw,8px);position:relative;z-index:1}
 .scene svg{display:block;width:100%;height:auto;overflow:visible}.scene g[data-k]{cursor:pointer}
@@ -136,11 +138,10 @@ td{white-space:nowrap}td small{font-size:.8em;font-weight:500}.hint{max-width:46
 </style></head><body>
 <header class="hero"><div class="poster"><div class="sun">前の週より<b id="diff"><i>▼</i>5</b>万トン</div>
 <div class="when" id="asof">2026年12月20日時点</div>
-<h1>天然ガス、あとどれくらい？<span>約<b id="big">24</b>日分<em>（244万トン）</em></span></h1>
-<p class="amt">発電用の在庫を、ふだんの使い方で割った目安。</p></div>
+<h1>天然ガス、あとどれくらい？<span>約<b id="big">24</b>日分<em>（244万トン）</em></span></h1><p class="ans">いつもの12月と、<wbr>ほぼ同じ。</p></div>
 <div class="scene" id="scene"></div><div class="ground"><div class="tags" id="tags"></div><p class="unit">タンクも缶も、1つで1日分。</p></div></header>
 <section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p style="font-weight:700;font-size:17px">もしこの日に輸入が全部止まって、いつも通り発電に使い続けたら、計算上は2027年1月13日ごろまでの量。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fgas%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div>
-<p class="talk" id="talk" aria-live="polite"></p><p class="hint">天然ガスか石油の山をタップすると、くわしい数字が出ます。上に乗っている子は、数に入っていません。石油の日数は国が公表している備蓄日数で、天然ガスの日数とは数え方がちがいます。ざっくりした大きさの比べです。</p></div></section>
+<p class="talk" id="talk" aria-live="polite"></p><p class="hint">日数は、発電用の在庫を、ふだんの使い方で割った目安。天然ガスか石油の山をタップすると、くわしい数字が出ます。上に乗っている子は、数に入っていません。石油の日数は国が公表している備蓄日数で、天然ガスの日数とは数え方がちがいます。ざっくりした大きさの比べです。</p></div></section>
 <section class="band ice"><div class="in"><h2 id="th"></h2><div class="tanks" id="tanks"></div><p class="hint" style="color:inherit">いちばん上の目盛りが300万トン。いまの数字は週末、くらべる数字は月末のものです。</p></div></section>
 <section class="band white"><div class="in"><div class="chartHead"><h2 id="story"></h2><div class="range" id="range"><button aria-pressed="true" data-v="w">週ごと</button><button aria-pressed="false" data-v="m">月ごと</button></div></div>
 <div class="leg" id="leg"></div><div class="plot"><svg id="chart" role="img" aria-label="発電用LNG在庫の推移。数値は下の表にあります"></svg><div id="tip"></div></div><p class="hint">グラフをなぞると、そのときの数字が出ます。</p></div></section>
