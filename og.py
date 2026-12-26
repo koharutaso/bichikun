@@ -38,7 +38,7 @@ BUILD = """([css,d])=>{
  <div class="kid2" style="right:20px;bottom:158px;width:84px">${k[2]}</div><div class="j" style="right:118px;bottom:192px">産油国共同<b class="m">${d.j}日</b></div>`;
  document.body.append(o)}"""
 
-IDS = ["asof", "big", "diff", "joint", "oil", "talk", "board", "story", "rec", "rows"]
+IDS = ["asof", "big", "ans", "diff", "joint", "oil", "talk", "board", "story", "rec", "rows"]
 
 def bake(html, baked, desc):
     for i, v in baked.items():

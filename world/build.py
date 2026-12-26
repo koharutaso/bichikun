@@ -1,6 +1,8 @@
 """page.html に base.css・stocks.csv・map.json を入れて public/world/index.html を作る"""
-import csv, json
+import csv, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import hitokoto
 HERE = Path(__file__).parent
 OUT = HERE.parent / "public" / "world" / "index.html"
 R = lambda f: (HERE / f).read_text().strip()
@@ -39,7 +41,7 @@ def month(kinds):
 
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 out = R("page.html")
-for k, (n, v) in {"/*BASE*/": (1, R("base.css")), "/*DATA*/": (1, dump(rows)), "/*TOP*/": (1, top), "/*ROWS*/": (1, table), "/*COUNT*/": (4, str(len(rows))),
+for k, (n, v) in {"/*BASE*/": (1, R("base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.world(next(r[3] for r in rows if r[0] == "JPN"))), "/*DATA*/": (1, dump(rows)), "/*TOP*/": (1, top), "/*ROWS*/": (1, table), "/*COUNT*/": (4, str(len(rows))),
                   "/*GOV*/": (1, next(f"{float(r['gov']) / 100:.1f}" for r in src if r["gov"])),
                   "/*JPDATE*/": (1, month({"jp"})), "/*EUDATE*/": (1, month({"eu"})), "/*EIADATE*/": (1, month({"cn", "gov", "land"})),
                   "/*FLAGS*/": (1, R("flags.json")), "/*MAP*/": (1, dump(m))}.items():

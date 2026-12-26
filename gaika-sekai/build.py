@@ -3,6 +3,8 @@
   build.py 出力先   試作用。ほかのページへのリンクを bichikun.com に向けて、指定の場所に書く"""
 import csv, json, math, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import hitokoto
 from places import KEEP, MAP as m, SMALL
 HERE = Path(__file__).parent
 ROOT = HERE.parent
@@ -61,7 +63,7 @@ desc = f"世界地図の国を選ぶと、その国の外貨準備が札束と�
 
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 out = R(HERE / "page.html")
-for k, (n, v) in {"/*TOP*/": (1, top), "/*ROWS*/": (1, table), "/*N*/": (2, str(len(rows))), "/*TITLE*/": (2, "世界の外貨準備高ランキングと地図｜どの国にどれだけ？"), "/*DESC*/": (2, desc), "/*BASE*/": (1, R(HERE / "base.css")), "/*DATA*/": (1, dump(rows)),
+for k, (n, v) in {"/*TOP*/": (1, top), "/*ROWS*/": (1, table), "/*N*/": (2, str(len(rows))), "/*TITLE*/": (2, "世界の外貨準備高ランキングと地図｜どの国にどれだけ？"), "/*DESC*/": (2, desc), "/*BASE*/": (1, R(HERE / "base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.sekai(order.index(jp) + 1, jp[5])), "/*DATA*/": (1, dump(rows)),
                   "/*MAP*/": (1, dump(m)), "/*DOTS*/": (1, dump(dots)), "/*FLAGS*/": (1, R(HERE / "flags.json")), "/*RATEN*/": (1, rate), "/*YEARN*/": (1, str(year)), "/*VER*/": (1, f"{year}-{jp[2]:.0f}"),
                   "/*YEAR*/": (2, str(year)), "/*OLD*/": (1, str(year - KEEP)), "/*RATE*/": (1, rate), "/*RATEM*/": (1, ym), "/*JPNEW*/": (1, new)}.items():
     assert out.count(k) == n, (k, out.count(k))

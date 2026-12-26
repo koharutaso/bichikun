@@ -101,11 +101,13 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 .proto{font-size:14px;font-weight:700;background:var(--ink);color:var(--panel);padding:8px max(5vw,16px);text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.ans{position:relative;width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto 0 0;padding:6px 16px;border-radius:20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:900;font-size:clamp(17px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;z-index:2}
+.ans::before{content:"";position:absolute;left:26px;top:-10px;width:14px;height:14px;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px;transform:rotate(45deg)}
+.hd .ans{font-size:clamp(15px,1.7vw,22px);margin-top:10px;padding:4px 14px}.hd .ans::before{left:-9px;top:50%;margin-top:-7px;border-width:0 0 3px 3px}
 .share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}.under p{flex:1 1 300px}
 :root{--bg:#ffcfdc;--ink:#3b1238;--panel:#fff;--line:#f3dfe8;--sub:#75506f;--sun:#fff2a8;--field:#c4eba6;--butter:#fff0a6;--k:#3b1238;--a:#eeb04c;--b:#ffd766;--c3:#fff3b4;--new:#8fdc9a;--back:#8ccbff;--more:#c9b6ff;--priv:#ff9fc4;--red:#e0457b}
 h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.2em;font-size:clamp(30px,6vw,74px)}h1 b{font-size:clamp(104px,15vw,190px);margin:0 .04em 0 -.03em}
 .when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
-.amt{font-weight:900;font-size:clamp(19px,2.9vw,34px);line-height:1.35;margin-top:10px;max-width:none}
 .poster{padding-bottom:0}
 .heap{max-width:1240px;width:100%;margin:clamp(-34px,-2vw,0px) auto 0;padding:0 max(2.5vw,12px);position:relative;z-index:1}
 .heap svg{display:block;width:100%;height:auto;overflow:visible}
@@ -149,8 +151,7 @@ h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.2em;font-size:clamp(30px
 </style></head><body>
 <header class="hero"><div class="poster"><div class="sun">2025年より<b id="diff"><i>▼</i>28</b>万トン</div>
 <div class="when">2026年6月末の数字</div>
-<h1>備蓄米、あとどれくらい？<span>約<b id="days">17</b>日分</span></h1>
-<p class="amt" id="amt">国の倉庫に、32万トン。</p></div><div class="heap" id="heap"></div>
+<h1>備蓄米、あとどれくらい？<span>約<b id="days">17</b>日分</span></h1><p class="ans">32万トン。<wbr>国の目安の約3割。</p></div><div class="heap" id="heap"></div>
 <div class="ground"><div class="tags" id="tags"></div><p class="unit">米俵の絵は1つで1万トン。点線は、国が目安にしている100万トンまで足りない分。</p></div></header>
 <section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p class="lead">備蓄米は、お米がひどく足りなくなったときのために、国が買って倉庫に置いているお米。お店や農家にあるお米は、この数字に入っていない。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fkome%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div>
 <p class="talk" id="talk" aria-live="polite"></p><p class="hint">米俵や、その下のボタンをタップすると、何年にとれたお米かが出ます。</p></div></section>

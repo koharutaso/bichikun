@@ -1,6 +1,8 @@
 """page.html に base.css、weekly.csv、map.json（map.py で作る）を入れて public/kaikyo/index.html を作る。運営者情報 public/about/index.html も about.html から作る。石油の日数は public/data.csv の最新の値"""
 import csv, datetime as dt, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import hitokoto
 HERE = Path(__file__).parent
 PUB = HERE.parent / "public"
 ABOUT = False      # 運営者情報とお問い合わせフォーム（/about/）。送信の設定がすむまでは、ページもリンクも出さない
@@ -25,7 +27,7 @@ oil = R(PUB / "data.csv").split("\n")[-1].split(",")
 row = lambda s: f"<tr><td>{s['n']}</td><td>{s['t'][-1]:,}<small>隻</small></td><td>{s['k'][-1]:,}<small>隻</small></td><td>{s['t'][-2]:,}<small>隻</small></td><td>{round(s['a'][0]):,}<small>隻</small></td></tr>"
 desc = f"ホルムズ海峡を通った船は1週間で{now}隻（{end.year}年{span}）。ホルムズ、マラッカ、スエズなど世界の12か所の通行量を、週ごとの棒グラフでならべて見られる非公式サイト。"
 out = R(HERE / "page.html")
-for k, (n, v) in {"/*BASE*/": (1, R(HERE / "base.css")), "/*DATA*/": (1, json.dumps(data, ensure_ascii=False, separators=(",", ":"))), "/*MAP*/": (1, R(HERE / "map.json")), "/*WEEKS*/": (1, json.dumps(W[-52:], separators=(",", ":"))),
+for k, (n, v) in {"/*BASE*/": (1, R(HERE / "base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.kaikyo(usual)), "/*DATA*/": (1, json.dumps(data, ensure_ascii=False, separators=(",", ":"))), "/*MAP*/": (1, R(HERE / "map.json")), "/*WEEKS*/": (1, json.dumps(W[-52:], separators=(",", ":"))),
                   "/*DESC*/": (2, desc), "/*VER*/": (1, str(end)), "/*ASOF*/": (1, f"{end.year}年{span}<wbr>の1週間"), "/*WHEN*/": (1, f"{end.year}年{span}"), "/*BIG*/": (1, f"{now:,}"),
                   "/*DIFF*/": (1, f"<i>{'▼' if pct < 0 else '▲'}</i>{abs(pct)}%"), "/*ROWS*/": (1, "".join(map(row, data))), "/*OIL*/": (1, oil[1])}.items():
     assert out.count(k) == n, (k, out.count(k))

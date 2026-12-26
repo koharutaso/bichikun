@@ -101,11 +101,13 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 .proto{font-size:14px;font-weight:700;background:var(--ink);color:var(--panel);padding:8px max(5vw,16px);text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.ans{position:relative;width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto 0 0;padding:6px 16px;border-radius:20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:900;font-size:clamp(17px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;z-index:2}
+.ans::before{content:"";position:absolute;left:26px;top:-10px;width:14px;height:14px;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px;transform:rotate(45deg)}
+.hd .ans{font-size:clamp(15px,1.7vw,22px);margin-top:10px;padding:4px 14px}.hd .ans::before{left:-9px;top:50%;margin-top:-7px;border-width:0 0 3px 3px}
 .share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:var(--panel);font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}.under p{flex:1 1 300px}
 :root{--bg:#ffe27d;--ink:#3b1238;--panel:#fff;--line:#f1e6d3;--sub:#6f5260;--sun:#ffc4d6;--mint:#bdebd3;--butter:#ffdbe5;--sky:#cfe9ff;--dbond:#5fdcae;--fbond:#74bcff;--dstock:#ff85b8;--fstock:#ff9d4d;--short:#cbb8d6;--up:#12a578;--down:#e8488b;--k:#3b1238}
 h1{font-size:clamp(26px,4.6vw,54px)}h1 span{margin-top:.25em;font-size:clamp(24px,5vw,62px)}h1 b{font-size:clamp(60px,12vw,156px);margin:0 .04em 0 -.05em}
 h1 i{font-style:normal;margin-left:.12em}
-.amt{font-weight:900;font-size:clamp(17px,2.3vw,26px);line-height:1.5;margin-top:12px;max-width:none}
 .when{font-weight:900;font-size:clamp(15px,1.8vw,20px);line-height:1.2}
 .poster{padding-bottom:0}.sun small{font-size:.72em;font-weight:900}.sun b{font-size:clamp(25px,4.2vw,48px)}
 .jars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,34px);max-width:1160px;margin:26px auto 0;padding:0 max(3vw,14px);position:relative;z-index:1;width:100%}
@@ -131,8 +133,7 @@ h1 i{font-style:normal;margin-left:.12em}
 </style></head><body>
 <header class="hero"><div class="poster"><div class="sun">3か月の運用で<b id="diff">▼5.3兆円</b><small id="dsub">7月から9月</small></div>
 <div class="when" id="asof">2026年9月末の数字</div>
-<h1>年金の積立金、あとどれくらい？<span><b id="cho">314</b>兆<i id="oku">3,876億円</i></span></h1>
-<p class="amt" id="amt">いま払っている年金の、約5.3年分</p></div><div class="jars" id="jars"></div><div class="ground"><p class="unit" id="unit"></p></div></header>
+<h1>年金の積立金、あとどれくらい？<span><b id="cho">314</b>兆<i id="oku">3,876億円</i></span></h1><p class="ans">へっても、年金は<wbr>すぐにはへらない。</p></div><div class="jars" id="jars"></div><div class="ground"><p class="unit" id="unit"></p></div></header>
 <section class="band white" style="padding-block:28px 40px"><div class="in"><div class="under"><p style="font-weight:700;font-size:17px">年金の積立金は、みんなが納めた保険料のうち年金の支払いに使わなかった分をためて、将来のために運用しているお金。</p><a class="share" id="share" href="https://x.com/intent/post?url=https%3A%2F%2Fbichikun.com%2Fnenkin-tsumitate%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div>
 <p class="talk" id="talk" aria-live="polite"></p><p class="hint">びんをタップすると、その中身の増減が出ます。顔は、3か月前よりふえたら笑顔、へったら泣き顔です。</p></div></section>
 <section class="band"><div class="in"><h2 id="wh"></h2><div class="ways" id="ways"></div>
@@ -196,7 +197,7 @@ n0=v=>v.toLocaleString('ja-JP'),yen=v=>{v=Math.abs(v);const c=Math.floor(v/1e4),
 const N=Q.at(-1),P=Q.at(-2),same=(N.whole===N.total)===(P.whole===P.total),mo=+N.m.slice(5),FY=+N.m.slice(0,4)-(mo<4?1:0),cur=Q.filter(q=>{const m=+q.m.slice(5);return+q.m.slice(0,4)-(m<4?1:0)===FY}),part=cur.reduce((a,q)=>a+q.gain,0),years=N.total/PAY;
 $('asof').textContent=`${ym(N.m)}末の数字`;$('cho').textContent=Math.floor(N.total/1e4);$('oku').textContent=`${n0(N.total%1e4)}億円`;
 $('diff').textContent=`${N.gain<0?'▼':'▲'}${ch(N.gain)}兆円`;$('dsub').textContent=`${(mo+9)%12+1}月から${mo}月`;
-$('amt').textContent=`いま払っている年金の、約${years.toFixed(1)}年分`;
+
 $('unit').textContent=N.whole===N.total?'コイン1枚で約1兆円。':`コイン1枚で約1兆円。4つを足すと約${Math.round(N.whole/1e4)}兆円で、上の金額に、国の会計に置いてある約${((N.whole-N.total)/1e4).toFixed(1)}兆円を加えた数字です。`;
 // びん。コインの枚数は金額に合わせて変わる
 const face=up=>`<g fill="#3b1a44"><ellipse cx="80" cy="150" rx="6.500" ry="8.500"/><ellipse cx="120" cy="150" rx="6.500" ry="8.500"/></g><g fill="#fff"><circle cx="82.500" cy="146.500" r="2.600"/><circle cx="122.500" cy="146.500" r="2.600"/></g><g fill="#ff7fa8" opacity=".6"><ellipse cx="67" cy="163" rx="8" ry="5"/><ellipse cx="133" cy="163" rx="8" ry="5"/></g>${up?'<path d="M91 161q9 14 18 0z" fill="#d8396f" stroke="#3b1a44" stroke-width="2.500" stroke-linejoin="round"/>':'<path d="M93 168q7-7 14 0M71 137l10-4M129 137l-10-4" stroke="#3b1a44" stroke-width="3.200" fill="none" stroke-linecap="round"/><path d="M134 150q6 9 0 11-6-2 0-11z" fill="#8fd0ff" stroke="#3b1a44" stroke-width="1.500"/>'}`;
