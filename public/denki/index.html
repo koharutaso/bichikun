@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>電気、いま足りてる？今日の電力のよゆうを地域ごとに</title>
-<meta name="description" content="いま、あなたの地域の電気にどれくらいよゆうがあるかを、電球の顔でひと目で見られる非公式サイト。北海道から沖縄まで10の地域の予備率と、今日このあと電気がいちばん少なくなる時間がわかる。">
+<html lang="ja"><head><meta charset="utf-8"><title>【速報】日本の電力需給｜電気、いま足りてる？今日の予備率を地域別に</title>
+<meta name="description" content="【速報】日本の電力需給を、30分きざみの数字で。北海道から沖縄まで10地域の電気のよゆう（予備率）と、今日このあといちばん少なくなる時間を、電球の顔でひと目で見られる非公式サイト。">
 <link rel="canonical" href="https://bichikun.com/denki/">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="せきゆ びちくん">
-<meta property="og:title" content="電気、いま足りてる？">
-<meta property="og:description" content="いま、あなたの地域の電気にどれくらいよゆうがあるかを、電球の顔でひと目で見られる非公式サイト。北海道から沖縄まで10の地域の予備率と、今日このあと電気がいちばん少なくなる時間がわかる。">
+<meta property="og:title" content="【速報】日本の電力需給｜電気、いま足りてる？">
+<meta property="og:description" content="【速報】日本の電力需給を、30分きざみの数字で。北海道から沖縄まで10地域の電気のよゆう（予備率）と、今日このあといちばん少なくなる時間を、電球の顔でひと目で見られる非公式サイト。">
 <meta property="og:url" content="https://bichikun.com/denki/">
-<meta property="og:image" content="https://bichikun.com/denki/og.png">
+<meta property="og:image" content="https://bichikun.com/denki/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="日本の形にならんだ10の地域の、顔のついた電球">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-96.png?v=2" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bichikun.com/denki/","url":"https://bichikun.com/denki/","name":"電気、いま足りてる？","description":"いま、あなたの地域の電気にどれくらいよゆうがあるかを、電球の顔でひと目で見られる非公式サイト。北海道から沖縄まで10の地域の予備率と、今日このあと電気がいちばん少なくなる時間がわかる。","inLanguage":"ja","primaryImageOfPage":"https://bichikun.com/denki/og.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"せきゆ びちくん","item":"https://bichikun.com/"},{"@type":"ListItem","position":2,"name":"電気、いま足りてる？","item":"https://bichikun.com/denki/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bichikun.com/denki/","url":"https://bichikun.com/denki/","name":"日本の電力需給｜電気、いま足りてる？","description":"【速報】日本の電力需給を、30分きざみの数字で。北海道から沖縄まで10地域の電気のよゆう（予備率）と、今日このあといちばん少なくなる時間を、電球の顔でひと目で見られる非公式サイト。","inLanguage":"ja","primaryImageOfPage":"https://bichikun.com/denki/og.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"せきゆ びちくん","item":"https://bichikun.com/"},{"@type":"ListItem","position":2,"name":"日本の電力需給","item":"https://bichikun.com/denki/"}]}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>:root{color-scheme:only light;--bg:light-dark(#ffcfdc,#2a1030);--ink:light-dark(#3b1238,#ffeaf1);--panel:light-dark(#fff,#3a1a42);--line:light-dark(#f0dbe4,#573263);--sub:light-dark(#75506f,#d3b1cc);--n:light-dark(#2f62ff,#5b86ff);--p:light-dark(#f0522f,#f0603f);--j:light-dark(#0a9a8c,#12a594);--sea:light-dark(#8fd3f5,#214a7c);--sun:light-dark(#fff2a8,#ffe9a0)}
@@ -109,8 +109,9 @@ footer{font-size:15px}footer p+p{margin-top:10px}
 :root{--bg:#cfe0ff;--ink:#2b2350;--panel:#fff;--line:#dfe6f7;--sub:#5c5a80;--ok:#7fe3b5;--low:#ffd34d;--bad:#ff8f8a}
 .top{padding:clamp(14px,2vw,26px) max(3vw,12px) clamp(22px,2.6vw,36px)}.top>*{max-width:1120px;margin-inline:auto}
 h1{font-size:clamp(25px,3.9vw,48px);line-height:1.25;word-break:keep-all;margin:0;text-align:center}
+h1 small{display:block;font:900 clamp(17px,1.9vw,24px)/1.4 "Zen Maru Gothic",sans-serif;margin-bottom:2px}
 .when{text-align:center;font-weight:900;font-size:clamp(14px,1.5vw,18px);line-height:1.4;max-width:none}
-.top .ans{font-size:clamp(16px,2vw,24px);margin-top:14px}.top .ans::before{left:50%;margin-left:-7px}
+.top .ans{font-size:clamp(16px,2vw,24px);margin-top:20px}.top .ans::before{left:50%;margin-left:-7px}
 .duo{display:grid;gap:clamp(12px,2vw,28px);margin-top:clamp(12px,1.8vw,22px)}
 @media(min-width:900px){.duo{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch}}
 /* 日本の形にならべた10枚。左上のあいた所に、えらんだ地域の子 */
@@ -140,19 +141,20 @@ h1{font-size:clamp(25px,3.9vw,48px);line-height:1.25;word-break:keep-all;margin:
 .share{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:25px;background:var(--ink);color:#fff;font-weight:900;font-size:17px;text-decoration:none}.share svg{width:19px;fill:currentColor}
 .under p{flex:1 1 300px;font-weight:700;font-size:17px}
 .soft{background:#fff4c9}.tbl{max-width:720px;margin:auto}td{line-height:1.45}th{word-break:keep-all;line-height:1.4;vertical-align:bottom}.day .sub,.step p{word-break:keep-all;overflow-wrap:anywhere}td:nth-child(2) i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:var(--c);margin-right:7px;vertical-align:-1px}td small{font-size:.8em;font-weight:500}
+.lead{font-weight:700;margin-top:10px!important}
 .why{display:grid;gap:28px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-top:24px}
 .why svg{display:block;height:128px;width:auto;margin:0 auto 12px}.why h3{margin:0 0 2px;font-size:20px;font-weight:900}
 .step{display:grid;gap:12px;max-width:720px;margin:24px auto 16px}.step div{display:flex;align-items:center;gap:14px;border:3px solid var(--ink);border-radius:22px;padding:10px 18px 10px 12px;background:var(--c)}.step svg{width:56px;flex:none}.step h3{margin:0;font-size:19px;font-weight:900;line-height:1.35}.step p{font-weight:700;font-size:15px;line-height:1.5}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.links a{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:8px 28px 8px 16px;border-radius:40px;background:#8fd3f5;border:3px solid var(--ink);font-weight:900;font-size:clamp(17px,2.2vw,21px);line-height:1.3;text-decoration:none}.links svg{width:38px;flex:none}.links i{font-style:normal}.links a[href="/"]{background:#ffcfdc}.links a[href="/gaika/"]{background:#dccfff}
 @media(max-width:599px){.share{width:100%;justify-content:center}th,td{font-size:15px;padding:9px 3px}h1{font-size:min(27px,7vw)}}
 </style></head><body>
-<header class="top"><p class="when" id="when">10の地域の、いまの数字</p><h1>電気、<wbr>いま足りてる？</h1><p class="ans" id="ans" aria-live="polite">いま、<wbr>見に行っているよ。</p>
+<header class="top"><h1><small>【速報】日本の電力需給</small>電気、<wbr>いま足りてる？</h1><p class="when" id="when">10の地域の、いまの数字</p><p class="ans" id="ans" aria-live="polite">いま、<wbr>見に行っているよ。</p>
 <div class="duo"><div class="map" id="map"></div>
 <div class="day"><div class="range" id="tab" hidden><button aria-pressed="true">今日</button><button aria-pressed="false">明日</button></div><h2 id="dh">今日の<wbr>よゆう</h2><p class="sub" id="ds"></p><div class="bars" id="bars" role="img"></div><div class="hrs"><span>0時</span><span>6時</span><span>12時</span><span>18時</span><span>24時</span></div>
 <div class="key"><span><i style="--c:var(--ok)"></i>よゆうあり</span><span><i style="--c:var(--low)"></i>少なめ</span><span><i style="--c:var(--bad)"></i>ピンチ</span></div></div></div></header>
 <section class="band white" style="padding-block:28px 36px"><div class="in"><div class="under"><p>自分の地域をタップしてね。<wbr>数字は、使う電気を100としたとき、あといくつ出せるか。</p><a class="share" id="share" href="https://x.com/intent/post" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>シェア</a></div></div></section>
-<section class="band soft"><div class="in tbl"><h2>数字の<wbr>一覧</h2><table><thead><tr><th>地域</th><th>いま</th><th>このあと<wbr>いちばん<wbr>少ない</th><th>時間</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section class="band white"><div class="in"><h2>どうして、<wbr>よゆうが<wbr>いるの？</h2><div class="why">
+<section class="band soft"><div class="in tbl"><h2>地域ごとの<wbr>電力需給</h2><table><thead><tr><th>地域</th><th>いま</th><th>このあと<wbr>いちばん<wbr>少ない</th><th>時間</th></tr></thead><tbody id="rows"><tr><td>北海道</td><td>…</td><td>…</td><td>…</td></tr><tr><td>東北</td><td>…</td><td>…</td><td>…</td></tr><tr><td>東京</td><td>…</td><td>…</td><td>…</td></tr><tr><td>中部</td><td>…</td><td>…</td><td>…</td></tr><tr><td>北陸</td><td>…</td><td>…</td><td>…</td></tr><tr><td>関西</td><td>…</td><td>…</td><td>…</td></tr><tr><td>中国</td><td>…</td><td>…</td><td>…</td></tr><tr><td>四国</td><td>…</td><td>…</td><td>…</td></tr><tr><td>九州</td><td>…</td><td>…</td><td>…</td></tr><tr><td>沖縄</td><td>…</td><td>…</td><td>…</td></tr></tbody></table></div></section>
+<section class="band white"><div class="in"><h2>どうして、<wbr>よゆうが<wbr>いるの？</h2><p class="lead">電力需給は、電気を使う量（需要）と、つくれる量（供給）のバランスのこと。</p><div class="why">
 <div><svg viewBox="0 0 170 130" aria-hidden="true"><g stroke="#2b2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M85 44v66M58 116h54" fill="none"/><path d="M22 44h126" fill="none"/><path d="M4 74h40a20 16 0 0 1-40 0z" fill="#ffd34d"/><path d="M126 74h40a20 16 0 0 1-40 0z" fill="#7fe3b5"/><path d="M24 44L8 74M24 44l16 30M146 44l-16 30M146 44l16 30" fill="none" stroke-width="3"/><circle cx="85" cy="34" r="22" fill="#fff"/></g><g fill="#2b2350"><circle cx="77" cy="32" r="3.200"/><circle cx="93" cy="32" r="3.200"/></g><path d="M80 39q5 5 10 0" fill="none" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/><g fill="#ff7fa8" opacity=".7"><circle cx="70" cy="39" r="3.500"/><circle cx="100" cy="39" r="3.500"/></g></svg><h3>電気は、つりあいが大事だから</h3><p>使う量とつくる量は、いつも同じにしておく必要がある。くずれると、停電することもある。</p></div>
 <div><svg viewBox="0 0 170 130" aria-hidden="true"><g stroke="#2b2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="42" cy="40" r="25" fill="#ffd34d"/><path d="M42 3v5M12 20l-4-3M72 20l4-3M5 44H0M42 72v5M14 64l-4 4" fill="none"/><path d="M114 66a18 18 0 1 1 6-35 21 21 0 0 1 38 11 13 13 0 0 1-2 24z" fill="#fff"/><path d="M118 80l-6 16M136 80l-6 16M154 80l-6 16" fill="none" stroke="#5a8bea"/></g><g fill="#2b2350"><circle cx="34" cy="38" r="3"/><circle cx="50" cy="38" r="3"/><circle cx="126" cy="46" r="3"/><circle cx="142" cy="46" r="3"/></g><path d="M37 46q5 5 10 0M130 54q4-4 8 0" fill="none" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/></svg><h3>天気は、急に変わるから</h3><p>急に暑くなったり、くもって太陽の電気がへったり。そのときのために、少し多めに用意しておく。</p></div>
 <div><svg viewBox="0 0 170 130" aria-hidden="true"><path d="M44 66q41 34 82 0" fill="none" stroke="#2b2350" stroke-width="5" stroke-linecap="round"/><path d="M88 62l-13 20h11l-5 16 17-23H87z" fill="#ffd34d" stroke="#2b2350" stroke-width="3.500" stroke-linejoin="round"/><g stroke="#2b2350" stroke-width="4" stroke-linejoin="round"><rect x="4" y="22" width="52" height="58" rx="16" fill="#7fe3b5"/><rect x="114" y="22" width="52" height="58" rx="16" fill="#ff8f8a"/></g><g fill="#2b2350"><circle cx="21" cy="46" r="3.300"/><circle cx="39" cy="46" r="3.300"/><circle cx="131" cy="46" r="3.300"/><circle cx="149" cy="46" r="3.300"/></g><path d="M25 55q5 6 10 0M135 60q5-6 10 0" fill="none" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/></svg><h3>となりの地域と、助けあう</h3><p>足りない地域には、線でつながった地域から電気を送る。だから、となりどうしは同じ数字になることが多い。</p></div></div></div></section>
