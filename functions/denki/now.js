@@ -34,8 +34,8 @@ export async function onRequestGet({ request, waitUntil }) {
   if (old && now - Number(old.headers.get("x-got")) < FRESH * 1000) return reply(body, 120);
   try {
     const d = (s) => s.replaceAll("-", "/");
-    const r = await fetch(`${SOURCE}&tgtYmdFrom=${d(today)}&tgtYmdTo=${d(jst(now + 864e5))}`, { signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw new Error(`データ元の返事が ${r.status}`);
+    const r = await fetch(`${SOURCE}&tgtYmdFrom=${d(today)}&tgtYmdTo=${d(jst(now + 864e5))}`, { headers: { "user-agent": "denki-now/1.0", accept: "text/csv" }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`データ元の返事が ${r.status} ${r.headers.get("server")} ${(await r.text()).slice(0, 300)}`);
     const fresh = JSON.stringify(parse(await r.text(), today));
     waitUntil(cache.put(key, new Response(fresh, { headers: { "cache-control": `public, max-age=${KEEP}`, "x-got": String(now) } })));
     return reply(fresh, 120);
