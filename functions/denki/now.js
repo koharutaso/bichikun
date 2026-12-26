@@ -34,12 +34,13 @@ export async function onRequestGet({ request, waitUntil }) {
   if (old && now - Number(old.headers.get("x-got")) < FRESH * 1000) return reply(body, 120);
   try {
     const d = (s) => s.replaceAll("-", "/");
+    // 名前（user-agent）を付けないと、データ元に403で断られる
     const r = await fetch(`${SOURCE}&tgtYmdFrom=${d(today)}&tgtYmdTo=${d(jst(now + 864e5))}`, { headers: { "user-agent": "denki-now/1.0", accept: "text/csv" }, signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw new Error(`データ元の返事が ${r.status} ${r.headers.get("server")} ${(await r.text()).slice(0, 300)}`);
+    if (!r.ok) throw new Error(`データ元の返事が ${r.status}`);
     const fresh = JSON.stringify(parse(await r.text(), today));
     waitUntil(cache.put(key, new Response(fresh, { headers: { "cache-control": `public, max-age=${KEEP}`, "x-got": String(now) } })));
     return reply(fresh, 120);
   } catch (e) {
-    return body ? reply(body, 120) : reply(JSON.stringify({ error: String(e.message), name: e.name, cause: String(e.cause ?? "") }), 0, 200);
+    return body ? reply(body, 120) : reply(JSON.stringify({ error: String(e.message) }), 0, 502);
   }
 }
