@@ -3,7 +3,7 @@ import os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 PUB = Path(__file__).parent.parent / "public" / "kome"
-CSS = """.ans{display:none}body{overflow:hidden}.hero{height:630px;padding-top:34px!important}.unit{display:none}
+CSS = """.ans,.freq{display:none}body{overflow:hidden}.hero{height:630px;padding-top:34px!important}.unit{display:none}
 .when{font-size:24px!important}h1{font-size:58px!important;margin-top:14px!important}h1 span{font-size:72px!important;margin-top:.05em!important}h1 b{font-size:190px!important}
 .sun{width:340px!important;right:-40px!important;top:-70px!important;font-size:24px!important}.sun b{font-size:52px!important}
 .poster{margin:0!important;max-width:none!important;padding:0 52px!important}.heap{position:absolute!important;left:0;right:0;bottom:92px;margin:0 auto!important;max-width:1130px!important;padding:0!important}
