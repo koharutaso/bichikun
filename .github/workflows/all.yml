@@ -1,0 +1,36 @@
+name: まとめのページを作り直す
+# 石油・天然ガス・備蓄米・外貨準備・年金の数字が変わったら、まとめのページ（/all/）とシェア用画像を作り直す
+# GitHubが自動で保存した更新は push では始まらないので、それぞれの更新が終わったあと（workflow_run）にも見る
+on:
+  push:
+    branches: [main]
+    paths: [all/**, hitokoto.py, public/data.csv, gas/**, kome/**, gaika/**, nenkin/**, .github/workflows/all.yml]
+  workflow_run:
+    workflows: [外貨準備の更新, 年金の積立金の更新]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: all
+jobs:
+  all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: python3 all/build.py
+      - run: |
+          git diff --quiet public/all/index.html && exit 0
+          pip install --quiet playwright
+          python3 all/og.py
+      - run: |
+          git add public/all public/sitemap.xml
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "まとめのページの数字を更新"
+          git pull -q --rebase origin main
+          git push

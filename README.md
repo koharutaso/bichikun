@@ -23,6 +23,8 @@
 - `.github/workflows/gas.yml` … 天然ガスの数字が変わったらページを作り直す。毎日見張り、更新が止まったときだけ失敗する
 - `kaikyo/` … 姉妹ページ「世界の今の海峡通行量」（bichikun.com/kaikyo）の材料。`update.py` がIMF PortWatchの公式APIから最近4週間分だけを取り、`build.py` がページを、`og.py` がシェア用画像を作る。地図の `map.json` は `map.py` が `world/map.json` から作る（海峡を変えたときだけ）。`about.html` は運営者情報のページで、まだ出していない（`build.py` の `ABOUT`）
 - `.github/workflows/kaikyo.yml` … 海峡通行量のページを週1回（水曜の朝）更新する。おかしいときだけ失敗する。2027年1月から3月は、データ元の更新停止の予定があるので古くても失敗にしない
+- `all/` … まとめのページ「日本の備蓄ぜんぶ」（bichikun.com/all）の材料。このページだけのデータはなく、`build.py` が石油・天然ガス・備蓄米・外貨準備・年金のCSVを読んで `public/all/index.html` を、`og.py` がシェア用画像を作る
+- `.github/workflows/all.yml` … 5つの数字のどれかが更新されたら、まとめのページを作り直す
 - `.github/workflows/watch.yml` … 毎日の見張り。更新が止まったときだけ失敗する
 
 出典：資源エネルギー庁「石油備蓄の状況（推計値の速報）」をもとに加工
