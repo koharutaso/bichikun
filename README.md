@@ -25,6 +25,9 @@
 - `.github/workflows/kaikyo.yml` … 海峡通行量のページを週1回（水曜の朝）更新する。おかしいときだけ失敗する。2027年1月から3月は、データ元の更新停止の予定があるので古くても失敗にしない
 - `all/` … まとめのページ「日本の備蓄ぜんぶ」（bichikun.com/all）の材料。このページだけのデータはなく、`build.py` が石油・天然ガス・備蓄米・外貨準備・年金のCSVを読んで `public/all/index.html` を、`og.py` がシェア用画像を作る
 - `.github/workflows/all.yml` … 5つの数字のどれかが更新されたら、まとめのページを作り直す
+- `denki/` … 「電気、いま足りてる？」（bichikun.com/denki）の材料。`page.html` を `build.py` が `public/denki/index.html` に組み立てる。数字は入れず、開いたときに `/denki/now` から読む。シェア用画像は数字なしの1枚で、見た目を変えたときだけ `og.py` で作る
+- `functions/denki/now.js` … `/denki/now` の中身。Cloudflare Pages Functions で動き、電力広域的運営推進機関の「広域予備率Web公表システム」のCSVを読んで、10分使いまわす。30分ごとにサイトを作り直すと無料枠（月500回）をこえるので、この形にした
+- `.github/workflows/denki.yml` … 電気の数字の見張り。1日1回 `/denki/now` を見て、止まっているときだけ失敗する
 - `.github/workflows/watch.yml` … 毎日の見張り。更新が止まったときだけ失敗する
 
 出典：資源エネルギー庁「石油備蓄の状況（推計値の速報）」をもとに加工
