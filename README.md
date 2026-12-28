@@ -28,6 +28,7 @@
 - `denki/` … 「電気、いま足りてる？」（bichikun.com/denki）の材料。`page.html` を `build.py` が `public/denki/index.html` に組み立てる。数字は入れず、開いたときに `/denki/now` から読む。シェア用画像は数字なしの1枚で、見た目を変えたときだけ `og.py` で作る
 - `functions/denki/now.js` … `/denki/now` の中身。Cloudflare Pages Functions で動き、電力広域的運営推進機関の「広域予備率Web公表システム」のCSVを読んで、10分使いまわす。30分ごとにサイトを作り直すと無料枠（月500回）をこえるので、この形にした
 - `.github/workflows/denki.yml` … 電気の数字の見張り。1日1回 `/denki/now` を見て、止まっているときだけ失敗する
+- `.github/push.sh` … 自動更新のコミットを送る共通の処理。ほかの自動更新と重なって断られたら、取りこみ直して送り直す
 - `.github/workflows/watch.yml` … 毎日の見張り。更新が止まったときだけ失敗する
 
 出典：資源エネルギー庁「石油備蓄の状況（推計値の速報）」をもとに加工

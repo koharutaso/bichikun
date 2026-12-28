@@ -29,5 +29,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "世界の外貨準備の数字を更新"
-          git pull -q --rebase origin "$GITHUB_REF_NAME"
-          git push
+          bash .github/push.sh "$GITHUB_REF_NAME"
