@@ -31,5 +31,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "年金の積立金の数字を更新"
-          git pull -q --rebase origin main
-          git push
+          bash .github/push.sh
