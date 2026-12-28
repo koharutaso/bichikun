@@ -25,7 +25,7 @@ span = f"{mon.month}月{mon.day}日〜{f'{end.month}月' if end.month != mon.mon
 pct = round((now / usual - 1) * 100)
 oil = R(PUB / "data.csv").split("\n")[-1].split(",")
 row = lambda s: f"<tr><td>{s['n']}</td><td>{s['t'][-1]:,}<small>隻</small></td><td>{s['k'][-1]:,}<small>隻</small></td><td>{s['t'][-2]:,}<small>隻</small></td><td>{round(s['a'][0]):,}<small>隻</small></td></tr>"
-desc = f"ホルムズ海峡を通った船は1週間で{now}隻（{end.year}年{span}）。ホルムズ、マラッカ、スエズなど世界の12か所の通行量を、週ごとの棒グラフでならべて見られる非公式サイト。"
+desc = f"ホルムズ海峡を通った船は1週間で{now}隻（{end.year}年{span}）。ホルムズ、マラッカ、スエズなど世界の12か所の通行量を、週ごとの棒グラフでならべて見られるサイト。"
 out = R(HERE / "page.html")
 for k, (n, v) in {"/*BASE*/": (1, R(HERE / "base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.kaikyo(usual)), "/*DATA*/": (1, json.dumps(data, ensure_ascii=False, separators=(",", ":"))), "/*MAP*/": (1, R(HERE / "map.json")), "/*WEEKS*/": (1, json.dumps(W[-52:], separators=(",", ":"))),
                   "/*DESC*/": (2, desc), "/*VER*/": (1, str(end)), "/*ASOF*/": (1, f"{end.year}年{span}<wbr>の1週間"), "/*WHEN*/": (1, f"{end.year}年{span}"), "/*BIG*/": (1, f"{now:,}"),

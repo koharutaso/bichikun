@@ -14,7 +14,7 @@ assert y == py + 1 and sum(v for _, v in now["lots"]) == n, "最新の在庫と�
 assert all(sum(v for _, v in p["lots"]) == p["gov"] for p in now["plan"]), "計画の内訳が合わない"
 days = int(n / now["demand"] * 365 + .5)
 d = n - prev
-desc = f"国の備蓄米は{n}万トン、日本人が食べる量の約{days}日分（{y}年6月末）。1995年からの推移、へった理由、目安の{now['target']}万トンに戻すまでの計画がわかる非公式ページ。"
+desc = f"国の備蓄米は{n}万トン、日本人が食べる量の約{days}日分（{y}年6月末）。1995年からの推移、へった理由、目安の{now['target']}万トンに戻すまでの計画がわかるページ。"
 out = R("page.html")
 for k, (c, v) in {"/*BASE*/": (1, R("base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.kome(n, now["target"])), "/*STOCK*/": (1, json.dumps(stock)), "/*NOW*/": (1, json.dumps(now, ensure_ascii=False)),
                   "/*DESC*/": (2, desc), "/*VER*/": (1, f"{y}-{n}"), "/*ASOF*/": (1, f"{y}年6月末の数字"), "/*DAYS*/": (1, str(days)),

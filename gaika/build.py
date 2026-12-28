@@ -25,7 +25,7 @@ diff = total - int(res[-2][1])
 asof = f"{int(last[:4])}年{int(last[5:])}月末"
 amt = f"{cho(oku(total))}億ドル（約{int(yen / 1e6 + .5)}兆円）"
 move = f"前の月より{oku(abs(diff)):,}億ドル{'ふえた' if diff > 0 else 'へった'}"
-desc = f"日本の外貨準備は{amt}、輸入の約{months}か月分（{asof}、{move}）。2000年からの推移、証券・預金・金の内訳、円買い介入のあった月をグラフで見られる非公式サイト。"
+desc = f"日本の外貨準備は{amt}、輸入の約{months}か月分（{asof}、{move}）。2000年からの推移、証券・預金・金の内訳、円買い介入のあった月をグラフで見られるサイト。"
 
 # TIMES は、1953年末の外貨保有額 9億7,700万ドル（1954年の経済白書）の何倍か。100の位で切り捨て
 out = R("page.html")

@@ -109,7 +109,7 @@ how = "".join(f'<div class="t {CL.get(a, a)}">{kid(a, 1)}<h3>{b}</h3><p>{c}</p><
 until = o[-1][0] + dt.timedelta(o[-1][1])
 
 page = (H / "page.html").read_text()
-desc = f"石油は{o[-1][1]}日分、天然ガスは約{days_g}日分、国の備蓄米は約{days_k}日分。外貨準備と年金の積立金もあわせて、日本の「あとどれくらい？」を1画面のグラフで見られる非公式サイト。"
+desc = f"石油は{o[-1][1]}日分、天然ガスは約{days_g}日分、国の備蓄米は約{days_k}日分。外貨準備と年金の積立金もあわせて、日本の「あとどれくらい？」を1画面のグラフで見られるサイト。"
 ver = hashlib.sha256(repr([t[4:] for t in T]).encode()).hexdigest()[:8]      # 数字が変わると画像のURLも変わる
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": "https://bichikun.com/all/", "url": "https://bichikun.com/all/", "name": "日本の備蓄ぜんぶ、あとどれくらい？", "description": desc, "inLanguage": "ja",

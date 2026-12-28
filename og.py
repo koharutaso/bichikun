@@ -76,7 +76,7 @@ def main(need_fonts=True):
         b.close()
     c = t - int(rows[-2][1])
     move = f"前の日より{abs(c)}日{'ふえた' if c > 0 else 'へった'}" if c else "前の日から変わらず"
-    desc = f"日本の石油備蓄は{t}日分（{y}年{m}月{dd}日時点の速報、{move}）。国家{n}日・民間{pr}日・産油国共同{jo}日の内訳と推移を、毎日の速報からグラフで見られる非公式サイト。"
+    desc = f"日本の石油備蓄は{t}日分（{y}年{m}月{dd}日時点の速報、{move}）。国家{n}日・民間{pr}日・産油国共同{jo}日の内訳と推移を、毎日の速報からグラフで見られるサイト。"
     f = PUB / "index.html"
     f.write_text(re.sub(r"og\.png\?v=[^\"]*", "og.png?v=" + day, bake(f.read_text(), baked, desc)))
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
