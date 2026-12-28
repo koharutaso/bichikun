@@ -21,7 +21,7 @@ days = int(now / (YEAR_USE / 365) + .5)
 end = d + dt.timedelta(days)
 jp = lambda q: f"{q.year}年{q.month}月{q.day}日"
 diff = now - prev
-desc = f"日本の発電用の天然ガス（LNG）の在庫は{now}万トン、ふだんの使い方で約{days}日分の目安（{jp(d)}時点、前の週より{abs(diff)}万トン{'ふえた' if diff > 0 else 'へった'}）。石油の備蓄との比べや、2024年からの推移が見られる非公式サイト。"
+desc = f"日本の発電用の天然ガス（LNG）の在庫は{now}万トン、ふだんの使い方で約{days}日分の目安（{jp(d)}時点、前の週より{abs(diff)}万トン{'ふえた' if diff > 0 else 'へった'}）。石油の備蓄との比べや、2024年からの推移が見られるサイト。"
 out = R(HERE / "page.html")
 for k, (n, v) in {"/*BASE*/": (1, R(HERE / "base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.gas(now, day[:7], dict(A))), "/*WEEK*/": (1, json.dumps(W)), "/*MONTHS*/": (1, json.dumps(M)), "/*AVG*/": (1, json.dumps(A)),
                   "/*OIL*/": (1, json.dumps([oil[0], int(oil[1])])), "/*USE*/": (1, str(YEAR_USE)), "/*DESC*/": (2, desc), "/*VER*/": (1, day),

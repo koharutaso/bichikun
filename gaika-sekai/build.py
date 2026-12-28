@@ -59,7 +59,7 @@ table = "".join(f'<tr{" class=jp" if c == "JPN" else ""}><td>{i}</td><td>{n}{old
 top = f"<span>いちばん多いのは{order[0][1]}で、約{usd(order[0][2])}。</span><span>日本は{order.index(jp) + 1}番目で、約{usd(jp[2])}</span><span>（{year}年末）。</span>"
 ym = f"{int(last[0][:4])}年{int(last[0][5:])}月"
 new = f"{ym}末は{cho(int(last[1]))}で、{year}年末の{cho(jp[2])}から" + ("へっています。" if int(last[1]) < jp[2] else "ふえています。")
-desc = f"世界地図の国を選ぶと、その国の外貨準備が札束と金の延べ棒の山で出る。{len(rows)}の国と地域を、金額と「輸入の何か月分か」の国別ランキングで見くらべられる非公式サイト。"
+desc = f"世界地図の国を選ぶと、その国の外貨準備が札束と金の延べ棒の山で出る。{len(rows)}の国と地域を、金額と「輸入の何か月分か」の国別ランキングで見くらべられるサイト。"
 
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 out = R(HERE / "page.html")

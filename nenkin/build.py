@@ -14,7 +14,7 @@ pay = int(re.search(r"PAY=(\d+)", page)[1])
 
 # JavaScriptを動かさない検索ロボットなどにも見えるように、おもな数字はHTMLにも書いておく
 cho, oku, years = str(v // 10000), f"{v % 10000:,}億円", f"{v / pay:.1f}"
-desc = f"年金の積立金は{cho}兆{oku}、いま払っている年金の約{years}年分（{y}年{m}月末）。毎年の運用のプラスとマイナス、国内・外国の債券と株式の内訳、2001年度からの推移をグラフで見られる非公式サイト。"
+desc = f"年金の積立金は{cho}兆{oku}、いま払っている年金の約{years}年分（{y}年{m}月末）。毎年の運用のプラスとマイナス、国内・外国の債券と株式の内訳、2001年度からの推移をグラフで見られるサイト。"
 for k, (n, s) in {"/*BASE*/": (1, R("base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.nenkin(gain)), "/*YEARS*/": (1, body("years.csv")), "/*QUARTERS*/": (1, body("quarters.csv")), "/*DESC*/": (2, desc),
                   "/*VER*/": (1, q[0]), "/*ASOF*/": (1, f"{y}年{m}月末の数字"), "/*CHO*/": (1, cho), "/*OKU*/": (1, oku),
                   "/*DIFF*/": (1, f"{'▼' if gain < 0 else '▲'}{abs(gain) / 1e4:.1f}兆円"), "/*SPAN*/": (1, f"{m - 2}月から{m}月")}.items():

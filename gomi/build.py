@@ -14,7 +14,7 @@ area = body("area.csv").split("\n")[-1].split(",")
 # JavaScriptを動かさない検索ロボットなどにも見えるように、おもな数字はHTMLにも書いておく
 lead = f"このままなら{int(year + 1.25 + float(years))}年ごろ。残りは{int(rest / 10 + .5):,}万m³。"
 sun = f"1年前より<b>{abs(diff)}</b>{'年ちぢんだ' if diff < 0 else '年のびた'}" if diff else "1年前と<b>同じ</b>年数"
-desc = f"日本のごみの埋立地（最終処分場）の残余年数は{years}年（{year}年度末）。{lead}10年の推移と、都道府県ごとの残りを絵で見られる非公式サイト。"
+desc = f"日本のごみの埋立地（最終処分場）の残余年数は{years}年（{year}年度末）。{lead}10年の推移と、都道府県ごとの残りを絵で見られるサイト。"
 out = R("page.html")
 for k, (n, v) in {"/*BASE*/": (1, R("base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.gomi(float(years))), "/*DATA*/": (1, body("data.csv")), "/*PREF*/": (1, body("pref.csv")), "/*MISC*/": (1, body("misc.csv")),
                   "/*AREA*/": (1, ",".join(area)), "/*DESC*/": (2, desc), "/*YEARS*/": (1, years), "/*LEAD*/": (1, lead), "/*SUN*/": (1, sun), "/*Y*/": (2, str(year)),
