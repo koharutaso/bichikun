@@ -96,8 +96,7 @@ select{font:900 18px "Zen Maru Gothic",sans-serif;color:inherit;min-height:48px;
 
 <footer class="band"><div class="in"><p>数字の出典は環境省ホームページの<a href="/*PRESS*/">「一般廃棄物の排出及び処理状況等（令和/*PR*/年度）」</a>、<a href="https://www.env.go.jp/recycle/waste_tech/ippan/r/*R*//data/disposal.pdf">「日本の廃棄物処理（令和/*R*/年度版）」</a>、<a href="https://www.env.go.jp/press/press_03483.html">「産業廃棄物処理施設の設置状況等（令和5年度実績）」</a>（<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0">公共データ利用規約 第1.0版</a>）。これらを加工して作成しています。</p>
 <p>あと何年は、環境省と同じ「残りの容量 ÷（1年に埋めた重さ ÷ 0.8163）」という式。0.8163は、埋めたごみ1m³あたりの重さ（トン）です。年度末（3月31日）の時点の数字で、災害で出たごみは入っていません。発表は年1回です。</p>
-<p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p>
-<p>個人が作った非公式ページです。政府とは関係ありません。</p></div></footer>
+<p>どれくらい見られているかを知るために、Google アナリティクスを使っています。Cookieを使って閲覧の情報（見たページ、おおよその地域、端末の種類など）がGoogleに送られますが、名前などはわかりません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleでの使われ方</a>を見たり、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を止めたり</a>できます。</p></div></footer>
 <script>{
 // 年度, 処分場数, 全体容量, 残余容量（千m3）, 最終処分量（千トン）, 残余年数
 const D=`/*DATA*/`.trim().split('\n').map(l=>{const[y,n,all,rest,put,yrs]=l.split(',').map(Number);return{y,n,all,rest,put,yrs}});
