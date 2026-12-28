@@ -219,8 +219,13 @@ return`<div class="card" style="--c:${C[k]}"><h3><i></i>${L[k]}</h3><div class="
 const dn=df('national',F),dp=df('private',F);$('story').innerHTML=dn<0&&dp>0?`春から<wbr>国の備蓄は<wbr>${-dn}日分へり、<wbr>民間は<wbr>${dp}日分ふえた`:'春からの<wbr>備蓄の動き';
 const mx=D.reduce((a,q)=>q.total>a.total?q:a),mn=D.reduce((a,q)=>q.total<a.total?q:a);
 $('rec').innerHTML=[['いちばん多かった日',mx],['いちばん少なかった日',mn]].map(([a,q])=>`<div><h3>${a}</h3><div class="num">${q.total}日分</div><p>${q.d.getFullYear()}年${md(q.d)}時点</p></div>`).join('')+`<p>${md(F.d)}時点から数えた記録。</p>`;
-rows();draw();new ResizeObserver(draw).observe($('chart'));document.documentElement.dataset.ready=1}
-fetch('data.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{D=t.trim().split(/\r?\n/).slice(1).map(l=>{const c=l.split(',');return{d:dt(c[0]),total:+c[1],national:+c[2],private:+c[3],joint:+c[4]}});show()}).catch(()=>{$('asof').textContent='データを読み込めませんでした。再読み込みしてみてね。'});
+rows();draw();document.documentElement.dataset.ready=1}
+new ResizeObserver(draw).observe($('chart'));
+// no-cache：ブラウザに残った数字を使う前に、新しいものがないか毎回たしかめる（変わっていなければ中身は送られてこない）
+let was;const load=()=>fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(t===was)return;D=t.trim().split(/\r?\n/).slice(1).map(l=>{const c=l.split(',');return{d:dt(c[0]),total:+c[1],national:+c[2],private:+c[3],joint:+c[4]}});show();was=t}).catch(()=>{if(!was)$('asof').textContent='データを読み込めませんでした。再読み込みしてみてね。'});
+load();
+// 開きっぱなしのタブに戻ったときも、数字を新しくする
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});addEventListener('pageshow',e=>{if(e.persisted)load()});
 }</script>
 <script>{
 // タンクローリー：見える位置に来たら1回だけ走ってきて止まる

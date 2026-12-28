@@ -180,7 +180,7 @@ const talk=k=>$('talk').textContent=k==='gas'?`天然ガス：前の週から${m
 scene();talk('gas');addEventListener('resize',()=>scene());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)talk(b.dataset.k)});
 // 本番では、石油の日数を1作目の最新の数字に合わせる
-if(/^(www\.)?bichikun\.com$/.test(location.hostname))fetch('/data.csv').then(r=>r.ok?r.text():'').then(t=>{const v=t.trim().split('\n').at(-1).split(',');if(/^\d{4}-\d\d-\d\d$/.test(v[0])&&+v[1]>0){OIL=[v[0],+v[1]];scene(true)}}).catch(()=>{});
+if(/^(www\.)?bichikun\.com$/.test(location.hostname))fetch('/data.csv',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const v=t.trim().split('\n').at(-1).split(',');if(/^\d{4}-\d\d-\d\d$/.test(v[0])&&+v[1]>0){OIL=[v[0],+v[1]];scene(true)}}).catch(()=>{});
 // いま・過去5年平均・去年のタンク
 const ref=[['いま',N[1],md(N[0]),1]];ref.push([`過去5年の平均`,av[1],`${mo}月末`]);if(ly)ref.push(['去年',ly[1],`${mo}月末`]);
 {const d=N[1]-av[1];$('th').innerHTML=`${mo}月末の<wbr>ふだんの<wbr>量${Math.abs(d)<=av[1]*.03?'と、<wbr>ほぼ同じ':d>0?`より、<wbr>${d}万トン<wbr>多い`:`より、<wbr>${-d}万トン<wbr>少ない`}`}
