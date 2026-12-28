@@ -216,7 +216,7 @@ out=e=>{const c=e.target.closest?.('.card');if(!c||c.contains(e.relatedTarget)&&
 for(const n of['pointermove','pointerdown'])$('board').addEventListener(n,pick);$('board').addEventListener('pointerout',e=>{if(e.pointerType==='mouse')out(e)});
 for(const id of['kind','term'])$(id).onclick=e=>{const q=e.target.closest('button');if(!q)return;id==='kind'?kind=q.dataset.v:term=+q.dataset.v;for(const o of $(id).children)o.setAttribute('aria-pressed',o===q);draw()};
 // 本番では、石油の日数を1作目の最新の数字に合わせる
-if(/^(www\.)?bichikun\.com$/.test(location.hostname))fetch('/data.csv').then(r=>r.ok?r.text():'').then(t=>{const v=t.trim().split('\n').at(-1).split(',');if(+v[1]>0)$('oil').textContent=v[1]}).catch(()=>{});
+if(/^(www\.)?bichikun\.com$/.test(location.hostname))fetch('/data.csv',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const v=t.trim().split('\n').at(-1).split(',');if(+v[1]>0)$('oil').textContent=v[1]}).catch(()=>{});
 // 数字が変わるとURLも変わるので、Xに古い画像が残らない
 $('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`ホルムズ海峡を通った船は、1週間で${f(now)}隻🚢\n2025年の平均は${f(us)}隻だよ（${wk(W.at(-1)).replace(/^\d+年/,'')}）\n#海峡通行量\n`,url:`https://bichikun.com/kaikyo/?v=${W.at(-1).replaceAll('-','')}`});
 }</script>

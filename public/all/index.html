@@ -162,8 +162,9 @@ td{line-height:1.45;word-break:keep-all}td small{font-size:.8em;font-weight:500}
 const $=i=>document.getElementById(i),[G,K,F,N]=[24, 17, 17, "5.3"];
 const share=(oil,day)=>$('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`日本の備蓄、あとどれくらい？\n🛢石油 ${oil}日分\n🔥天然ガス 約${G}日分\n🍙国の備蓄米 約${K}日分\n#日本の備蓄\n`,url:`https://bichikun.com/all/?v=${day}`});
 share($('big').textContent,'20261225');
-// 本番では、石油の数字を開いたときに最新へ合わせる
-if(/^(www\.)?bichikun\.com$/.test(location.hostname))fetch('/data.csv').then(r=>r.ok?r.text():'').then(t=>{const L=t.trim().split('\n').slice(-2).map(l=>l.split(',')),[P,Q]=L;if(!Q||!/^\d{4}-\d\d-\d\d$/.test(Q[0])||!(+Q[1]>0))return;const d=Q[1]-P[1],u=new Date(Q[0]+'T00:00');$('big').textContent=+Q[1];$('asof').textContent=`${u.getFullYear()}年${u.getMonth()+1}月${u.getDate()}日`;$('diff').innerHTML=d?`<span class="mv"><i>${d>0?'▲':'▼'}</i>${Math.abs(d)}日</span>`:'<span class="mv">±0日</span>';u.setDate(u.getDate()+ +Q[1]);document.querySelector('.ans').innerHTML=`石油は、計算上<wbr>${u.getFullYear()}年${u.getMonth()+1}月ごろまで。`;share(+Q[1],Q[0].replaceAll('-',''))}).catch(()=>{});
+// 本番では、石油の数字を、開いたときとタブに戻ったときに最新へ合わせる
+const oil=()=>fetch('/data.csv',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const L=t.trim().split('\n').slice(-2).map(l=>l.split(',')),[P,Q]=L;if(!Q||!/^\d{4}-\d\d-\d\d$/.test(Q[0])||!(+Q[1]>0))return;const d=Q[1]-P[1],u=new Date(Q[0]+'T00:00');$('big').textContent=+Q[1];$('asof').textContent=`${u.getFullYear()}年${u.getMonth()+1}月${u.getDate()}日`;$('diff').innerHTML=d?`<span class="mv"><i>${d>0?'▲':'▼'}</i>${Math.abs(d)}日</span>`:'<span class="mv">±0日</span>';u.setDate(u.getDate()+ +Q[1]);document.querySelector('.ans').innerHTML=`石油は、計算上<wbr>${u.getFullYear()}年${u.getMonth()+1}月ごろまで。`;share(+Q[1],Q[0].replaceAll('-',''))}).catch(()=>{});
+if(/^(www\.)?bichikun\.com$/.test(location.hostname)){oil();document.addEventListener('visibilitychange',()=>{if(!document.hidden)oil()});addEventListener('pageshow',e=>{if(e.persisted)oil()})}
 }</script>
 <script>{
 // アクセス計測（GA4）。本番の bichikun.com だけで動かし、広告向けの機能は使わない
