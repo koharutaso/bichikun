@@ -1,0 +1,21 @@
+name: tmp
+on: {push: {branches: [claude/project-thread-lvyw38]}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq poppler-utils poppler-data >/dev/null
+      - run: |
+          cd gaika && python3 - <<'P'
+          import update as u, concurrent.futures as c
+          M=[(2025,m) for m in range(1,13)]+[(2026,m) for m in range(1,13)]
+          with c.ThreadPoolExecutor(3) as x: R=list(x.map(lambda q:u.month_end_rate(*q),M))
+          for q,r in zip(M,R): print("RATE",q,r)
+          P
+      - run: |
+          echo "SCHED $(GITHUB_EVENT_NAME=schedule python3 gaika/update.py)"
+          sed -i '/2026-11/d' gaika/rates.csv
+          echo "FULL $(python3 gaika/update.py)"; cat gaika/rates.csv; git diff --stat
+          sed -i '$d' gaika/data.csv; echo "MISSED $(GITHUB_EVENT_NAME=schedule python3 gaika/update.py)"; git diff --stat
