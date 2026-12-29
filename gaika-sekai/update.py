@@ -1,4 +1,6 @@
-"""世界銀行のAPIから国別の外貨準備を取り、reserves.csv を作り直す。おかしな点があれば何も書かずに失敗で終わる。毎日動かしてよい。
+"""世界銀行のAPIから国別の外貨準備を取り、reserves.csv を作り直す。おかしな点があれば何も書かずに失敗で終わる。
+  update.py          いつでも取り直す
+  update.py yearly   前の年末の数字がもう入っていれば、何もしない（年1回の自動更新用）
 列: total=金を含む総額（百万ドル）, nongold=うち金以外, year=その年末, months=輸入の何か月分, myear=その年
 データは CC BY 4.0。IMFのサイトは自動での一括取得を禁じているので、直接は使わない"""
 import csv, datetime as dt, json, sys, time, urllib.request
@@ -8,7 +10,7 @@ HERE = Path(__file__).parent
 CSV = HERE / "reserves.csv"
 API = "https://api.worldbank.org/v2/country/all/indicator/{}?format=json&mrnev=1&per_page=1000"
 CODE = {"XKX": "KOS", "PSE": "PSX", "SSD": "SDS", "ESH": "SAH"}     # 世界銀行と地図でコードが違う所
-STALE = 670     # 最新の年末からこの日数をすぎたら、更新が止まっている（つぎの年の数字は、ふつう翌年の秋までにそろう）
+READY = 11      # この月になれば、前の年末の数字が出そろっているはず
 
 class Problem(Exception):
     pass
@@ -47,8 +49,8 @@ def build(total, nongold, months):
 
 def check(year, rows, old, today, mof):
     by, was = {r["code"]: r for r in rows}, {r["code"]: r for r in old}
-    if (today - dt.date(year, 12, 31)).days > STALE:
-        raise Problem(f"いちばん新しい数字が{year}年末のまま。更新が止まっている")
+    if year < today.year - (1 if today.month >= READY else 2):
+        raise Problem(f"世界銀行の数字が、まだ{year}年末のまま")
     if miss := {"JPN", "USA", "CHN", "DEU", "GBR", "KOR"} - {c for c, r in by.items() if int(r["year"]) >= year - 1 and r["months"]}:
         raise Problem(f"大きな国の数字がない: {miss}")
     if len(gone := set(was) - set(by)) > 25 or len(rows) < 140:
@@ -63,12 +65,15 @@ def check(year, rows, old, today, mof):
     if m and abs(float(j["total"]) / m - 1) > .03:
         raise Problem(f"日本の数字が財務省と合わない: 世界銀行 {j['total']} 財務省 {m}")
 
-def main():
+def main(yearly):
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     with CSV.open() as f:
         old = list(csv.DictReader(f))
+    if yearly and max(int(r["year"]) for r in old) >= today.year - 1:
+        return print(f"{today.year - 1}年末の数字は、もう入っている")
     mof = {l.split(",")[0]: float(l.split(",")[1]) for l in (HERE.parent / "gaika" / "data.csv").read_text().strip().split("\n")[1:]}
     year, rows = build(*(fetch(i) for i in ("FI.RES.TOTL.CD", "FI.RES.XGLD.CD", "FI.RES.TOTL.MO")))
-    check(year, rows, old, dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date(), mof)
+    check(year, rows, old, today, mof)
     with CSV.open("w", newline="") as f:
         w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n")
         w.writeheader()
@@ -79,6 +84,6 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        main(sys.argv[1:] == ["yearly"])
     except Problem as e:
         sys.exit(f"::error::{e}")
