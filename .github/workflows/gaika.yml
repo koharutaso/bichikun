@@ -1,9 +1,10 @@
 name: 外貨準備の更新
-# 財務省(外貨準備・介入)と税関(輸入額・為替)の数字を毎日取り直し、変わったときだけページを作り直す
+# 財務省(外貨準備・介入)と税関(輸入額・為替)の数字を毎月8日に取り、ページを作り直す
+# 公表が8日より遅い月（連休のある5月・1月など）だけ、13日にもう一度取る
 # 数字がおかしい・取れない・古いときは失敗し、GitHubからメールが届く
 on:
   schedule:
-    - cron: "37 1 * * *"   # 日本時間 10:37
+    - cron: "37 1 8,13 * *"   # 日本時間 8日と13日の 10:37
   push:
     branches: [main]
     paths: [gaika/**, .github/workflows/gaika.yml]
@@ -17,6 +18,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq poppler-utils poppler-data
       - run: python3 gaika/update.py
       - run: python3 gaika/build.py
       - run: |
