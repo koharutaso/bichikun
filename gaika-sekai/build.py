@@ -50,22 +50,18 @@ old = lambda y: "" if y == year else f"<small>（{y}年）</small>"
 
 last = R(ROOT / "gaika" / "data.csv").split("\n")[-1].split(",")
 rate = dict(l.split(",") for l in R(ROOT / "gaika" / "rates.csv").split("\n")[1:])[last[0]]
-def cho(musd):
-    a, b = divmod(int(musd / 100 + .5), 10000)
-    return (f"{a}兆" if a else "") + f"{b:,}億ドル"
 order = sorted(rows, key=lambda r: -r[2])
 table = "".join(f'<tr{" class=jp" if c == "JPN" else ""}><td>{i}</td><td>{n}{old(y)}</td><td>{usd(t)}<small>約{yen(t)}</small></td><td>{mon(d) + "か月分" + old(dy) if d else "数字なし"}</td></tr>'
                 for i, (c, n, t, _, y, d, dy) in enumerate(order, 1))
 top = f"<span>いちばん多いのは{order[0][1]}で、約{usd(order[0][2])}。</span><span>日本は{order.index(jp) + 1}番目で、約{usd(jp[2])}</span><span>（{year}年末）。</span>"
 ym = f"{int(last[0][:4])}年{int(last[0][5:])}月"
-new = f"{ym}末は{cho(int(last[1]))}で、{year}年末の{cho(jp[2])}から" + ("へっています。" if int(last[1]) < jp[2] else "ふえています。")
 desc = f"世界地図の国を選ぶと、その国の外貨準備が札束と金の延べ棒の山で出る。{len(rows)}の国と地域を、金額と「輸入の何か月分か」の国別ランキングで見くらべられるサイト。"
 
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 out = R(HERE / "page.html")
 for k, (n, v) in {"/*TOP*/": (1, top), "/*ROWS*/": (1, table), "/*N*/": (2, str(len(rows))), "/*TITLE*/": (2, "世界の外貨準備高ランキングと地図｜どの国にどれだけ？"), "/*DESC*/": (2, desc), "/*BASE*/": (1, R(HERE / "base.css") + hitokoto.CSS), "/*ANS*/": (1, hitokoto.sekai(order.index(jp) + 1, jp[5])), "/*DATA*/": (1, dump(rows)),
                   "/*MAP*/": (1, dump(m)), "/*DOTS*/": (1, dump(dots)), "/*FLAGS*/": (1, R(HERE / "flags.json")), "/*RATEN*/": (1, rate), "/*YEARN*/": (1, str(year)), "/*VER*/": (1, f"{year}-{jp[2]:.0f}"),
-                  "/*YEAR*/": (2, str(year)), "/*OLD*/": (1, str(year - KEEP)), "/*RATE*/": (1, rate), "/*RATEM*/": (1, ym), "/*JPNEW*/": (1, new)}.items():
+                  "/*YEAR*/": (2, str(year)), "/*OLD*/": (1, str(year - KEEP)), "/*RATE*/": (1, rate), "/*RATEM*/": (1, ym)}.items():
     assert out.count(k) == n, (k, out.count(k))
     out = out.replace(k, v)
 if len(sys.argv) > 1:
@@ -75,4 +71,4 @@ else:
     path = ROOT / "public" / "gaika-sekai" / "index.html"
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(out + "\n")
-print(len(rows), "の国と地域", len(out) // 1000, "KB", new)
+print(len(rows), "の国と地域", len(out) // 1000, "KB")
