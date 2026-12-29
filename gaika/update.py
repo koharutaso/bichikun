@@ -1,10 +1,11 @@
 """財務省と税関のCSVから「外貨準備、あとどれくらい？」の数字を作る。
-おかしな点があれば何も書かずに失敗で終わる。毎日動かしてよい。
+おかしな点があれば何も書かずに失敗で終わる。pdftotext（poppler）を使う。
+外貨準備の公表はふだん翌月5〜8日、連休などで遅い月でも12日まで。8日に取り、まだの月だけ13日にもう一度取る。
   data.csv         外貨準備（月末、百万ドル）
   intervention.csv 円買い介入（月ごと、億円）
   imports.csv      輸入額（月ごと、百万円）
-  rates.csv        月末をふくむ週に税関が公示する1ドルの円。最新の週しかCSVがないので、毎回ためていく"""
-import calendar, csv, datetime as dt, io, re, sys, time, urllib.request
+  rates.csv        月末をふくむ週に税関が公示する1ドルの円。その週のPDFから読んで、ためていく"""
+import calendar, csv, datetime as dt, io, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 B = "https://www.mof.go.jp/policy/international_policy/reference/"
 RES = B + "official_reserve_assets/historical.csv"
@@ -17,20 +18,22 @@ MON = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct N
 class Problem(Exception):
     pass
 
-def text(url):
+def raw(url):
     for i in range(3):      # 一時的な不調なら、少し待ってやり直す
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
-                raw = r.read()
-            break
+                return r.read()
         except OSError as e:
             if i == 2:
                 raise Problem(f"{url} を読めない: {e}")
             time.sleep(30)
+
+def text(url):
+    b = raw(url)
     try:
-        return raw.decode("utf-8-sig")
+        return b.decode("utf-8-sig")
     except UnicodeDecodeError:
-        return raw.decode("cp932", "replace")
+        return b.decode("cp932", "replace")
 
 def get(url):
     return list(csv.reader(io.StringIO(text(url))))
@@ -103,44 +106,46 @@ def imports(rows):
         raise Problem("輸入額の桁がおかしい")
     return {q: out[q] for q in k}
 
-def month_end_rate():
-    """最新の公示が月末をふくむ週なら、その月と相場を返す"""
-    f = sorted(set(re.findall(r"csv/(\d{6})-(\d{6})\.csv", text(RATE + "index.htm"))))
-    if not f:
-        raise Problem("為替のCSVが見つからない")
-    day = lambda s: dt.datetime.strptime(s, "%y%m%d").date()
-    a, b = map(day, f[-1])
-    usd = [r for r in get(f"{RATE}csv/{f[-1][0]}-{f[-1][1]}.csv") if len(r) > 4 and r[3].strip() == "USD"]
-    if len(usd) != 1 or not 50 < num(usd[0][4]) < 400 or (b - a).days != 6:
-        raise Problem("為替の行が読めない")
-    end = a.replace(day=calendar.monthrange(a.year, a.month)[1])
-    return ({(a.year, a.month): num(usd[0][4])} if a <= end <= b else {}), f"{a}〜{b} {usd[0][4]}円"
+def month_end_rate(y, m):
+    """その月の末日をふくむ週の公示(PDF)から、1ドルの円を読む"""
+    end = f"{y}{m:02}{calendar.monthrange(y, m)[1]}"
+    pdf = [u for u, a, b in re.findall(r'href="([^"]*kouji-rate(\d{8})-(\d{8})[^"]*\.pdf)"', text(RATE + "index.htm")) if a <= end <= b]
+    if not pdf:
+        raise Problem(f"{y}-{m:02} 月末の為替のPDFが見つからない")
+    t = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw(urllib.parse.urljoin(RATE + "index.htm", pdf[-1])), capture_output=True, check=True).stdout.decode()
+    usd = {float(v) for v in re.findall(r"\bUSD\b\D*(\d+\.\d+)", t)}
+    if len(usd) != 1 or not 50 < min(usd) < 400:
+        raise Problem(f"{y}-{m:02} 月末の為替が読めない: {usd}")
+    return usd.pop()
 
 def main(here):
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
+    prev = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
+    have = (here / "data.csv").read_text().strip().split("\n")[-1][:7]
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and have == f"{prev[0]}-{prev[1]:02}":
+        return print(f"{have} はもう取れている")
     p = here / "rates.csv"
     rates = {}
     if p.exists():
         for r in list(csv.reader(p.open()))[1:]:
             rates[tuple(map(int, r[0].split("-")))] = float(r[1])
-    new, note = month_end_rate()
-    rates.update(new)
     res, fx, imp = reserves(get(RES)), yen_buying(get(FXI)), imports(get(IMP))
     last = max(res)
-    if (today - dt.date(*last, 1)).days > 80:      # 公表は翌月の上旬。これより古ければ止まっている
+    late = (prev[0] * 12 + prev[1]) - (last[0] * 12 + last[1])
+    if late > (today.day < 13):
         raise Problem(f"外貨準備が {last} のまま。公表か取得が止まっている")
     gap = (last[0] * 12 + last[1]) - (max(imp)[0] * 12 + max(imp)[1])
     if gap > 2:
         raise Problem(f"輸入額が {max(imp)} のまま")
     if last not in rates:
-        raise Problem(f"{last} 月末の為替がない")
+        rates[last] = month_end_rate(*last)
     for name, head, d in [("data", "month,total,securities,deposits,gold", res), ("intervention", "month,oku_yen", fx),
                           ("imports", "month,million_yen", imp), ("rates", "month,yen_per_dollar", rates)]:
         rows = (f"{y}-{m:02}," + (",".join(map(str, v)) if isinstance(v, tuple) else str(v)) for (y, m), v in sorted(d.items()))
         (here / f"{name}.csv").write_text(head + "\n" + "\n".join(rows) + "\n")
     use = [v for k, v in sorted(imp.items()) if k <= last][-12:]
     yen = res[last][0] * rates[last]
-    print(f"外貨準備 {last} {res[last][0]} / 介入 {len(fx)}か月 最新{max(fx)} / 輸入 最新{max(imp)} {imp[max(imp)]} / 為替 {note} / 輸入の{yen / (sum(use) / 12):.2f}か月分")
+    print(f"外貨準備 {last} {res[last][0]} / 介入 {len(fx)}か月 最新{max(fx)} / 輸入 最新{max(imp)} {imp[max(imp)]} / 為替 {rates[last]}円 / 輸入の{yen / (sum(use) / 12):.2f}か月分")
 
 if __name__ == "__main__":
     try:
