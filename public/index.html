@@ -41,6 +41,7 @@ button{font:700 16px "Zen Maru Gothic",sans-serif;color:inherit;cursor:pointer}
 .brand{font:900 clamp(19px,2.4vw,28px)/1.2 "Zen Maru Gothic",sans-serif}
 .brand small{font-weight:700;font-size:clamp(14px,1.6vw,18px);margin-left:14px}
 .soku{display:inline-block;background:var(--p);color:#fff;font-weight:900;line-height:1;padding:.35em .7em;border-radius:99px;margin-right:.5em}
+.rest{display:inline-block;background:#fff;color:#3b1238;font-weight:900;line-height:1.3;padding:.3em .8em;border-radius:99px;margin-left:.7em}
 h1{font-size:clamp(28px,4.4vw,50px);margin-top:clamp(18px,2.6vw,30px)}
 h1 b{font-weight:400;font-size:clamp(104px,25vw,300px);line-height:1;letter-spacing:-.04em;margin:0 .09em 0 -.03em}
 h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-height:1}
@@ -63,7 +64,7 @@ h1 span{display:block;white-space:nowrap;font-size:clamp(28px,6vw,74px);line-hei
 h1 i{font-style:normal}
 .ans{position:relative;width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto 0 0;padding:6px 16px;border-radius:20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:900;font-size:clamp(17px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;z-index:2}
 .ans::before{content:"";position:absolute;left:26px;top:-10px;width:14px;height:14px;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px;transform:rotate(45deg)}
-@media(max-width:599px){.brand small{display:block;margin:2px 0 0}h1{margin-top:12px;font-size:min(28px,7.4vw)}}
+@media(max-width:599px){.rest{display:table;margin:6px 0 0}.brand small{display:block;margin:2px 0 0}h1{margin-top:12px;font-size:min(28px,7.4vw)}}
 @media(max-width:479px){h1 i{display:block}}
 </style>
 <header class="hero"><div class="poster">
@@ -202,9 +203,39 @@ const hide=()=>{$('tip').style.visibility='hidden';$('cur')?.setAttribute('visib
 $('chart').addEventListener('pointermove',hover);$('chart').addEventListener('pointerdown',hover);$('chart').addEventListener('pointerleave',hide);
 $('range').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;days=+q.dataset.d;for(const o of $('range').children)o.setAttribute('aria-pressed',o===q);draw()});
 $('more').addEventListener('click',()=>{all=!all;$('more').textContent=all?'たたむ':'全部の日を見る';rows()});
+// 祝日や年末年始で国の発表が止まっている間は「遅れています」のかわりに、その時期に合うことばを出す
+// 日にちは日本時間の通し番号で数える。祝日は計算で出すので、毎年の手直しはいらない（特別な法律で動いた年だけは合わない）
+const YASUMI={
+正月:['国の発表がお正月休みです🎍','お正月休みあけの発表待ちです🎍'],
+年末:['国の発表が年末のお休みです🔔','年末年始あけの発表待ちです🎍'],
+成人:['国の発表も成人の日でお休みです🌸','成人の日あけの発表待ちです🌸'],
+建国:['国の発表が建国記念の日でお休みです🗾','祝日あけの発表待ちです🗾'],
+天皇:['国の発表が天皇誕生日でお休みです🎂','祝日あけの発表待ちです🎂'],
+春分:['国の発表も春分の日でひと休みです🌷','春分の日あけの発表待ちです🌷'],
+連休:['国の発表もゴールデンウィークです🎏','祝日あけの発表待ちです🎏'],
+海:['国の発表も海の日でひと休みです🌊','海の日あけの発表待ちです🌊'],
+山:['国の発表も山の日でひと休みです⛰️','山の日あけの発表待ちです⛰️'],
+敬老:['国の発表も敬老の日でひと休みです🍵','敬老の日あけの発表待ちです🍵'],
+秋:['国の発表も秋の連休でひと休みです🌕','秋の連休あけの発表待ちです🌕'],
+秋分:['国の発表も秋分の日でひと休みです🌾','秋分の日あけの発表待ちです🌾'],
+スポーツ:['国の発表もスポーツの日でお休みです🏃','スポーツの日あけの発表待ちです🏃'],
+文化:['国の発表も文化の日でお休みです🎨','文化の日あけの発表待ちです🎨'],
+勤労:['国の発表も勤労感謝の日でお休みです🍠','祝日あけの発表待ちです🍠']};
+const wd=n=>(n+4)%7;
+function iwai(n){const q=new Date(n*864e5),y=q.getUTCFullYear(),m=q.getUTCMonth()+1,d=q.getUTCDate(),w=wd(n)===1?Math.ceil(d/7):0,eq=a=>Math.floor(a+.242194*(y-1980))-Math.floor((y-1980)/4);
+return{'1/1':'正月','2/11':'建国','2/23':'天皇','4/29':'連休','5/3':'連休','5/4':'連休','5/5':'連休','8/11':'山','11/3':'文化','11/23':'勤労'}[m+'/'+d]||{'1/2':'成人','7/3':'海','9/3':'敬老','10/2':'スポーツ'}[m+'/'+w]||(m===3&&d===eq(20.8431)?'春分':m===9&&d===eq(23.2488)?'秋分':'')}
+// 役所が休みの日なら、その名前。年末年始、祝日、振替休日、祝日にはさまれた日
+function yasumi(n){const q=new Date(n*864e5),m=q.getUTCMonth(),d=q.getUTCDate();if(m===11&&d>28)return'年末';if(!m&&d<4)return'正月';
+const h=iwai(n);if(h)return h;for(let i=n-1;iwai(i);i--)if(!wd(i))return iwai(i);return wd(n)&&iwai(n-1)&&iwai(n+1)?'秋':''}
+// last=手元の最新の日、today=今日。返すのは 休みのことば、'late'（本当に遅れている）、''（ふだんどおり）
+function yousu(last,today){const open=n=>wd(n)%6&&!yasumi(n);let h=0,name='',miss=0,after=0;
+// 国はふだん3日前の分までを平日に出すので、そのあとの日だけを見る
+for(let n=last+4;n<=today&&n<last+40;n++){if(open(n)){after=1;if(n<today)miss++}else if(wd(n)%6||h&&yasumi(n)){h=n;name=yasumi(n);after=0}}
+return h&&miss<2?YASUMI[name][after]:today-last>6?'late':''}
+function asof(){const d=D.at(-1).d,y=yousu(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5,Math.floor((Date.now()+324e5)/864e5)),late=y==='late';
+$('asof').innerHTML=`${late?'':'<b class="soku">速報</b>'}${d.getFullYear()}年${md(d)}時点${late?'の速報（更新が遅れています）':y?`<span class="rest">${y}</span>`:''}`}
 function show(){const N=D.at(-1),Y=D.at(-2),F=D[0],ago=n=>D[Math.max(0,D.length-1-n)],df=(k,q)=>N[k]-q[k];
-$('big').textContent=N.total;const age=Math.floor((Date.now()-N.d)/864e5);
-$('asof').innerHTML=`${age>6?'':'<b class="soku">速報</b>'}${N.d.getFullYear()}年${md(N.d)}時点${age>6?'の速報（更新が遅れています）':''}`;
+$('big').textContent=N.total;asof();
 {const c=df('total',Y);$('diff').innerHTML=c?`<i>${c>0?'▲':'▼'}</i>${Math.abs(c)}日`:'±0日'}
 const ch=df('total',Y),key=`${N.d.getFullYear()}${String(N.d.getMonth()+1).padStart(2,'0')}${String(N.d.getDate()).padStart(2,'0')}`;
 $('share').href='https://x.com/intent/post?'+new URLSearchParams({text:`日本の石油備蓄、いま${N.total}日分（${md(N.d)}時点の速報）\n前の日より${ch>0?`${ch}日ふえた`:ch<0?`${-ch}日へった`:'変わらず'}\n#せきゆびちくん\n`,url:`https://bichikun.com/?d=${key}`});
@@ -222,7 +253,7 @@ $('rec').innerHTML=[['いちばん多かった日',mx],['いちばん少なか�
 rows();draw();document.documentElement.dataset.ready=1}
 new ResizeObserver(draw).observe($('chart'));
 // no-cache：ブラウザに残った数字を使う前に、新しいものがないか毎回たしかめる（変わっていなければ中身は送られてこない）
-let was;const load=()=>fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(t===was)return;D=t.trim().split(/\r?\n/).slice(1).map(l=>{const c=l.split(',');return{d:dt(c[0]),total:+c[1],national:+c[2],private:+c[3],joint:+c[4]}});show();was=t}).catch(()=>{if(!was)$('asof').textContent='データを読み込めませんでした。再読み込みしてみてね。'});
+let was;const load=()=>fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(t===was)return asof();D=t.trim().split(/\r?\n/).slice(1).map(l=>{const c=l.split(',');return{d:dt(c[0]),total:+c[1],national:+c[2],private:+c[3],joint:+c[4]}});show();was=t}).catch(()=>{if(!was)$('asof').textContent='データを読み込めませんでした。再読み込みしてみてね。'});
 load();
 // 開きっぱなしのタブに戻ったときも、数字を新しくする
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});addEventListener('pageshow',e=>{if(e.persisted)load()});
