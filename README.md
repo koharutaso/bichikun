@@ -4,6 +4,7 @@
 
 - `public/` … サイト本体。`data.csv` が日次データ
 - `public/naze.css` … 3ページ共通のコーナー「なんでためるの？」「いつから始まったの？」の見た目。文章と絵は `public/index.html`、`world/page.html`、`gaika/page.html` の `id="naze"` にある
+- `public/index.html` の `YASUMI` … 祝日や年末年始で国の発表が止まっている間に出す、時期に合わせたことば。休みの日は計算で出す。休みあけに平日が2日すぎても新しい数字がなければ「更新が遅れています」に戻る
 - `update.py` … PDFから読み取った数字を確かめて `data.csv` に足す（`add`）、形と新しさを調べる（`check`）
 - `hitokoto.py` … 大きな数字の下の吹き出し「ひとこと答え」の文と見た目。各ページの `build.py` が使い、数字が変わると文も変わる。石油のページだけは `public/index.html` に同じものがある
 - `og.py` … Xなどに貼ったときに出る画像 `og.png` を作る（数字が変わるたびにGitHubで自動実行）

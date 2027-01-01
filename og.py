@@ -42,6 +42,7 @@ IDS = ["asof", "big", "ans", "diff", "joint", "oil", "talk", "board", "story", "
 
 def bake(html, baked, desc):
     for i, v in baked.items():
+        v = re.sub(r'<span class="rest">.*?</span>', "", v)   # お休みのことばは日によって変わるので書き込まない
         v = v.replace("（更新が遅れています）", "").replace(f"<!--{i}-->", "").replace(f"<!--/{i}-->", "")
         html, n = re.subn(rf"<!--{i}-->.*?<!--/{i}-->", lambda _: f"<!--{i}-->{v}<!--/{i}-->", html, flags=re.S)
         if not n:
